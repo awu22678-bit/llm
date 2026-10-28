@@ -1,0 +1,5 @@
+﻿Subset,N_campaigns,Captain_F1,LLM_F1,Delta_F1
+ALL,20,0.92,0.98,0.06
+S_gain,4,0.6,1.0,0.4
+S_hub,20,0.92,0.98,0.06
+S_hub_intersect_S_gain,4,0.6,1.0,0.4

@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "revision_id": "20260908T083917_P0",
+  "change": "C020_sol_r13_r14_decision",
+  "summary": "Archived the zero-API R1.3/R1.4 sufficiency audit, corrected production-C_W mechanism fixture, honest manuscript/response narrowing, regression suite, and source-level XDV build boundary.",
+  "prechange_snapshots_present": true,
+  "immutable_run_policy": {
+    "superseded_preserved": "r20-sol-sufficiency-20260909T1700",
+    "binding": "r21-sol-sufficiency-20260909T1720"
+  },
+  "verification": {
+    "tests": "53/53 passed",
+    "api_calls": 0,
+    "xdv_pages": 17,
+    "final_pdf_claimed": false,
+    "duplicate_labels": 0,
+    "fatal_or_undefined_log_hits": 0,
+    "overfull_log_hits": 0
+  },
+  "diffs": [
+    {
+      "label": "camera_ready/audit_review_sufficiency.py",
+      "patch": "patches/camera_ready__audit_review_sufficiency.py.diff"
+    },
+    {
+      "label": "camera_ready/HANDOFF_TO_5_6_SOL.md",
+      "patch": "patches/camera_ready__HANDOFF_TO_5_6_SOL.md.diff"
+    },
+    {
+      "label": "camera_ready/R13_R14_SOL_DECISION_ZH.md",
+      "patch": "patches/camera_ready__R13_R14_SOL_DECISION_ZH.md.diff"
+    },
+    {
+      "label": "camera_ready/artifacts/runs/r20-sol-sufficiency-20260909T1700-SUPERSEDED.md",
+      "patch": "patches/camera_ready__r20_SUPERSEDED.md.diff"
+    },
+    {
+      "label": "camera_ready/RESPONSE_TO_REVIEWERS_DRAFT.md",
+      "patch": "patches/camera_ready__RESPONSE_TO_REVIEWERS_DRAFT.md.diff"
+    },
+    {
+      "label": "camera_ready/REVIEW_CLOSURE_AUDIT_ZH.md",
+      "patch": "patches/camera_ready__REVIEW_CLOSURE_AUDIT_ZH.md.diff"
+    },
+    {
+      "label": "camera_ready/REVISION_ANALYSIS_ZH.md",
+      "patch": "patches/camera_ready__REVISION_ANALYSIS_ZH.md.diff"
+    },
+    {
+      "label": "camera_ready/strict_text_to_spl_audit.py",
+      "patch": "patches/camera_ready__strict_text_to_spl_audit.py.diff"
+    },
+    {
+      "label": "camera_ready/tests/test_manuscript_claims.py",
+      "patch": "patches/camera_ready__tests__test_manuscript_claims.py.diff"
+    },
+    {
+      "label": "camera_ready/tests/test_review_sufficiency.py",
+      "patch": "patches/camera_ready__tests__test_review_sufficiency.py.diff"
+    },
+    {
+      "label": "llncs_submit/main.tex",
+      "patch": "patches/llncs_submit__main.tex.diff"
+    }
+  ],
+  "files": [
+    {
+      "bytes": 23124,
+      "path": "patches/camera_ready__audit_review_sufficiency.py.diff",
+      "sha256": "9C5FDA37AC549DF7286BBFF37F47197285CA63B800703F152195E02F55398B7B"
+    },
+    {
+      "bytes": 4159,
+      "path": "patches/camera_ready__HANDOFF_TO_5_6_SOL.md.diff",
+      "sha256": "4A26570C01A2556DE7BF19905F4F1A3DDC3E2A06A3CF52FA90C74320C9A895C9"
+    },
+    {
+      "bytes": 6972,
+      "path": "patches/camera_ready__R13_R14_SOL_DECISION_ZH.md.diff",
+      "sha256": "7BF485DB63D1556D776E8F2F6601AF1F7622A8C10CF44F6C59148ADF652A41BE"
+    },
+    {
+      "bytes": 1244,
+      "path": "patches/camera_ready__r20_SUPERSEDED.md.diff",
+      "sha256": "8B30BCB49BDE1FAF69C6A0DDB40B34CB5339314ACBF8A0C06C924DD17E4858D8"
+    },
+    {
+      "bytes": 8975,
+      "path": "patches/camera_ready__RESPONSE_TO_REVIEWERS_DRAFT.md.diff",
+      "sha256": "8C3DDA58BDE5AF53E7C91E799713C71BB2104727B8AF5DFB8110AC69521C475E"
+    },
+    {
+      "bytes": 9398,
+      "path": "patches/camera_ready__REVIEW_CLOSURE_AUDIT_ZH.md.diff",
+      "sha256": "2C64A1E50D477FBC1B86EB6AB24558F8704532FD1CCEC71829BC77B79FFCEC01"
+    },
+    {
+      "bytes": 9058,
+      "path": "patches/camera_ready__REVISION_ANALYSIS_ZH.md.diff",
+      "sha256": "62BBB375935E71DB026E898C67CDB83142C5C5B27346FE44D6A0557AF93FA4DC"
+    },
+    {
+      "bytes": 1403,
+      "path": "patches/camera_ready__strict_text_to_spl_audit.py.diff",
+      "sha256": "D8F3DAC444DA5C96088BD42AD50189AFF14F299B5E7A6E4ED466A238EB01C415"
+    },
+    {
+      "bytes": 3631,
+      "path": "patches/camera_ready__tests__test_manuscript_claims.py.diff",
+      "sha256": "FDF1A797201D358C23593199AAAF85D8DC667F44D3288C912B29F1C861D92B83"
+    },
+    {
+      "bytes": 3804,
+      "path": "patches/camera_ready__tests__test_review_sufficiency.py.diff",
+      "sha256": "1F835AADB76322E69909845ECC460555607CB21B57A7FABBB7C6C2C05DB59FF3"
+    },
+    {
+      "bytes": 17676,
+      "path": "patches/llncs_submit__main.tex.diff",
+      "sha256": "EB8D34B15806DA58008592A977F1AB3252750C7ECEA57A44F14E290EA694F737"
+    },
+    {
+      "bytes": 603,
+      "path": "postchange/camera_ready/artifacts/runs/r20-sol-sufficiency-20260909T1700-SUPERSEDED.md",
+      "sha256": "BD58E81200FCF7DA8112F3DCE29AD7CB5B9517D47FB2BDBCD4FF829D3FD5E81E"
+    },
+    {
+      "bytes": 22038,
+      "path": "postchange/camera_ready/audit_review_sufficiency.py",
+      "sha256": "D24245A85C362104B228E14DFC8D6774DA75EDD6DC51358E31A3AA1EFC3EE75B"
+    },
+    {
+      "bytes": 6546,
+      "path": "postchange/camera_ready/HANDOFF_TO_5_6_SOL.md",
+      "sha256": "0D458EDCCA9F740FE422DAD5D0A8F4EAC3004ED5F3B4AE33456E0A161EE3BC69"
+    },
+    {
+      "bytes": 6338,
+      "path": "postchange/camera_ready/R13_R14_SOL_DECISION_ZH.md",
+      "sha256": "2A1A252D389603329A6FBF0A1FDC22FFA194727F7FF38654B35EAFEFBA1500EC"
+    },
+    {
+      "bytes": 10805,
+      "path": "postchange/camera_ready/RESPONSE_TO_REVIEWERS_DRAFT.md",
+      "sha256": "276C119F2F06079E17988877B66DC4F7A6A7B0FAEC9D8899BC3CA2D9F39AA4B1"
+    },
+    {
+      "bytes": 10052,
+      "path": "postchange/camera_ready/REVIEW_CLOSURE_AUDIT_ZH.md",
+      "sha256": "0CB06FBBBFF2BC762869756D7418E379A428C4CD3AA9EA30FC4F81747BA56B04"
+    },
+    {
+      "bytes": 12221,
+      "path": "postchange/camera_ready/REVISION_ANALYSIS_ZH.md",
+      "sha256": "07DC45F8C06E09DBDB5695799CE183F356C1616D1E4A79AE5AEB2F6CFC12D7D0"
+    },
+    {
+      "bytes": 14140,
+      "path": "postchange/camera_ready/strict_text_to_spl_audit.py",
+      "sha256": "5CF2CE554D808B4D5F72566D977A07BEEFCB36CFE182F0F0A199FC2347A456EF"
+    },
+    {
+      "bytes": 9101,
+      "path": "postchange/camera_ready/tests/test_manuscript_claims.py",
+      "sha256": "DBBA3E923BBFF273ADFB1A43C9118CCEDB4A998316921DDEFD50CC7174EF5AEE"
+    },
+    {
+      "bytes": 3193,
+      "path": "postchange/camera_ready/tests/test_review_sufficiency.py",
+      "sha256": "B41B1162EE834BCA60B828C370CCA7C38810E6DDB67B952D021DA6E8FC7895B4"
+    },
+    {
+      "bytes": 49851,
+      "path": "postchange/llncs_submit/main.tex",
+      "sha256": "9CDC2D6E9FDB8B0026C958A1DC439D800D0C03F824D0810FF3EF9128431524CF"
+    },
+    {
+      "bytes": 37,
+      "path": "prechange/camera_ready/artifacts/runs/r20-sol-sufficiency-20260909T1700-SUPERSEDED.md.ABSENT",
+      "sha256": "5B1E44236AFFFCF03F139F33E59FCC3FDBC5EDC282EA13AE28BE8DD4AFFE7A7D"
+    },
+    {
+      "bytes": 37,
+      "path": "prechange/camera_ready/audit_review_sufficiency.py.ABSENT",
+      "sha256": "5B1E44236AFFFCF03F139F33E59FCC3FDBC5EDC282EA13AE28BE8DD4AFFE7A7D"
+    },
+    {
+      "bytes": 5777,
+      "path": "prechange/camera_ready/HANDOFF_TO_5_6_SOL.md",
+      "sha256": "2D34568D17D37028A3E21D4F315DA70CE94A2BE5F7D00887F57D18A3DC43E175"
+    },
+    {
+      "bytes": 37,
+      "path": "prechange/camera_ready/R13_R14_SOL_DECISION_ZH.md.ABSENT",
+      "sha256": "5B1E44236AFFFCF03F139F33E59FCC3FDBC5EDC282EA13AE28BE8DD4AFFE7A7D"
+    },
+    {
+      "bytes": 9521,
+      "path": "prechange/camera_ready/RESPONSE_TO_REVIEWERS_DRAFT.md",
+      "sha256": "B57E39A6F0656DDEC1A08D9201E945FA0F7701EDF6FB83AB6AAD8140480BB3B6"
+    },
+    {
+      "bytes": 9948,
+      "path": "prechange/camera_ready/REVIEW_CLOSURE_AUDIT_ZH.md",
+      "sha256": "0084B1F87E2B77713CA0CFF7F7C1B4A294BD978865AF2A8DB32F386B80077B5D"
+    },
+    {
+      "bytes": 11402,
+      "path": "prechange/camera_ready/REVISION_ANALYSIS_ZH.md",
+      "sha256": "D976CC7AF5052E02AB2FF5E7ACAF9887F5F8ACBB3528A9F678091FC421275EE8"
+    },
+    {
+      "bytes": 14109,
+      "path": "prechange/camera_ready/strict_text_to_spl_audit.py",
+      "sha256": "A8380220EA86E4DDDFF12FFACF0F18B16F71DE2D180A9D260C9202134DC539A2"
+    },
+    {
+      "bytes": 6924,
+      "path": "prechange/camera_ready/tests/test_manuscript_claims.py",
+      "sha256": "8019E9DBD4BFD80EBC039DAEF4AD6D5B3DBC331386428C8A9799B0D8106C5AC6"
+    },
+    {
+      "bytes": 37,
+      "path": "prechange/camera_ready/tests/test_review_sufficiency.py.ABSENT",
+      "sha256": "5B1E44236AFFFCF03F139F33E59FCC3FDBC5EDC282EA13AE28BE8DD4AFFE7A7D"
+    },
+    {
+      "bytes": 48601,
+      "path": "prechange/llncs_submit/main.tex",
+      "sha256": "C8B27987FAA5A28C0390CC2D88E4C64BCC3034FE6E51BED3CFE631731FE3E6A8"
+    },
+    {
+      "bytes": 26340,
+      "path": "prechange/REVISION_LEDGER.md",
+      "sha256": "5E6A56CD3A80959F1FD8523AA9A7717F25B9953D992BADE838A9ACC4CF7D2866"
+    },
+    {
+      "bytes": 214,
+      "path": "results/artifact_verification.txt",
+      "sha256": "F30FF3C2E9618DC6129D64DDC2375B71D688B645D5EAFD1D809B5662B0895711"
+    },
+    {
+      "bytes": 352,
+      "path": "results/build_summary.json",
+      "sha256": "B915E437B9FC81B360E16648CE53C2B50F6DA078AD27E3B83DEE2B0BF30884EE"
+    },
+    {
+      "bytes": 15836,
+      "path": "results/build/main.log",
+      "sha256": "5F555FE1CA7D986CEAA329E4BE7E0984CA08A5529EAE02A69C2E3F3955DB4E9E"
+    },
+    {
+      "bytes": 65752,
+      "path": "results/build/main.xdv",
+      "sha256": "FF128AC4CFD38314EF25298DBC22810A52D7B516956349AFAF0897D9F02EC977"
+    },
+    {
+      "bytes": 2687,
+      "path": "results/runs/r20-sol-sufficiency-20260909T1700/manifest.json",
+      "sha256": "2F40F3F605188A40BDD59A0CA7E963ABCEA23AA8B15E82824F4F0EE3F79FFAE5"
+    },
+    {
+      "bytes": 80,
+      "path": "results/runs/r20-sol-sufficiency-20260909T1700/manifest.sha256",
+      "sha256": "65BE274D9471D1388AD431B910DCAE6CE505AEE06CE00F93D80624019E9886BF"
+    },
+    {
+      "bytes": 13624,
+      "path": "results/runs/r20-sol-sufficiency-20260909T1700/results/review_sufficiency_audit.json",
+      "sha256": "4AAF3F0005178BF9463A475DED527BA9FEEBC13A40D85D963508310B7D8C25A4"
+    },
+    {
+      "bytes": 2687,
+      "path": "results/runs/r21-sol-sufficiency-20260909T1720/manifest.json",
+      "sha256": "463794CBBD0C9EC43C8F2CC5A3753CB1D47DE4FFA90298F46CD5F83A7D0C378A"
+    },
+    {
+      "bytes": 80,
+      "path": "results/runs/r21-sol-sufficiency-20260909T1720/manifest.sha256",
+      "sha256": "B19F30046E55AB0F260B1132DC48C2FAEE3963B1B188E464B951ACDF59CE52C7"
+    },
+    {
+      "bytes": 13648,
+      "path": "results/runs/r21-sol-sufficiency-20260909T1720/results/review_sufficiency_audit.json",
+      "sha256": "3DF6AAE3513F22EB3C8644A0B12F782C52D92FF5FCA48430A0324CA90ABE7BBD"
+    },
+    {
+      "bytes": 218,
+      "path": "results/test_summary.json",
+      "sha256": "CA3BA8C657EA781E79BEEC0157BBCEB15876DB9D6A730F98A9335650EAD0FA37"
+    }
+  ]
+}

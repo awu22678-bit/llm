@@ -1,0 +1,22 @@
+\begin{table}[t]
+  \centering
+  \caption{Original WATSON / Captain / SIEM papers vs.\ in-repo simplified baselines ($\rho=3000$, \texttt{results\_431.csv}). Numbers are \textbf{not} comparable across columns.}
+  \label{tab:baseline-paper-vs-repo}
+  \small
+  \begin{tabular}{l l l l l}
+    \hline
+    System & Task & Metric & Dataset & Reported numbers \\
+    \hline
+    \multicolumn{5}{l}{\textit{Original literature (reference only)}} \\
+    SIEM (SOC paradigm) & Signature match + alert/time-window correlation & Vendor-specific (TPR/FPR, MTTR, etc.) & Production / enterprise SOC logs & No canonical open benchmark \\
+    WATSON (NDSS'21) & Session-level \textbf{behavior abstraction} from audit logs & Behavior-cluster F1 $\approx$92.8\% (benign); malicious-session $P\approx$98\% & Linux audit-log deployment (paper) & High abstraction quality; not edge-set PRF \\
+    Captain (NDSS'25) & \textbf{Real-time} provenance-based intrusion detection (gradient rules + tag propagation) & Detection rate (all attacks); FPR $\approx$0.021\% & DARPA TC / TRACE & Near-perfect detection; not post-hoc edge reconstruction \\
+    \hline
+    \multicolumn{5}{l}{\textit{This repo (controlled ablation on synthetic ZTA graph)}} \\
+    SIEM & Attack-edge reconstruction & P/R/F1 on \texttt{attack\_edge\_set} & Synthetic 20 campaigns / 100 GT edges & P=0, R=0, F1=0 (TP=0, FP=2, FN=100) \\
+    WATSON & Attack-edge reconstruction & P/R/F1 on \texttt{attack\_edge\_set} & Synthetic 20 campaigns / 100 GT edges & P=0.0020, R=1.0, F1=0.0040 (FP capped at 50000) \\
+    Captain & Attack-edge reconstruction & P/R/F1 on \texttt{attack\_edge\_set} & Synthetic 20 campaigns / 100 GT edges & P=0.0306, R=1.0, F1=0.0594 (FP=3168) \\
+    LLM-Trace & Attack-edge reconstruction & P/R/F1 on \texttt{attack\_edge\_set} & Synthetic 20 campaigns / 100 GT edges & P=0.96, R=0.96, F1=0.96 (TP=96, FP=4, FN=4) \\
+    \hline
+  \end{tabular}
+\end{table}

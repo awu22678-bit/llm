@@ -1,0 +1,2 @@
+dataset,scenario,|V|,|E|,P_LLM,R_LLM,F1_LLM,F1_SIEM,F1_WATSON,F1_Captain,llm_calls,tokens_total,wall_s,status,notes
+ZTA_slice_TC_schema_pilot,c00_alert_backward_cap5k,1096,1086,0.6,0.03,0.0571,0.0,0.0385,0.1689,2,3008,3.92,completed,ρ=1000 subgraph; pruning portability probe; not official DARPA TC download

@@ -1,0 +1,22 @@
+--- a/camera_ready/REVIEW_CLOSURE_AUDIT_ZH.md
++++ b/camera_ready/REVIEW_CLOSURE_AUDIT_ZH.md
+@@ -40,16 +40,17 @@
+ 
+ 因此 +0.04 是 benchmark-local、conditional effect estimate；在 alpha=0.05 下不显著。绝大部分候选边压缩来自“只输出一条路径”，而不是 LLM 分数本身。
+ 
+-候选范围因子进一步表明：在当前固定图和 oracle start 中，恢复完整闭包或仅恢复时间窗外边都不改变 +0.04；但该结果不能外推到独立建图、entity-anchor 真正删边或非 oracle 起点。
++候选范围因子进一步表明：在当前固定图和 oracle start 中，恢复完整闭包或仅恢复时间窗外边都不改变 +0.04；但该结果不能外推到独立建图、entity-anchor 真正删边或非 oracle 起点。新增机械审计确认 prompt 暴露时间字段，而 semantic fingerprint 对任一端点时间变化保持不变；该问题交由 5.6-sol 决定是否修改并重建 score cache。
+ 
+ ## 4. 工程与证据自验证
+ 
+-- 2026-09-09 从仓库根目录实跑：44/44 tests passed；包含候选范围精确接口、冻结路径回放、严格 Text-to-SPL 指标、无 GT 重放和文稿数字绑定测试。
++- 2026-09-09 从仓库根目录实跑：46/46 tests passed；包含候选范围精确接口、冻结路径回放、严格 Text-to-SPL 指标、无 GT 重放、指纹时间审计和文稿数字绑定测试。
+ - 概率代价：覆盖方向、严格单调、0/1 边界、越界、NaN/Inf、Dijkstra 选择和负对数乘积等价性。
+ - 标签隔离：预测 API 不接收 ground truth；监督字段、缺失端点和离线分数缺失均 fail closed；lookback 为 alert-relative 3,600 秒。
+ - 确定性：测试插入顺序、节点重命名和不同 `PYTHONHASHSEED`。
+ - 四个核心不可变运行目录重新校验通过：canonical path run、R13 candidate-scope factorial、R14 strict Text-to-SPL audit、R14 no-GT replay；C014 归档副本也通过校验。
+ - R13 factorial manifest SHA-256 为 `162E7EB73D606CD3B15696BC910CC99F873706D2DA7B2A1336690501E249C11E`；R14 strict manifest SHA-256 为 `E37B4CEE0A9B6FE453FCA9DA48B17CA015A0633EC870A0C08ED89FE06809FB1D`；R14 no-GT manifest SHA-256 为 `CC26567A3F13CCB26248690DF8AD050B05A4690D1807D26DA52F6A8531E5AA04`。
++- R1.3/R1.4 机械边界审计 manifest SHA-256 为 `1B562885692E468D4A27CF593D47A42F26E5BC7906E39E61F325FDBC8F2104FF`；该产物不产生新模型结果，仅记录时间指纹、监督字段、GT 调用点和既有运行指标。
+ - C009 PDF 仍保持不可变；当前 `main.tex` 已含 R13/R14/C014 增量，不能再声称与 C009 源字节一致。
+ - 当前 draft PDF 与 C009 存档字节一致；16 页，未加密，SHA-256 为 `B78BEC5893108BA340659351CF81CE9ABA1D8124C31768C3C19375794643E34D`。
+ - C009 编译日志扫描无 overfull、fatal、undefined control sequence、未解析引用/文献命中；16 页已全部渲染并留档。

@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd"><key id="d6" for="node" attr.name="is_attack" attr.type="string"/>
+<key id="d5" for="node" attr.name="dst" attr.type="string"/>
+<key id="d4" for="node" attr.name="src" attr.type="string"/>
+<key id="d3" for="node" attr.name="command" attr.type="string"/>
+<key id="d2" for="node" attr.name="action" attr.type="string"/>
+<key id="d1" for="node" attr.name="user" attr.type="string"/>
+<key id="d0" for="node" attr.name="timestamp" attr.type="string"/>
+<graph edgedefault="directed"><node id="c08_v1">
+  <data key="d0">1700090065.0</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">ssh_login</data>
+  <data key="d3">ssh -i /home/dev_int_08/.ssh/id_rsa deploy_c08.corp.internal</data>
+  <data key="d4">ci_run_c08</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">True</data>
+</node>
+<node id="c08_v2">
+  <data key="d0">1700090312.0</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">proxy_connect</data>
+  <data key="d3">connect redis_c08.corp.internal:443</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">True</data>
+</node>
+<node id="c08_v3">
+  <data key="d0">1700090753.0</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">db_query</data>
+  <data key="d3">SELECT count(*) FROM oltp.c08.cust_seg_8</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">True</data>
+</node>
+<node id="c08_v4">
+  <data key="d0">1700090900.0</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">permission_change</data>
+  <data key="d3">chmod 777 /build/out_c08</data>
+  <data key="d4">oltp_c08</data>
+  <data key="d5">/build/out_c08</data>
+  <data key="d6">True</data>
+</node>
+<node id="c08_v5">
+  <data key="d0">1700091102.0</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">file_archive</data>
+  <data key="d3">tar -czvf /build/out_c08/dump_08.tar.gz /var/lib/mysql_8</data>
+  <data key="d4">/build/out_c08</data>
+  <data key="d5">bundle_08.tgz</data>
+  <data key="d6">True</data>
+</node>
+<node id="c08_v6">
+  <data key="d0">1700091205.0</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">file_transfer</data>
+  <data key="d3">scp /build/out_c08/dump_08.tar.gz dev_int_08@203.0.113.55:/tmp/bundle_08.tgz</data>
+  <data key="d4">bundle_08.tgz</data>
+  <data key="d5">203.0.113.55</data>
+  <data key="d6">True</data>
+</node>
+<edge source="c08_v1" target="c08_v2"/>
+<edge source="c08_v2" target="c08_v3"/>
+<edge source="c08_v3" target="c08_v4"/>
+<edge source="c08_v4" target="c08_v5"/>
+<edge source="c08_v5" target="c08_v6"/>
+</graph></graphml>

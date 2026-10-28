@@ -1,0 +1,53 @@
+--- camera_ready/canonical_prediction.py/prechange
++++ camera_ready/canonical_prediction.py/postchange
+@@ -31,6 +31,7 @@
+     _build_weighted_candidate,
+     call_llm_batch_fingerprint,
+     call_llm_single,
++    assert_no_supervision_labels,
+     filter_label_free_candidates,
+     reset_llm_usage,
+     semantic_fingerprint_key,
+@@ -161,6 +162,7 @@
+     semantic_ranking: bool = True,
+     lookback_seconds: float = ICAUSAL_MAX_DT,
+     allow_model_calls: bool = False,
++    preselected_edges: Iterable[Edge] | None = None,
+ ) -> TracePrediction:
+     """Return one predicted path without accepting or reading ground truth.
+ 
+@@ -176,12 +178,28 @@
+         raise ValueError(f"alert_node is absent from graph: {alert_node!r}")
+ 
+     candidate_set = set(candidate_edges)
+-    filtered_raw, window_drop, causal_drop = filter_label_free_candidates(
+-        graph,
+-        candidate_set,
+-        alert_node,
+-        lookback_seconds,
+-    )
++    if preselected_edges is None:
++        filtered_raw, window_drop, causal_drop = filter_label_free_candidates(
++            graph,
++            candidate_set,
++            alert_node,
++            lookback_seconds,
++        )
++    else:
++        # Factorial candidate-scope experiments must be able to hold the
++        # semantic scorer fixed while varying the upstream candidate set.
++        # This branch is intentionally explicit and does not re-run I_causal;
++        # it still validates the graph and the exact supplied edge set.
++        assert_no_supervision_labels(graph)
++        selected_set = set(preselected_edges)
++        if not selected_set.issubset(candidate_set):
++            raise ValueError("preselected_edges must be a subset of candidate_edges")
++        for u_id, v_id in selected_set:
++            if u_id not in graph or v_id not in graph or not graph.has_edge(u_id, v_id):
++                raise ValueError(f"preselected edge is absent from graph: {(u_id, v_id)!r}")
++        filtered_raw = list(selected_set)
++        window_drop = 0
++        causal_drop = 0
+     filtered = sorted(filtered_raw, key=lambda edge: _edge_order_key(graph, edge))
+     if not semantic_ranking:
+         return TracePrediction(

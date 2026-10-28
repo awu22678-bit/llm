@@ -1,0 +1,17 @@
+--- a/camera_ready/RESPONSE_TO_REVIEWERS_DRAFT.md
++++ b/camera_ready/RESPONSE_TO_REVIEWERS_DRAFT.md
+@@ -25,6 +25,8 @@
+ We agree. Code inspection showed that the retrieval implementation is keyword-triggered Top-1 with a character-bigram cosine fallback, not the BM25+dense Top-k pipeline described in the submitted manuscript. More importantly, 45 hard SQL rows in the archived 500-row result were repaired after the code inspected ground_truth_logic and injected a JOIN-specific message. Baseline 2 also adds hard global constraints and a keyword-triggered JOIN template, so it is a Full-prototype condition rather than a pure RAG-only ablation.
+ 
+ We removed the 500/500 headline. A strict immutable zero-API audit now counts only rows that terminate successfully at the first attempt, before any ground-truth-triggered repair, and reports syntax, repository predicate, and SQLite-oracle fields separately. The matched schema-only first-attempt rates are 88.0%, 93.5%, 50.0%, and 78.8% (easy/medium/hard/all); the Full-prototype rates are 100.0%, 100.0%, 70.0%, and 91.0%. On the separate 75-row stress file, the corresponding first-attempt result is 64/75 (85.3%), rather than the repair-assisted 74/75. In the main set, 63 Full-prototype $t=0$ rows are overall-valid but oracle-false (complex rows are often oracle-skipped), demonstrating that the repository validator is not denotation accuracy. The audit also confirms that the stress set uses the same two schema types and is not a public or schema-disjoint benchmark. The immutable artifact is `r14-strict-audit-20260909T1330`. We no longer claim enterprise-schema generalization or public-benchmark comparability.
++
++As an additional evaluator-boundary check, we replayed archived $t=0$ code with `ground_truth_logic=''` and no model client. The rule-only replay accepts 350/496 (70.6%) schema-only rows, 353/455 (77.6%) Full-prototype rows, and 46/64 (71.9%) stress rows, with zero API calls. This is not a new generation or an independent benchmark, but it makes explicit that the historical 100% value cannot be read as a ground-truth-free RAG result. The replay is archived as `r14-strict-audit-gtfree-20260909T1430`.
+ 
+ ### Comment 5: Analyst burden is not empirically validated
+ 
+@@ -54,4 +56,4 @@
+ 
+ ## Reproducibility and validation
+ 
+-The corrected path run, candidate-scope factorial, and strict Text-to-SPL audit are immutable, hash-manifested, zero-API artifacts. The complete engineering suite passes 42/42 tests after adding exact-scope and strict-metric regression checks. The manuscript compiles to 16 pages without overfull boxes, fatal errors, undefined control sequences, or unresolved references. Automated manuscript regressions bind the reported primary table, factorial values, permutation values, and Text-to-SPL values to their corresponding artifact files.
++The corrected path run, candidate-scope factorial, strict Text-to-SPL audit, and no-GT replay are immutable, hash-manifested, zero-API artifacts. The complete engineering suite passes 44/44 tests after adding exact-scope, strict-metric, manuscript-binding, and no-GT replay regression checks. Automated manuscript regressions bind the reported primary table, factorial values, permutation values, and Text-to-SPL values to their corresponding artifact files. A final camera-ready compile and visual inspection remain a separate release gate because the current offline TeX cache lacks `cmmi5.pfb`.

@@ -1,0 +1,6 @@
+eid,user,action,command,timestamp,is_attack,evidence_file:line,corr_id_hint
+p4_v1,ops_backup,ssh_login,Accepted publickey for ops_backup from,1784565472,true,bastion/sshd.log:,host_jump
+p4_v2,ops_backup,proxy_connect,Accepted publickey for ops_backup from,1784565472,true,appgw/sshd.log:,host_jump
+p4_v3,ops_backup,db_query,SELECT id,note FROM ops_report LIMIT 10,0,true,db/postgres.log:|appgw/commands.jsonl:
+p4_v4,ops_backup,permission_change,ls -la /secret,1784565472,true,appgw/commands.jsonl:,cmd
+p4_v5,ops_backup,file_archive,tar czvf /tmp/ops_exfil_p4.tgz /secret/dump.txt,1784565472,true,appgw/commands.jsonl:,cmd

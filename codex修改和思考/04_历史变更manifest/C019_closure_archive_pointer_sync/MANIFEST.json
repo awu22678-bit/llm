@@ -1,0 +1,31 @@
+{
+  "change": "C019_closure_archive_pointer_sync",
+  "diffs": [
+    {
+      "changed_lines": 2,
+      "label": "camera_ready/REVIEW_CLOSURE_AUDIT_ZH.md",
+      "patch": "patches/camera_ready__REVIEW_CLOSURE_AUDIT_ZH.md.diff"
+    }
+  ],
+  "files": [
+    {
+      "bytes": 772,
+      "path": "patches/camera_ready__REVIEW_CLOSURE_AUDIT_ZH.md.diff",
+      "sha256": "56D4C4FE41370E15C72D5FE834F0F53553C3B03309878BFB3605EB8193C896D0"
+    },
+    {
+      "bytes": 9948,
+      "path": "postchange/camera_ready/REVIEW_CLOSURE_AUDIT_ZH.md",
+      "sha256": "0084B1F87E2B77713CA0CFF7F7C1B4A294BD978865AF2A8DB32F386B80077B5D"
+    },
+    {
+      "bytes": 9943,
+      "path": "prechange/camera_ready/REVIEW_CLOSURE_AUDIT_ZH.md",
+      "sha256": "6AFB78E4104116F41A09C520F7CB3DDBA39416FAE297CD9641A8DEA4DEA7E489"
+    }
+  ],
+  "prechange_snapshots_present": true,
+  "revision_id": "20260908T083917_P0",
+  "schema_version": 1,
+  "summary": "Corrected the closure-audit pointer to the C017/C018 archives."
+}

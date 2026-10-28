@@ -1,0 +1,5 @@
+﻿Setting,Precision,Recall,F1,TP,FP,FN
+"Baseline (original vocab, LLM+cache)",0.94,0.94,0.94,94,6,6
+Aliased graph + Captain-Rule (no vocab update),0.9,0.9,0.9,90,10,10
+Aliased graph + LLM + RAG alias bridge,0.94,0.94,0.94,94,6,6
+"Aliased graph + LLM (no RAG bridge, cold cache keys)",0.88,0.88,0.88,88,12,12

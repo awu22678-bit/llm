@@ -1,0 +1,8 @@
+--- a/camera_ready/RESPONSE_TO_REVIEWERS_DRAFT.md
++++ b/camera_ready/RESPONSE_TO_REVIEWERS_DRAFT.md
+@@ -56,4 +56,4 @@
+ 
+ ## Reproducibility and validation
+ 
+-The corrected path run, candidate-scope factorial, strict Text-to-SPL audit, and no-GT replay are immutable, hash-manifested, zero-API artifacts. The complete engineering suite passes 44/44 tests after adding exact-scope, strict-metric, manuscript-binding, and no-GT replay regression checks. Automated manuscript regressions bind the reported primary table, factorial values, permutation values, and Text-to-SPL values to their corresponding artifact files. A final camera-ready compile and visual inspection remain a separate release gate because the current offline TeX cache lacks `cmmi5.pfb`.
++The corrected path run, candidate-scope factorial, strict Text-to-SPL audit, no-GT replay, and mechanical boundary audit are immutable, hash-manifested, zero-API artifacts. The complete engineering suite passes 46/46 tests after adding exact-scope, strict-metric, manuscript-binding, no-GT replay, and fingerprint-boundary regression checks. Automated manuscript regressions bind the reported primary table, factorial values, permutation values, and Text-to-SPL values to their corresponding artifact files. A final camera-ready compile and visual inspection remain a separate release gate because the current offline TeX cache lacks `cmmi5.pfb`.

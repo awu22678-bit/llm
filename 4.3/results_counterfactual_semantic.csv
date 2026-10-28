@@ -1,0 +1,4 @@
+﻿Mode,Precision,Recall,F1,TP,FP,FN,Note
+original,0.98,0.98,0.98,98,2,2,GT chain_start; offline cache mutate; DRY_RUN guard; SEED=42
+constant,0.9,0.9,0.9,90,10,10,GT chain_start; offline cache mutate; DRY_RUN guard; SEED=42
+shuffle,0.88,0.88,0.88,88,12,12,GT chain_start; offline cache mutate; DRY_RUN guard; SEED=42

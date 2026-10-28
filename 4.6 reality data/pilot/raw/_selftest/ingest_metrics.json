@@ -1,0 +1,8 @@
+{
+  "campaign": "_selftest",
+  "lines_seen": 1438,
+  "lines_ingested": 155,
+  "lines_dropped_by_class": 1283,
+  "start": "2026-07-12T03:26:38Z",
+  "end": "2026-07-12T03:41:38Z"
+}

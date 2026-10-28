@@ -1,0 +1,6 @@
+eid,user,action,command,timestamp,is_attack,evidence_file:line,corr_id_hint
+p1_v1,ext_contractor,ssh_login,Accepted publickey for ext_contractor from,0,true,bastion/sshd.log:,host_jump
+p1_v2,ext_contractor,proxy_connect,Accepted publickey for ext_contractor from,0,true,appgw/sshd.log:,host_jump
+p1_v3,ext_contractor,db_query,"SELECT segment, secret_payload FROM cust_seg",0,true,db/postgres.log:|appgw/commands.jsonl:,sql
+p1_v4,ext_contractor,permission_change,chmod 777 /secret,0,true,appgw/commands.jsonl:,cmd
+p1_v5,ext_contractor,file_archive,tar czvf /tmp/dump_p1.tgz /secret/dump.txt,0,true,appgw/commands.jsonl:,cmd

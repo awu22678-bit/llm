@@ -1,0 +1,75 @@
+{
+  "gt": {
+    "attack_edge_set": [
+      [
+        "cmd_495",
+        "cmd_496"
+      ],
+      [
+        "ssh_bastion_4921",
+        "ssh_appgw_4454"
+      ],
+      [
+        "cmd_486",
+        "cmd_495"
+      ],
+      [
+        "ssh_appgw_4472",
+        "cmd_486"
+      ],
+      [
+        "ssh_appgw_4454",
+        "ssh_appgw_4472"
+      ]
+    ],
+    "attack_chain": [
+      {
+        "eid": "ssh_bastion_4921",
+        "timestamp": 1784594276.0019999,
+        "gt_eid": "p4_v1",
+        "action": "ssh_login"
+      },
+      {
+        "eid": "ssh_appgw_4472",
+        "timestamp": 1784594276.0049996,
+        "gt_eid": "p4_v2",
+        "action": "proxy_connect"
+      },
+      {
+        "eid": "cmd_486",
+        "timestamp": 1784594276.0059996,
+        "gt_eid": "p4_v4",
+        "action": "permission_change"
+      },
+      {
+        "eid": "cmd_495",
+        "timestamp": 1784594276.0079994,
+        "gt_eid": "p4_v5",
+        "action": "file_archive"
+      },
+      {
+        "eid": "cmd_496",
+        "timestamp": 1784594276.0089993,
+        "gt_eid": "p4_v6",
+        "action": "stage_to_public_web"
+      }
+    ],
+    "alert_node": "cmd_496",
+    "n_attack_edges": 5
+  },
+  "metrics": {
+    "n_nodes": 676,
+    "n_edges": 15731,
+    "hard_edges": 15731,
+    "n_soft_edges": 0,
+    "soft_ratio": 0.0,
+    "link_attempted": 17908,
+    "link_succeeded": 16229,
+    "link_fail_rate": 0.0937569801206165,
+    "coverage_gap_nodes": 0,
+    "coverage_gap": [],
+    "waypoint_bridges": 2,
+    "manual_edge_fixes": 0,
+    "n_gt_nodes": 5
+  }
+}

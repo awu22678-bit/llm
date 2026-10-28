@@ -1,0 +1,26 @@
+--- a/camera_ready/tests/test_strict_text_to_spl_audit.py
++++ b/camera_ready/tests/test_strict_text_to_spl_audit.py
+@@ -4,7 +4,7 @@
+ 
+ import unittest
+ 
+-from camera_ready.strict_text_to_spl_audit import _template_report, summarize_group
++from camera_ready.strict_text_to_spl_audit import _template_report, gt_free_t0_replay, summarize_group
+ 
+ 
+ def _row(*, iters: int, overall: str, syntax: str = "True", gt: str = "", oracle: str = "") -> dict[str, str]:
+@@ -40,6 +40,14 @@
+         self.assertEqual(report["template_count"], 1)
+         self.assertEqual(report["templates"][0]["first_attempt_successes"], 1)
+ 
++    def test_gt_free_replay_declares_no_ground_truth_or_api(self) -> None:
++        row = _row(iters=0, overall="True", gt="False", oracle="False")
++        row.update({"intent": "query", "ground_truth_logic": "SHOULD_NOT_BE_READ"})
++        result = gt_free_t0_replay([row])
++        self.assertFalse(result["uses_ground_truth_logic"])
++        self.assertEqual(result["api_calls"], 0)
++        self.assertEqual(result["rows"], 1)
++
+ 
+ if __name__ == "__main__":
+     unittest.main(verbosity=2)

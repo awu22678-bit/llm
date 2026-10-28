@@ -1,0 +1,11 @@
+{
+  "victim_eid": "p2_v6",
+  "victim_command": "curl -sS -T /tmp/report_2026_bak.tgz http://172.30.0.13/assets/report_2026_bak.tgz",
+  "events_still_present": true,
+  "annotated_is_attack_false": true,
+  "n_events": 676,
+  "n_annotated": 676,
+  "n_still": 2,
+  "n_labeled_false": 2,
+  "pass": true
+}

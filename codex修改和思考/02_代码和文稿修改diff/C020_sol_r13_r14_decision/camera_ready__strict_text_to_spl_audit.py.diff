@@ -1,0 +1,13 @@
+diff --git a/.codex_backups/llm_trace_camera_ready/20260908T083917_P0/changes/C020_sol_r13_r14_decision/prechange/camera_ready/strict_text_to_spl_audit.py b/.codex_backups/llm_trace_camera_ready/20260908T083917_P0/changes/C020_sol_r13_r14_decision/postchange/camera_ready/strict_text_to_spl_audit.py
+index 77de803..730c2f0 100644
+--- a/.codex_backups/llm_trace_camera_ready/20260908T083917_P0/changes/C020_sol_r13_r14_decision/prechange/camera_ready/strict_text_to_spl_audit.py
++++ b/.codex_backups/llm_trace_camera_ready/20260908T083917_P0/changes/C020_sol_r13_r14_decision/postchange/camera_ready/strict_text_to_spl_audit.py
+@@ -263,7 +263,7 @@ def audit(main_rows: list[dict[str, str]], stress_rows: list[dict[str, str]]) ->
+             "stress_full_prototype_template_count": len(stress_templates),
+             "intersection_count": len(main_templates & stress_templates),
+             "intersection_is_empty": not (main_templates & stress_templates),
+-            "interpretation": "template-disjoint internal stress diagnostic; not a public or enterprise-schema benchmark",
++            "interpretation": "template-varied internal stress diagnostic with shared normalized skeletons; not a public or enterprise-schema benchmark",
+         },
+         "schema_generalization": {
+             "main_schema_signature": sorted({str(row.get("target_type", "")).strip().lower() for row in main_rows}),

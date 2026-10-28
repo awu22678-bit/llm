@@ -1,0 +1,793 @@
+% LLM-Trace ISPEC2026 LNCS v36 - figures + captions + paragraph spacing fixed
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{url}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage{float}
+\setlength{\textfloatsep}{6pt plus 1pt minus 2pt}
+\setlength{\floatsep}{6pt plus 0pt minus 2pt}
+\setlength{\intextsep}{6pt plus 1pt minus 2pt}
+% Prevent float-only pages from stretching huge gaps between tables
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{8pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+\raggedbottom
+\begin{document}
+\title{LLM-Trace: Single-Path Semantic Attribution on Application-Layer Provenance Graphs for Zero-Trust Tier-2/3 Compliance Auditing}
+\titlerunning{LLM-Trace: Single-Path Semantic Attribution}
+\author{Anonymous Author(s)}
+\authorrunning{Anonymous et al.}
+\institute{Anonymous Organization}
+\maketitle
+\begin{abstract}
+Zero Trust Tier-2/3 audits often produce oversized application-layer provenance subgraphs where false-positive edges are costly to review. Although LLMs are increasingly applied to alert triage, the field still lacks same-graph evaluation protocols that isolate the semantic credit of the LLM from topology constraints, and it rarely provides an explicit deployment failure-mode directory. We instantiate such a protocol using LLM-Trace, which comprises RAG-assisted retrieval, semantic scoring on reverse-closure candidates, and MLE single-path extraction at account/session granularity (without natural-person mapping). The primary deliverable is the reviewable evaluation protocol itself, not a State-of-the-Art detector. On a synthetic benchmark, the citable headline remains fair single-path F1=0.96: under identical closure and single-path constraints this number measures a +4pp same-graph semantic margin over in-repo L2-SP (concentrated in $S_{\mathrm{gain}}$ on 4/20 campaigns; Table~4), not a claim of large detector effect size. Constant and shuffle semantic-score counterfactuals fall to 0.90/0.88 under a fixed topology. This isolates the semantic credit of the LLM beyond topology-only single-path baselines. The failure-mode directory further records that automatic chain-start inference can collapse under ultra-deep benign noise (recovery 20/20$\rightarrow$0/20). A same-layer real-capture pilot (n=5) yields an unpruned end-to-end F1$\in$\{0.0,0.44,0.5,0.67\}, where F1=0.0 indicates P2 short-path poisoning before bypass-suppression pruning. We position this work strictly as Practice and Experience: a reproducible protocol and failure-mode directory for application-layer Zero Trust audits, rather than a replacement for trained GNN detectors.
+\keywords{Zero Trust \and compliance auditing \and provenance graph \and single-path evaluation protocol \and large language model}
+\end{abstract}
+
+\section{Introduction}
+
+
+Zero Trust Tier-2/3 audits frequently burden analysts with oversized provenance subgraphs: reverse closures under hub noise retain thousands of false-positive edges that exceed practical incident-response windows. We target application-layer logs---bastion sessions, 4A privileged operations, and database audits---where nodes carry business semantics (accounts, approval policies, data labels), unlike syscall-level provenance such as DARPA Transparent Computing [1]. Section 5.9 uses DARPA slices as a negative semantic-level contrast.
+
+Zero Trust Architecture (ZTA) requires continuous verification of endpoints and identities [2]. Analysts still write SPL, SQL, or DSL across heterogeneous sources, so a single cross-source correlation can take 30--45 minutes in SOC tickets. Living-off-the-Land (LotL) attacks [3] further weaken rule-only Alert baselines [4] in both recall and interpretability as log volume grows.
+
+Existing provenance approaches rarely satisfy three needs at once: session-window abstractions [5] introduce many benign hub edges; Captain-style reverse closures [6] retain thousands of false positives under dense backgrounds; and pure LLM query generation lacks executable verification [7][8]. Compilable retrieval, false-positive compression, and attack-edge path attribution remain incompletely solved. Our evaluation granularity is attack edges on account/session/command events; we do not map natural persons (employee IDs/names), which is downstream of enterprise 4A/IdP.
+
+We propose LLM-Trace: RAG injects compliance constraints [9], Text-to-SPL compiles queries, and reverse-subgraph candidates receive batch semantic scores before MLE single-path extraction (chain-start $\rightarrow$ alert). Parallel forks are out of scope: the single-path constraint is an explicit triage compromise that trades multi-branch recall for a reviewable blame chain under hub noise. The LLM scores only \textasciitilde{}100 post-closure edge candidates, bounding overhead.
+
+(1) Evaluation protocol that isolates LLM semantic credit. Under identical candidate closure and single-path output, topology constraints are held fixed so that non-uniform edge scores can be measured separately: primary fair F1=0.96 (+4pp over L2-SP). Table~4 shows the macro +4pp is concentrated on $S_{\mathrm{gain}}$ (4/20; $\Delta$F1=+0.40); the other 16 already have L2-SP F1=1.0. Constant and shuffle counterfactuals fall to 0.90/0.88 under fixed topology (Table~8). The deliverable is this same-graph protocol plus a failure-mode directory; in-repo L2-SP / L2-SP-Rule controls are paradigm baselines on the same graph, not a claim to beat official Captain/WATSON/NoDoze binaries [5][6][10].
+
+(2) Failure-mode directory for deployment. We provide an alert-driven chain-start ladder (1-hop anchor, automatic inference, and longest-path control) and show that automatic inference can fail completely under ultra-deep benign chains, so GT chain-start upper bounds must not be read as production defaults.
+
+(3) Applicability boundary. Syscall slices mark an out-of-scope semantic-free domain; a same-layer real-capture pilot (n=5) reports unpruned lower bounds versus rule-on pruning sensitivity, so bypass suppression is treated as a first-class deployment dependency rather than a silent assumption.
+
+\section{Related Work}
+
+
+Provenance graphs and attack detection. CamFlow builds system-wide provenance from syscalls and file/network events [11]; HOLMES and POIROT detect APT via information-flow correlation and attack-pattern alignment [12][13]; Kairos, ProvDetector, and MORSE study anomaly detection and alert triage on provenance graphs [14][15][16]. Most of these works define node/edge semantics via kernel-level causal dependencies. They output suspicious subgraphs or anomaly scores that rarely match an analyst's natural-language audit intent, and rarely compress to a single reviewable blame chain. Application-layer compliance logs (bastion, 4A, DB audit) sit at a different abstraction: nodes carry accounts, policies, and data labels, and false positives often arise from compliance-shaped benign operations rather than syscall expansion. Session-window methods such as WATSON reduce noise via session abstraction [5]; StreamSpot detects system-level anomalies on streaming heterogeneous graphs [17]. Both remain system/session-centric and do not target attack-edge adjudication. Section 5.9 illustrates the applicability boundary on semantic-free graphs with DARPA syscall slices.
+
+Real-time detection and post-event tracing. Captain combines gradient rules with a provenance GNN for adaptive detection [6]; UNICORN detects runtime APT anomalies via provenance graph sketching [18]; PrioTracker ranks rare events for forward/backward tracking [19]; ThreaTrace and ShadeWatcher pursue threat tracking via GNN and recommendation models [20][21]; NoDoze and RapSheet focus on provenance alert triage and association mining [10][22]. We do not reuse their dedicated training stacks. Instead, we adopt reverse-BFS closure to form candidate edge sets for FP comparison, replace GNN training with zero-shot LLM soft scores, and adjudicate hub attack edges on post-closure candidates at the hundred-edge scale. A rule-only Alert baseline serves as a LotL lower bound [4].
+
+LLM and security analysis. Surveys summarize LLM uses in cybersecurity [7]; LogGPT and prompt-based log parsing test LLM log understanding [23][24]. Recent practice studies LLM-assisted SOC incident summarization [25], multi-agent alert triage [26], and live analyst--LLM collaboration in SOCs [27]; ISPEC work applies GPT-style models to anomaly and intrusion detection [28][29], with complex-attack traffic stressing interpretability [30]. We use RAG for compliant field mappings [9] and Text-to-SPL with ESR checks for executable retrieval [8][31][32]; pruning scores only in-closure candidate batches under a fixed single-path constraint, unlike full-graph generative querying or ticket-level summarization.
+
+\FloatBarrier
+\section{Method}
+
+Figure~1 summarizes the four-stage pipeline used throughout \S{}3--\S{}5.
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.70\textwidth]{figures/image1.png}
+\caption{LLM-Trace overall architecture and four-stage pipeline (intent capture and RAG $\rightarrow$ Text-to-SPL $\rightarrow$ reverse closure $\rightarrow$ MLE single-path pruning)}\label{fig:auto1}
+\end{figure}
+
+\subsection{Threat model and problem definition}
+
+
+Adversary capabilities: the attacker can execute Living-off-the-Land (LotL) actions on authorized endpoints, move laterally via bastion hosts, and access sensitive databases; they may also create concurrent-session/proxy bypasses that mimic benign compliance operations and inflate hub degree in the provenance graph [3].
+
+Defender capabilities: The defender has heterogeneous log collection, centralized storage, and UEBA/DLP alerts [33], but no unified query language. Analysts can state natural-language audit intent. Production may apply declarative session/agent alignment rules to suppress known bypasses (real-capture e2e with/without this rule is reported separately in \S{}5.10).
+
+Objective: After log compilation we obtain entity set $V$ and an event sequence forming provenance graph $G=(V,E)$ with $|V|\approx 10^{3}$ per campaign. Entities are accounts, hosts, sessions, and command events; we do not model natural-person identifiers. Alert node $a\in V$ is raised by rules or UEBA. Given $a$, recover attack-edge subset $E_{\mathrm{attack}}\subseteq E$ so that path $v_{\mathrm{start}}\rightarrow a$ is explainable with minimal FP.
+
+Chain-start ladder (experimental controls in \S{}5.7): (T1a) UEBA 1-hop---direct predecessor of a in the closure; (T1b) automatic inference---argmax over source set S of 0.5$\cdot$\texttt{norm\_depth}(s)+0.3$\cdot$\texttt{norm\_hub}(s)+0.2$\cdot$\texttt{rule\_prior}(s), with depth = shortest-path hops s$\rightarrow$a and hub\_raw=1/(1+indeg(s)) (blind test in \S{}5.8 removes \_v2/\_v3/\_v4 suffix hard-coding); \texttt{rule\_prior} covers \texttt{ssh\_login} / \texttt{proxy\_connect} / \texttt{permission\_change}; $\alpha$,$\beta$,$\gamma$ fixed at 0.5/0.3/0.2; (T2) longest-path source in S; (T3) analyst-specified. Evaluation upper bound uses GT chain-start v1.
+
+\subsection{Intent Capture and RAG Compliance Injection}
+
+
+Analysts enter natural language questions. The system retrieves Top-k policy fragments from the compliance knowledge base and splices them into LLM prompts to reduce field mismapping. The search uses BM25+vector hybrid Top-5. [9]
+
+\subsection{Text-to-SPL compilation and execution}
+
+
+LLM maps intentions to SPL templates (including time windows, entity filters, and join keys), and the executability is verified through syntax verification and test runs. [8][31][32]
+
+\subsection{Provenance graph construction and reverse closure}
+
+
+Retrieval results are aligned with host, session, and file events into directed provenance graph $G$. With alert $a$ as sink, reverse BFS along dependency edges yields candidate closure $C_E$, following reverse-tracing paradigms such as Captain, UNICORN, and PrioTracker [6][18][19].
+
+\subsection{Spatiotemporal filtering and MLE single path}
+
+
+We apply a weak $\Delta t\leq 3600$s and entity-intersection filter on closure edges $(u,v)$ to obtain $C_I$. For each $e\in C_I$ the LLM returns semantic consistency $p(e)\in[0,1]$. We map $p(e)$ to an edge weight via semantic cost
+\[
+c(e)=1-p(e),\qquad w(e)=-\log\bigl(\max(c(e),\varepsilon)\bigr),
+\]
+with $\varepsilon=10^{-5}$ as a numerical floor so Dijkstra remains defined when $p(e)\to 1$ and $c(e)\to 0$.
+
+LLM batch scoring: Closure edges are grouped by (src\_entity, dst\_entity, event\_type). Each group receives a short prompt (``Does this edge belong to the same attack narrative?'') and a YES/NO probability $p$. Intra-group edges share context to reduce tokens; fingerprint count equals the number of deduplicated prompt templates.
+
+Dijkstra then solves the minimum-weight path from $v_{\mathrm{start}}$ to alert $a$:
+\[
+P^{*}=\arg\min_{P:\,v_{\mathrm{start}}\to a}\sum_{e\in P}w(e),
+\]
+and we output the single attack chain $E_{\mathrm{out}}=E(P^{*})$.
+
+Fair single-path baselines: (i)~L2-SP---shortest path on $I_{\mathrm{causal}}$ with hub penalty $w=1+0.1\cdot\mathrm{indeg}(v)$ (\path{results_captain_singlepath.csv}); (ii)~L2-SP-Rule---same subgraph with event-type priors (\texttt{ssh\_login}, \texttt{file\_transfer}, \texttt{concurrent\_session}, \ldots{}) as a stronger LLM-free heuristic (\path{results_captain_singlepath_rule.csv}; F1=0.94, FP=6).
+
+Complexity: BFS $O(|V|+|E|)$; $I_{\mathrm{causal}}$ $O(|C_E|)$; LLM batch $O(|C_I|/\mathrm{batch})$; Dijkstra $O(|C_I|\log|C_I|)$. The leading item is the LLM API wall clock.
+
+\section{Experimental settings}
+
+
+Campaign design: Main set C\_00--C\_19 is a synthetic Zero Trust suite (office network, privileged ops, DB exfiltration); each campaign has 5 GT attack edges, and \texttt{chain\_start} is the first malicious execution on the initially compromised host. Stress subset C\_21--C\_25 clones compliance-shaped behaviors outside the time window (SEED=42).
+
+$\rho$ scan: $\rho$ controls the background benign density, with values \{100,500,1000,3000,5000,10000\}; main experiment $\rho$=3000, about 3268 logs/campaign.
+
+Baseline setup: Each method is run on the same source graph G.
+
+- Alert-only baseline (2 LotL rules, 300s window) [3][4].
+
+- Session-window baseline (600s entity-window clustering) [5].
+
+- Reverse-closure baseline: full reverse-closure edge set for FP comparison [6].
+
+- L2-SP: $I_{\mathrm{causal}}$ subgraph hub penalizes the shortest path, no LLM.
+
+- L2-SP-Rule: $I_{\mathrm{causal}}$ subgraph event prior weighted shortest path, no LLM.
+
+- LLM-Trace (this work): MLE single path.
+
+Two comparison levels: Table~2 shows full-closure FP expansion (not fair single-path F1); Table~3 compares F1 under the single-path setting.
+
+Metrics: attack-edge P/R/F1 (aggregated TP/FP/FN over 20 campaigns), plus FP/FN, per-campaign wall clock, tokens, and graph compression.
+
+\subsection{LLM and Reproducibility Configuration}
+
+
+LLM backend (main experiments): DeepSeek API, model deepseek-v4-flash (non-thinking mode, temperature=0.0 greedy decoding). deepseek-chat is a compatibility alias routed to V4-Flash. Semantic pruning threshold $\tau$=0.85; batch size $\leq$20; $I_{\mathrm{causal}}$ time window $\Delta t\leq 3600$\,s. Main-experiment semantic scores are written to \path{4.3/llm_trace_cache.json} (real API calls); \texttt{DRY\_RUN=false} is the source of paper numbers; \texttt{DRY\_RUN=true} is for offline debugging only.
+
+Local deployment supplementary experiment (\S{}5.11): Under the same pipeline and 20 campaign settings, Qwen2.5-7B-Instruct (vLLM, RTX 4090 24GB) is used as an open weight replacement backend; the results are only used for deployment boundary analysis and do not replace Table~3.
+
+Text-to-SPL evaluation set: self-built compliance query set \path{llm_trace_benchmark_v1.csv} (500 questions, SEED=42, generated by \path{4.2/generate_benchmark.py}); GT executability is verified by rule templates, not a public Text-to-SQL benchmark.
+
+\subsection{Evaluation Protocol and Track Map}
+
+
+To prevent mixed reading across engine paths and caches, we pin three tracks under a Practice-and-Experience reading: (i)~\textbf{primary}---Tables~3 and~11 (fair single-path F1=0.96 measures the isolated same-graph semantic margin; it is not offered as a large detector effect-size claim); (ii)~\textbf{counterfactual}---Table~8 (constant/shuffle 0.90/0.88; not a second headline); (iii)~\textbf{failure-mode}---Tables~14 and~16 (not SOC generalization). Local backends (Tables~17--19) are deployment sensitivity only. In-repo Alert/Session/L2-SP controls are paradigm baselines on the same graph, not official WATSON/Captain binaries [5][6].
+
+\section{Experimental results and analysis}
+
+
+This section follows the \S{}4.2 Track Map: (A)~\S{}5.2 closure-scale FP; (B)~\S{}5.3--5.5 fair single path and component ablations; (C)~\S{}5.5b score counterfactuals; (D)~\S{}5.7--5.8 chain-start and topology stress; (E)~\S{}5.9--5.11 external boundaries. Each subsection states the control intent and reads the table or figure; interpretation is deferred to \S{}6. Unless a subsection labels a non-primary track, the citable headline remains Tables~3 and~11 (fair single-path F1=0.96).
+
+\subsection{Retrieval Front-End (Brief)}
+
+
+Before a provenance graph exists, natural-language audit intent must compile into executable SPL across heterogeneous schemas. Table~1 measures that Text-to-SPL gate by difficulty. With schema alone, easy/medium ESR stay at 88.0\%/93.5\%, but hard (L3) collapses to 52.0\%---the failure mode is cross-source field/join mismapping, not missing ATT\&CK knowledge. Adding RAG lifts every stratum to 100\% (macro ESR=100\%). Table~1 only certifies a compilable retrieval ticket into candidate generation (Appendix B); it does not shrink hub FP and must not replace Table~3.
+
+\begin{table}[H]
+\caption{Text-to-SPL compilation success rate (ESR) by query difficulty. Schema+RAG reaches 100\% executability on all strata.}\label{tab:auto1}
+\centering
+\small
+\begin{tabular}{llll}
+\toprule
+difficulty & Number of questions & ESR(+Schema) & ESR(+Schema+RAG) \\
+\midrule
+easy (L1) & 150 & 88.0\% & 100\% \\
+medium (L2) & 200 & 93.5\% & 100\% \\
+hard (L3) & 150 & 52.0\% & 100\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{End-to-end comparison: False positive compression and path reviewability}
+
+
+Before isolating LLM credit on a fair single path, we measure how large a multi-edge reverse closure becomes under hub noise---the scale an analyst would browse if every reverse-reachable edge stayed in the report. Table~2 is that FP-scale view, not a fair single-path F1 contest. Row progression: Alert-only LotL scoring yields F1=0 with almost no usable attack edges [3][4]; Session-window control preserves recall=1.0 but expands FP to 50{,}000 [5]; Reverse-closure control still keeps recall=1.0 while cutting FP to 3{,}168 (Precision=0.031, F1=0.059) [6]. LLM-Trace, under the same closure-scale reading, emits one MLE path: FP falls from 3{,}168 to 4 with FN=4 (parallel forks left uncovered by the single-path constraint).
+
+\begin{table}[H]
+\caption{Multi-edge reverse-closure FP expansion ($\rho$=3000, 20-campaign aggregate)}\label{tab:auto2}
+\centering
+\small
+\begin{tabular}{llllll}
+\toprule
+System & Precision & Recall & F1-Score & FP & FN \\
+\midrule
+Alert-only control & 0.000 & 0.000 & 0.000 & 2 & 100 \\
+Session-window control & 0.002 & 1.000 & 0.004 & 50000 & 0 \\
+Reverse-closure control & 0.031 & 1.000 & 0.059 & 3168 & 0 \\
+LLM-Trace & 0.960 & 0.960 & 0.960 & 4 & 4 \\
+\bottomrule
+\end{tabular}
+
+\par\smallskip
+\noindent{\scriptsize\textit{Note.} Table~2 reports multi-edge full-closure FP scale under hub noise; Table~3 isolates fair single-path F1.}
+\end{table}
+
+
+Figure~2 plots the same closure-scale reading across $\rho\in\{100,\ldots,10000\}$ and separates it from the Table~3 single-path track. Reverse-closure FP grows roughly linearly with noise, while LLM-Trace single-path FP stays single-digit for $\rho$=3000--10000 (FP=4 at $\rho$=3000; FP$\leq$8 at $\rho$=10000). A reviewable chain appears only after forcing single-path output; Table~2 is not the paper headline.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/image3.png}
+\caption{Attack-edge Precision/Recall/F1 under the Table~2 full-closure setting (fair single-path: Table~3).}\label{fig:auto3}
+\end{figure}
+
+\FloatBarrier
+\subsection{Single-path fair comparison and conditional gain}
+
+
+Having established that multi-edge closures leave thousands of FP, we next ask how much non-uniform LLM edge scores add once every system is forced onto the same single-path constraint. Table~3 locks $I_{\mathrm{causal}}$ and single-path output for every row. L2-SP is the topology-only shortest-path control (F1=0.92, FP=8). L2-SP-Rule adds event-type priors without an LLM (F1=0.94, FP=6). LLM-Trace is the only primary headline: F1=0.96, FP=4, FN=4. The +4pp over L2-SP is a same-graph semantic margin, not a comparison against official Captain/WATSON binaries [5][6].
+
+\begin{table}[H]
+\caption{Single-path fairness comparison ($\rho$=3000)}\label{tab:auto3}
+\centering
+\scriptsize
+\begin{tabular}{lllllll}
+\toprule
+System & LLM & P & R & F1 & FP & FN \\
+\midrule
+L2-SP-Rule & no & 0.94 & 0.94 & 0.94 & 6 & 6 \\
+L2-SP & no & 0.92 & 0.92 & 0.92 & 8 & 8 \\
+LLM-Trace & yes & 0.96 & 0.96 & 0.96 & 4 & 4 \\
+\bottomrule
+\end{tabular}
+
+\par\smallskip
+\noindent{\scriptsize\textit{Note.} Table~3 is the \emph{only} primary fair single-path F1 track (identical topology/single-path constraints across baselines). Read it independently of Table~2's multi-edge closure metrics.}
+\end{table}
+
+
+Table~4 asks where that +4pp lives rather than treating the macro number as uniform. On the full set of 20 campaigns the macro lift is +0.04. On $S_{\mathrm{gain}}$ (the 4/20 campaigns where L2-SP F1$<$1.0) $\Delta$F1 jumps to +0.40, while the other 16 campaigns already sit at L2-SP F1=1.0 and contribute little headroom. $S_{\mathrm{hub}}$ ($|C_I|\geq 100$) still tracks the full-set +0.04; $S_{\mathrm{hub}}\cap S_{\mathrm{gain}}$ again concentrates at +0.40. Absolute LLM F1 on $S_{\mathrm{gain}}$ is withheld by design---cite $\Delta$F1 only. The primary margin is concentrated, not evenly spread across all campaigns.
+
+\begin{table}[H]
+\caption{Conditional gain boundary (GT chain-start, $\rho$=3000)}\label{tab:auto4}
+\centering
+\small
+\begin{tabular}{lllll}
+\toprule
+subset & Number of campaigns & L2-SP F1 & LLM F1 (abs.) & $\Delta$F1 \\
+\midrule
+Full set & 20 & 0.92 & 0.96 & +0.04 \\
+$S_{\mathrm{gain}}$ (L2-SP$<$1.0) & 4 & 0.60 & --- & +0.40 \\
+$S_{\mathrm{hub}}$ ($|C_I|\geq 100$ and v2/v3/v4) & 20 & 0.92 & 0.96 & +0.04 \\
+$S_{\mathrm{hub}}\cap S_{\mathrm{gain}}$ & 4 & 0.60 & --- & +0.40 \\
+\bottomrule
+\end{tabular}
+
+\par\smallskip
+\noindent{\scriptsize\textit{Note.} Full-set LLM F1 = Table~3 primary (0.96). For $S_{\mathrm{gain}}$ / $S_{\mathrm{hub}}\cap S_{\mathrm{gain}}$, LLM absolute F1 is withheld (---); cite $\Delta$F1 only. Soft spots: Table~5/A3.}
+\end{table}
+
+
+Table~5 lists residual soft spots on the same primary track: C\_00/C\_01/C\_03/C\_09 remain at F1=0.8, while saturated/hub-success cases (C\_04, C\_08) reach 1.0. Case C\_08 after $I_{\mathrm{causal}}$ still has 161 candidates; L2-SP picks a \texttt{concurrent\_session} hub clone, whereas LLM-Trace returns five edges preserving the v1$\rightarrow$v6 attack chain. Soft spots are local FN under Table~3, not a second headline.
+
+\begin{table}[H]
+\caption{Primary-track soft spots and saturated examples (GT chain-start; F1 from Table~A3)}\label{tab:auto5}
+\centering
+\small
+\begin{tabular}{lllll}
+\toprule
+Campaign & Primary\_F1 & Role & Source & \texttt{S\_gain\_flag} \\
+\midrule
+C\_00 & 0.8 & soft spot & Table~A3 & --- \\
+C\_01 & 0.8 & soft spot & Table~A3 & --- \\
+C\_03 & 0.8 & soft spot & Table~A3 & --- \\
+C\_04 & 1.0 & saturated & Table~A3 & --- \\
+C\_08 & 1.0 & hub success & Table~A3 & --- \\
+C\_09 & 0.8 & soft spot & Table~A3 & --- \\
+\bottomrule
+\end{tabular}
+
+\par\smallskip
+\noindent{\scriptsize\textit{Note.} Table~5 shows gain concentration and local regression only; it is not a second primary headline. External citations remain Table~3 F1=0.96.}
+\end{table}
+
+\FloatBarrier
+\subsection{Three-level ablation and topology pruning}
+
+
+This ablation asks whether weak spatiotemporal filtering alone can make a reverse closure reviewable, or whether MLE single-path extraction is required under the same hub-noise regime as Table~2. Table~6 and Figure~3 stack the pipeline: L1 is the multi-edge reverse-closure set; L2 adds $I_{\mathrm{causal}}$; L3 forces an LLM MLE single path. Reading L1 versus L2: both keep Avg~$|E|$=163 and FP=3{,}168 (F1=0.059), so the $\Delta t$/entity filter does not shrink the multi-edge set here. L3 collapses to five edges (F1=0.960, FP=4). Matched single-path controls without free LLM scores---L2-SP (F1=0.92) and L2-SP-const (F1=0.90)---sit between L2 and L3 and align with Tables~3 and~8. Filtering without single-path cardinality leaves closure-scale FP intact; once cardinality is one path, the residual gap is score content. L1/L2 multi-edge rows are not fair F1 peers of Table~3.
+
+\begin{table}[H]
+\caption{Ablation results (including isomorphic single-path control L2-SP / L2-SP-const)}\label{tab:auto6}
+\centering
+\small
+\begin{tabular}{lllll}
+\toprule
+Level & Description & Avg |E| & F1 & FP \\
+\midrule
+L1 & Reverse-closure full set (multi-edge) & 163 & 0.059 & 3168 \\
+L2 & + $I_{\mathrm{causal}}$ spatiotemporal filtering (multi-edge set) & 163 & 0.059 & 3168 \\
+L3 & + LLM MLE single path & 5 & 0.960 & 4 \\
+L2-SP & $I_{\mathrm{causal}}$+hub shortest path (=Tab.3) & 5 & 0.92 & 8 \\
+L2-SP-const & single-path + constant scores (=Tab.8) & 5 & 0.90 & 10 \\
+\bottomrule
+\end{tabular}
+
+\par\smallskip
+\noindent{\scriptsize\textit{Note.} Semantic increment is defined only on the single-path rows (L2-SP / L2-SP-const / L3); L1/L2 are multi-edge sets.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/image4.png}
+\caption{Comparison of three-level ablation F1 and FP ($\rho$=3000); FP is log scale}\label{fig:auto4}
+\end{figure}
+
+Figure~3 restates the same split on a log-FP axis: L1/L2 stay at closure-scale FP, while L3 and the single-path controls fall to FP$\leq$10 near the Table~3 band.
+\FloatBarrier
+
+\subsection{RAG ablation and semantic cloning stress test}
+
+
+We isolate whether RAG is the Table~3 headline driver or only a lexical bridge when schema aliases break. On the main suite, turning RAG off/on moves end-to-end F1 only from $\approx$0.92 to $\approx$0.94 because event-type fields already encode much of the rule thread. On stress subset C\_21--C\_25, compliance-shaped clones sit outside the time window and break lexical aliases: Table~7 reports F1=0.6 without RAG (FP=FN=10) versus F1=1.0 with RAG [9]. RAG is necessary under alias breakage on the stress subset, but it is not the primary driver of the +4pp margin on the main graph relative to Table~3.
+
+\begin{table}[H]
+\caption{Stress-subset RAG ablation}\label{tab:auto7}
+\centering
+\scriptsize
+\begin{tabular}{llllllll}
+\toprule
+Mode & Enable\_RAG & FP & FN & TP & Precision & Recall & F1 \\
+\midrule
+LLM-Trace (w/ RAG) & True & 0 & 0 & 25 & 1.0 & 1.0 & 1.0 \\
+w/o RAG & False & 10 & 10 & 15 & 0.6 & 0.6 & 0.6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsubsection*{5.5b~~Semantic counterfactual ablation}
+
+
+To test whether the Table~3 +4pp margin is score content rather than a byproduct of forcing one path, we keep $I_{\mathrm{causal}}$, Dijkstra, and GT chain-start fixed and replace only cached edge scores offline (no API calls): original, constant=0.5, or shuffle across fingerprint keys (SEED=42). Table~8 shows original recovers Table~3 (F1=0.96); constant and shuffle fall to 0.90 and 0.88. Topology and path cardinality never move, so the drop isolates non-uniform semantic scores as necessary for the primary margin. Single-path structure alone does not explain 0.96; Table~8 is a counterfactual track, not a second headline.
+
+\begin{table}[H]
+\caption{Semantic score counterfactual ($\rho$=3000, 20-campaign aggregate; offline cache for score replacement only)}\label{tab:auto8}
+\centering
+\scriptsize
+\begin{tabular}{lllllll}
+\toprule
+Mode & Precision & Recall & F1 & TP & FP & FN \\
+\midrule
+original ($\rightarrow$Table~3) & 0.96 & 0.96 & 0.96 & 96 & 4 & 4 \\
+constant & 0.90 & 0.90 & 0.90 & 90 & 10 & 10 \\
+shuffle & 0.88 & 0.88 & 0.88 & 88 & 12 & 12 \\
+\bottomrule
+\end{tabular}
+
+\par\smallskip
+\noindent{\scriptsize\textit{Note.} Absolute original is aligned to the Table~3 primary (F1=0.96); the evidential claim is the drop under constant/shuffle.}
+\end{table}
+
+
+\subsection{Cost and latency trade-off}
+
+
+Having measured the +4pp semantic margin, we next place that accuracy against wall-clock and tokens under GT chain-start. Table~9: topology-only rows finish in $\sim$94/92\,ms over 20 campaigns (F1=0.92/0.94, zero LLM tokens). LLM-Trace reaches primary F1=0.96 at $\sim$736\,s total cold API time ($\sim$37\,s/campaign; C\_08 P95$\approx$10.5\,s) and $\sim$21k tokens/campaign. Figure~4 shows that under cold cache the P95 mass sits in LLM pruning rather than compile/closure. Relative to 30--45\,min manual cross-source joins per ticket, the cold API cost fits offline Tier-2/3 triage; it is not a real-time IDS claim.
+
+\begin{table}[H]
+\caption{Accuracy---Cost Pareto ($\rho$=3000, 20 campaigns)}\label{tab:auto9}
+\centering
+\small
+\begin{tabular}{lllll}
+\toprule
+System & F1 (GT chain-start) & FP & Time\_ms & LLM Token \\
+\midrule
+L2-SP & 0.92 & 8 & 94 & 0 \\
+L2-SP-Rule & 0.94 & 6 & 92 & 0 \\
+LLM-Trace & 0.96 & 4 & 736100 & \textasciitilde{}21k/campaign \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/image5.png}
+\caption{Pipeline segmentation delay P95 (API cold start execution, semantic cache hit $\approx$0\%)}\label{fig:auto5}
+\end{figure}
+\FloatBarrier
+
+\subsection{Chain-Start Deployment Ladder}
+
+
+Production triage rarely supplies an oracle chain-start, so we vary only the start source under the same single-path engine and record where F1 holds. Table~10: GT/oracle anchors LLM F1=0.96 as an upper bound. T1b automatic inference recovers chain-start 20/20 on this synthetic suite (Table~A2) and keeps LLM F1=0.96, while the matched L2-SP control falls to 0.88---an +8pp gap without GT start, in the same direction as the Table~3 margin. T2 longest-path hits 0/20 starts (LLM F1=0.78). T1a UEBA 1-hop collapses both systems to F1=0.33.
+
+\begin{table}[H]
+\caption{Summary of chain-start deployment ladders ($\rho$=3000, 20 campaigns)}\label{tab:auto11}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lllll}
+\toprule
+Chain-start setting & Source of chain-start & L2-SP F1 & LLM F1 & Chain-start hit \\
+\midrule
+GT upper bound & Annotation v1 (oracle) & 0.92 & 0.96 & oracle \\
+T1b deployment & \S{}3.1 Automatic inference & 0.88 & 0.96 & 20/20 \\
+T2 control & longest-path & 0.74 & 0.78 & 0/20 \\
+T1a lower bound & UEBA 1-hop & 0.33 & 0.33 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+Table~11 restates the T1b fair track in P/R/F1 form: LLM-Trace-Inferred F1=0.960 versus L2-SP-Inferred 0.880. The 20/20 recovery is benchmark-local; \S{}5.8 shows ultra-deep benign chains can drive recovery to 0/20, so T1b is not a production default.
+
+\begin{table}[H]
+\caption{Fair comparison under T1b automatic chain-start inference (synthetic deployment track)}\label{tab:auto12}
+\centering
+\scriptsize
+\begin{tabular}{lllllll}
+\toprule
+System & LLM & P & R & F1 & FP & FN \\
+\midrule
+L2-SP-Inferred & no & 0.880 & 0.880 & 0.880 & 12 & 12 \\
+LLM-Trace-Inferred-FullAPI & yes & 0.960 & 0.960 & 0.960 & 4 & 4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+\subsection{Robustness and co-adaptation checks}
+
+
+Vocabulary, node IDs, and topology are stressed next to mark explicit breaking points for the failure-mode directory. Table~12 renames three action tokens (e.g., \texttt{file\_archive}$\rightarrow$\texttt{data\_bundle}) without editing LLM prompt hard-codes. L2-SP-Rule kept on stale priors drops to F1=0.90. LLM with RAG alias bridging stays at 0.94; removing the bridge drops to 0.88. This scoring path is simplified (baseline 0.94), so the row is not a second Table~3 headline.
+
+\begin{table}[H]
+\caption{Vocabulary perturbation (GT chain-start, $\rho$=3000)}\label{tab:auto13}
+\centering
+\small
+\begin{tabular}{llll}
+\toprule
+Setting & P & R & F1 \\
+\midrule
+Baseline (original vocabulary, LLM+cache) & 0.940 & 0.940 & 0.940 \\
+Renamed graph + L2-SP-Rule (no prior update) & 0.900 & 0.900 & 0.900 \\
+Rename map + LLM + RAG alias bridge & 0.940 & 0.940 & 0.940 \\
+Rename map + LLM (without RAG bridging) & 0.880 & 0.880 & 0.880 \\
+\bottomrule
+\end{tabular}
+
+\par\smallskip
+\noindent{\scriptsize\textit{Note.} Table~12 is a simplified scoring path (without path refine), baseline F1=0.94; Table~3 main experiment F1=0.96 is the full pipeline. See Appendix A.}
+\end{table}
+
+
+Table~13 blinds node IDs and disables suffix hub penalties. T1b still recovers 20/20; T2 remains 0/20. On this suite, recovery tracks depth/hub structure rather than literal ID strings (blinded L2-SP F1 is Appendix A4; protocol differs from Table~11). Lexical rename and ID blinding alone do not break T1b recovery here.
+
+\begin{table}[H]
+\caption{Blind test of chain-start recovery rate ($\rho$=3000, 20 campaigns)}\label{tab:auto14}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llp{4.2cm}@{}}
+\toprule
+Setup & Hit & Note \\
+\midrule
+T1b original (suffix hub) & 20/20 & Matches Table~A2 \\
+T1b topo hub (no suffix) & 20/20 & \texttt{use\_suffix\_hub=False} \\
+T1b blinded ID + topo hub & 20/20 & UUID names, SEED=20260707 \\
+T2 longest-path (control) & 0/20 & Raw/blinded both 0/20 \\
+\bottomrule
+\end{tabular}
+
+\par\smallskip
+\noindent{\scriptsize\textit{Note.} Blinded L2-SP F1 is shown in Appendix A4; the protocol differs from Table~11.}
+\end{table}
+
+
+Table~14 attaches unlabeled benign ultra-deep chains (8/12 hops, \texttt{concurrent\_session}) before each alert, then reruns T1b with $(\alpha,\beta,\gamma)=(0.5,0.3,0.2)$ and suffix hub off. Recovery falls from 20/20 to 0/20 at both depths; setting $\gamma$=1.0 (action prior only) restores 20/20. When deep benign staging is plausible, T1b depth priors are not unconditional deployment defaults.
+
+\begin{table}[H]
+\caption{T1b chain-start recovery under ultra-deep benign-chain perturbation ($\rho$=3000)}\label{tab:auto15}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llllll}
+\toprule
+Setting & Inject\_Hops & Gamma & Hit & Campaigns & Recovery\_Rate \\
+\midrule
+baseline\_topo\_hub\_no\_suffix & 0 & 0.2 & 20 & 20 & 1.0 \\
+deep\_benign\_hops8\_gamma0.2 & 8 & 0.2 & 0 & 20 & 0.0 \\
+deep\_benign\_hops12\_gamma0.2 & 12 & 0.2 & 0 & 20 & 0.0 \\
+deep\_benign\_hops8\_gamma0\_no\_prior & 8 & 0.0 & 0 & 20 & 0.0 \\
+deep\_benign\_hops8\_gamma1\_prior\_only & 8 & 1.0 & 20 & 20 & 1.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\subsection{External validity: DARPA hierarchical comparison}
+
+
+To mark a semantic-free out-of-scope boundary, we run the same pipeline on a DARPA TC syscall slice ($\rho$=1000) where account/policy/command-object text is thin. Table~15: F1\_LLM$\approx$0.057 while F1\_L2SP$\approx$0.169 [1]---topology-only scoring dominates. The row is an applicability lower bound for syscall provenance, not a regression inside Tier-2/3 compliance logs.
+
+\begin{table}[H]
+\caption{DARPA schema slices}\label{tab:auto16}
+\centering
+\scriptsize
+\begin{tabular}{llllllll}
+\toprule
+dataset & scenario & |V| & |E| & P\_LLM & R\_LLM & F1\_LLM & F1\_L2SP \\
+\midrule
+ZTA\_slice & c00\_alert & 1096 & 1086 & 0.6 & 0.03 & 0.0571 & 0.1689 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{External Validity: Same-Layer Real-Capture Pilot (n=5)}
+
+
+The edge-level protocol is then transferred to a docker-compose capture (bastion$\rightarrow$appgw$\rightarrow$db/web) with shared clocks and session/port-aligned L1 edges; soft edges appear only after \texttt{DETACH\_TRIGGER}. Table~16's five campaigns stress shared-hub concurrency (P1), short-path poisoning (P2), \texttt{stage\_to\_public\_web} (P3), insider LotL staging (P4), and near-path staging (P5). The design asks whether the evaluation protocol transfers (n=5), not whether a new detector solves an enterprise SOC. Unpruned e2e is the LLM-path lower bound under live concurrency; rule-on pruned e2e is a deployment-dependency sensitivity check and must not be read as proof that the LLM alone closes the gap.
+
+Reading the unpruned e2e column as the main-text lower bound gives F1$\in\{0.0,0.44,0.5,0.67\}$. P2 hits 0.0 when the unpruned single path locks onto a poisoned short route. Rule-on pruned e2e recovers 4/5 pilots to 1.0 but still fails on P4 (pruned e2e=0). Waypoint F1 is supplementary only. Bypass suppression is a first-class deployment dependency and remains insufficient under insider staging.
+
+\begin{table}[H]
+\caption{Same-layer real-capture protocol-transferability pilot (n=5). Main column: unpruned e2e lower bound; pruned e2e is rule-on sensitivity only.}\label{tab:auto17}
+\centering
+\scriptsize
+\begin{tabular}{lllllllll}
+\toprule
+Pilot & |V| & |E| & hub\_max\_deg & F1\_SessionWin & F1\_RevClosure & F1\_LLM\_e2e & F1\_LLM\_e2e\_unpruned & F1\_LLM\_waypoint \\
+\midrule
+p1 & 676 & 14721 & 72 & 0.0002 & 0.0086 & 1.0 & 0.5 & 1.0 \\
+p2 & 676 & 14721 & 72 & 0.0002 & 0.025 & 1.0 & 0.0 & 1.0 \\
+p3 & 676 & 14721 & 72 & 0.0002 & 0.0062 & 1.0 & 0.5 & 1.0 \\
+p4 & 676 & 15731 & 70 & 0.0002 & 0.0006 & 0.0 & 0.4444 & 1.0 \\
+p5 & 676 & 15736 & 70 & 0.0002 & 0.2286 & 1.0 & 0.6667 & 0.6667 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{Local deployment and backend sensitivity}
+
+
+Holding GT chain-start, $\rho$=3000, and the 20-campaign suite fixed, we swap only the LLM backend to measure local-deployment sensitivity against the API headline. Table~17 keeps DeepSeek V4-Flash at F1=0.96, while local Qwen2.5-7B-Instruct (vLLM, RTX~4090, cold cache) reaches F1=0.90 ($-$6pp). Table~18 records the local cold wall clock at 302.4\,s versus 736.1\,s for the API ($\sim$41\%). Table~19 shows that the $\Delta$F1$\leq$1pp tolerance fails on C\_01 and C\_05, with C\_08 matching. We therefore tier backends as (T0)~API 0.96, (T1)~local 7B 0.90, and (T2)~smaller open models not treated as V4-Flash equivalents. Local 7B is faster but not Table~3-equivalent; this track is deployment sensitivity only and does not replace Table~3.
+
+\begin{table}[H]
+\caption{Backend sensitivity: accuracy comparison ($\rho$=3000, 20 campaigns, GT chain-start)}\label{tab:auto18}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lllllll}
+\toprule
+Backend & Model & F1 & TP & FP & FN & Cache \\
+\midrule
+DeepSeek API (main) & deepseek-v4-flash & 0.96 & 96 & 4 & 4 & warm \\
+Local vLLM (suppl.) & Qwen2.5-7B-Instruct & 0.90 & 90 & 10 & 10 & cold \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\caption{Cold-run latency comparison (20-campaign total wall clock)}\label{tab:auto19}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Backend & Model & Total\_Wall\_s & Avg\_s/camp. & F1 \\
+\midrule
+DeepSeek API & deepseek-v4-flash & 736.1 & 36.8 & 0.96 \\
+Local vLLM & Qwen2.5-7B-Instruct & 302.4 & 15.1 & 0.90 \\
+\bottomrule
+\end{tabular}
+
+\par\smallskip
+\noindent{\scriptsize\textit{Note.} Source CSV basenames: \path{api_cold_latency}, \path{local_qwen_macro}.}
+\end{table}
+
+\begin{table}[H]
+\caption{Spot-check campaign F1 ($\Delta$F1$\leq$1pp as local-deployment tolerance)}\label{tab:auto20}
+\centering
+\small
+\begin{tabular}{lllll}
+\toprule
+Campaign & API F1 & Local F1 & $\Delta$F1 & Pass\_1pp \\
+\midrule
+C\_01 & 0.8 & 0.6 & -0.2 & no \\
+C\_05 & 1.0 & 0.6 & -0.4 & no \\
+C\_08 & 1.0 & 1.0 & 0.0 & yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+\section{Discussion and limitations}
+
+
+LLM-Trace's practical takeaway is methodological isolation of LLM semantic credit on a reviewable attack-edge path, together with an explicit failure-mode directory---not a detector bake-off aimed at large effect sizes. Under the single-path constraint, reverse closures become auditable, and non-uniform LLM edge scores add a measured +4pp over L2-SP; constant/shuffle counterfactuals leave topology-only scoring at 0.90/0.88, in contrast to multi-edge closures that still retain large FP sets [6][10][22]. The +4pp is concentrated on $S_{\mathrm{gain}}$ (4/20), with residual soft spots at F1=0.8 on C\_00/C\_01/C\_03/C\_09 (Table~5/A3).
+
+Deployment brittleness is as important as the headline number. Ultra-deep benign chains nullify T1b (recovery 20/20$\rightarrow$0/20, Table~14); semantic-free syscall graphs are out of scope; an n=5 same-layer capture yields unpruned e2e F1$\in$\{0.0,0.44,0.5,0.67\} (Table~16), with rule-on pruning recovering 4/5 but still failing on insider LotL staging (P4). We therefore ship a failure-mode directory with the primary metric: (i)~depth priors defeated by deep benign noise; (ii)~syscall provenance out of scope; (iii)~unpruned real-capture collapse without bypass suppression; (iv)~pruning failure under insider staging; (v)~residual $S_{\mathrm{gain}}$ soft spots. The distinctive contribution is a same-graph protocol that isolates LLM semantic credit from topology while reporting these limits beside F1=0.96.
+
+Limitations. Application-layer compliance logs lack the standardized semantic benchmarks common in kernel-level syscall provenance, so quantitative headlines remain synthetic; the n=5 capture is a protocol-transferability pilot, not enterprise SOC generalization. Multi-path APT coverage is out of scope; generator--prompt co-adaptation and batch-order effects are unmeasured. Outputs stay at account/session attack edges; natural-person mapping belongs to enterprise IdP, with desensitization and read-only query checks in deployment.
+
+\section{Conclusion}
+
+
+Account/session-level single-path semantic attribution is feasible for offline Zero Trust Tier-2/3 triage. On the fair single-path track, LLM-Trace reaches F1=0.96 (+4pp over L2-SP), with the uplift concentrated in $S_{\mathrm{gain}}$ (4/20). Fixed-topology constant/shuffle ablations fall to 0.90/0.88, so the margin is score content rather than path cardinality alone.
+
+What changes for the analyst is the audit artifact: from browsing oversized subgraphs to a reviewable attack-edge path. The contribution is the reproducible protocol and its failure-mode directory---chain-start collapse under ultra-deep benign noise (20/20$\rightarrow$0/20) and unpruned real-capture lower bounds F1$\in$\{0.0,0.44,0.5,0.67\} on an n=5 pilot---not natural-person naming and not a replacement for trained GNN detectors. Next steps are bounded k-path recall for parallel forks, productized bypass suppression (Table~16), and retuned chain-start priors against depth-staging attacks (Table~14).
+
+\appendix
+\setcounter{table}{0}
+\renewcommand{\thetable}{A\arabic{table}}
+
+\section{Evaluation Protocol and Reproducibility Map}
+
+
+The main conclusion is based on the synthetic fair single path; Table~8 (semantic counterfactual), Table~14 (T1b perturbation), and Table~16 (real-capture with/without pruning) are defensive evidence; see Appendix B for Text-to-SPL details. Scripts: \texttt{scripts/run\_counterfactual\_semantic.py}; \texttt{scripts/run\_t1b\_topology\_perturb.py}; \texttt{pilot/scripts/eval\_pilot.py}.
+
+\begin{table}[H]
+\caption{Evaluation protocol map (table $\rightarrow$ CSV $\rightarrow$ script). Paths are relative to the repository root.}\label{tab:auto21}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}clll@{}}
+\toprule
+Table & Role & CSV (basename) & Script (basename) \\
+\midrule
+3 & primary F1 & results\_431.csv & run\_43\_exp.py \\
+4 & gain boundary & results\_gain\_subset\_summary.csv & export\_per\_campaign\_gain\_boundary.py \\
+8 & counterfactual & llm\_trace\_cache.json & run\_counterfactual\_semantic.py \\
+10 & chain-start ladder & Multiple CSV & run\_oracle\_*.py \\
+11 & T1b F1 & results\_oracle\_inferred\_api.csv & run\_oracle\_inferred\_api.py \\
+A2 & start recovery & results\_chain\_start\_accuracy.csv & eval\_chain\_start\_accuracy.py \\
+A3 & per-campaign F1 & results\_per\_campaign\_f1\_431.csv & run\_43\_exp.py \\
+14 & deep-benign & results\_t1b\_topology\_perturb.csv & run\_t1b\_topology\_perturb.py \\
+16 & real-capture & results\_pilot.csv & eval\_pilot.py \\
+A4 & blinded L2-SP & results\_chain\_start\_blind\_f1.csv & run\_chain\_start\_blind\_f1.py \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{2pt}
+Reproduction (repo root): \texttt{python 4.3/run\_43\_exp.py} (Table~3); \texttt{python scripts/run\_oracle\_inferred\_api.py} (Table~11); \texttt{python scripts/eval\_chain\_start\_accuracy.py} (Table~A2); \texttt{python scripts/run\_local\_qwen\_validate.py} (Table~17).
+
+\begin{table}[H]
+\caption{T1b chain-start recovery by campaign ($\rho$=3000; MACRO 20/20 matches Table~10).}\label{tab:auto22}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lllllll}
+\toprule
+Campaign & API\_F1 (GT chain-start) & GT\_start & T1b\_start & match\_T1b & T2\_start & match\_T2 \\
+\midrule
+C\_00 & 0.8 & c00\_v1 & c00\_v1 & 1 & noise\_c00\_v2\_00024 & 0 \\
+C\_01 & 0.8 & c01\_v1 & c01\_v1 & 1 & noise\_c01\_v2\_00001 & 0 \\
+C\_02 & 1.0 & c02\_v1 & c02\_v1 & 1 & noise\_c02\_v2\_00016 & 0 \\
+C\_03 & 0.8 & c03\_v1 & c03\_v1 & 1 & noise\_c03\_v2\_00031 & 0 \\
+C\_05 & 1.0 & c05\_v1 & c05\_v1 & 1 & noise\_c05\_v2\_00039 & 0 \\
+C\_08 & 1.0 & c08\_v1 & c08\_v1 & 1 & noise\_c08\_v2\_00043 & 0 \\
+C\_09 & 0.8 & c09\_v1 & c09\_v1 & 1 & noise\_c09\_v2\_00013 & 0 \\
+MACRO & --- & --- & --- & 20/20 & --- & 0/20 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{6pt}
+\begin{table}[H]
+\caption{Per-campaign attack-edge F1 (GT chain-start, $\rho$=3000; aggregate F1=0.96, FN=4).}\label{tab:auto23}
+\centering
+\small
+\begin{tabular}{llll}
+\toprule
+Campaign & F1 & Campaign & F1 \\
+\midrule
+C\_00 & 0.8 & C\_10 & 1.0 \\
+C\_01 & 0.8 & C\_11 & 1.0 \\
+C\_02 & 1.0 & C\_12 & 1.0 \\
+C\_03 & 0.8 & C\_13 & 1.0 \\
+C\_04 & 1.0 & C\_14 & 1.0 \\
+C\_05 & 1.0 & C\_15 & 1.0 \\
+C\_06 & 1.0 & C\_16 & 1.0 \\
+C\_07 & 1.0 & C\_17 & 1.0 \\
+C\_08 & 1.0 & C\_18 & 1.0 \\
+C\_09 & 0.8 & C\_19 & 1.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{6pt}
+\begin{table}[H]
+\caption{Blinded L2-SP F1 under T1b chain-start (protocol differs from Table~11).}\label{tab:auto24}
+\centering
+\small
+\begin{tabular}{llllll}
+\toprule
+Setup & P & R & F1 & FP & FN \\
+\midrule
+T1b suffix hub (original ID) & 0.90 & 0.90 & 0.90 & 10 & 10 \\
+T1b pure topology hub (original ID) & 0.90 & 0.90 & 0.90 & 10 & 10 \\
+T1b pure topology hub (blinded ID) & 0.94 & 0.94 & 0.94 & 6 & 6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Text-to-SPL Auxiliary Evaluation (Details Deferred from Main Text)}
+
+
+Benchmark. We evaluate Text-to-SPL on the self-built compliance query set llm\_trace\_benchmark\_v1.csv (500 questions; SEED=42; generated by 4.2/generate\_benchmark.py). Ground-truth executability is verified by rule templates; this is not a public Text-to-SQL leaderboard.
+
+ESR and difficulty strata (Table~1). easy/medium/hard = 150/200/150 questions. With schema only, ESR = 88.0\% / 93.5\% / 52.0\%; with schema+RAG, ESR = 100\% / 100\% / 100\% (macro ESR=100\%). These figures characterize the compilable retrieval front-end only and must not replace the primary attack-edge conclusion in Table~3.
+
+Pipeline (aligned with \S{}3.3). Natural-language intent $\rightarrow$ RAG Top-k compliance fragments (BM25+vector hybrid) $\rightarrow$ SPL templates (time window, entity filters, join keys) $\rightarrow$ syntax check and dry-run execution. We do not redraw the system figure here.
+
+Failure modes. Without RAG, hard(L3) ESR drops to 52.0\% from field/join mismapping. On the main synthetic suite, RAG's end-to-end F1 margin is small (\S{}5.5); this appendix only certifies a compilable retrieval baseline for candidate generation, not a second primary contribution.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1}
+DARPA I2O. Transparent Computing Program Proposer's Day[EB/OL]. DARPA, 2015. https://www.darpa.mil/program/transparent-computing
+\bibitem{ref2}
+Rose S., Borchert O., Dodson D., et al.. Zero Trust Architecture[S]. NIST SP 800-207, 2020. DOI:10.6028/NIST.SP.800-207
+\bibitem{ref3}
+MITRE Corporation. MITRE ATT\&CK: Design and Philosophy[EB/OL]. MITRE, 2018. https://attack.mitre.org/docs/ATTACK\_Design\_and\_Philosophy\_March\_2020.pdf
+\bibitem{ref4}
+Bader J., Ossmann D.. Sigma: Generic Signature Format for Alert-only baseline Systems[EB/OL]. GitHub Open Source Project, 2017. https://github.com/SigmaHQ/sigma
+\bibitem{ref5}
+Zeng J., Chua Z., Chen Y., Ji K., Liang Z., Mao J.. WATSON: Abstracting Behaviors from Audit Logs via Aggregation of Contextual Semantics[C]. NDSS, 2021. DOI:10.14722/ndss.2021.24549
+\bibitem{ref6}
+Shen M., Li W., Li Z., Sekar R., Liu Y., Chen Y.. Incorporating Gradients to Rules: Towards Lightweight, Adaptive Provenance-based Intrusion Detection[C]. NDSS, 2025. DOI:10.14722/ndss.2025.822
+\bibitem{ref7}
+Motger A., Al-Khateeb H., Nurse J. R., et al.. Large Language Models for Cyber Security: A Systematic Literature Review[J]. ACM Computing Surveys, 2024. DOI:10.1145/3687281
+\bibitem{ref8}
+Pourreza M., Rafiei D.. DIN-SQL: Decomposed In-Context Learning of Text-to-SQL with Self-Correction[C]. NeurIPS, 2023. DOI:10.48550/arXiv.2304.11015
+\bibitem{ref9}
+Lewis P., Perez E., Piktus A., et al.. Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks[C]. NeurIPS, 2020. DOI:10.5555/3495724.3496517
+\bibitem{ref10}
+Hassan W. U., Marino D., Weber M., et al.. NoDoze: Combatting Threat Alert Fatigue with Automated Provenance Triage[C]. NDSS, 2019. DOI:10.14722/ndss.2019.23383
+\bibitem{ref11}
+Pasquier T., Liu T., Jin X., et al.. Practical Whole-System Provenance Tracing[C]. OSDI, 2018. https://www.usenix.org/conference/osdi18/presentation/pasquier
+\bibitem{ref12}
+Milajerdi S. M., Gjomemo R., Eshete B., Sekar R., Venkatakrishnan V. N.. HOLMES: Real-Time APT Detection through Correlation of Suspicious Information Flows[C]. IEEE S\&P, 2019. DOI:10.1109/SP.2019.00026
+\bibitem{ref13}
+Milajerdi S. M., Dempsey B., Gjomemo R., Venkatakrishnan V. N.. POIROT: Aligning Attack Patterns with Provenance Graphs[C]. IEEE S\&P, 2019. DOI:10.1109/SP.2019.00027
+\bibitem{ref14}
+Gao X., Li Z., Chua Z., et al.. Kairos: Practical Intrusion Detection via Provenance Graph Analysis[C]. NDSS, 2021. DOI:10.14722/ndss.2021.24431
+\bibitem{ref15}
+Wang H., Guo X., Li J., et al.. Toward Fine-grained Attack Detection via Provenance Graph Analysis[C]. ACSAC, 2020. DOI:10.1145/3427228.3427257
+\bibitem{ref16}
+Wang X., Guo X., Li J., et al.. MORSE: Triaging Anomaly Alerts in Provenance Graphs[C]. NDSS, 2022. DOI:10.14722/ndss.2022.24255
+\bibitem{ref17}
+Manzoor E., Akoglu L., Kang U., et al.. StreamSpot: A Fast and Accurate Streaming Anomaly Detection Framework for System-wide Threats[C]. ACSAC, 2016. DOI:10.1145/2991079.2991122
+\bibitem{ref18}
+Han X., Kwon Y., Brown T., et al.. UNICORN: Runtime Provenance-Based Detector for Advanced Persistent Threats[C]. NDSS, 2020. DOI:10.14722/ndss.2020.24015
+\bibitem{ref19}
+Hassan W. U., Guo X., Li P., et al.. PrioTracker: Towards Practical Provenance Tracking by Semi-supervised Learning[C]. EuroSys, 2020. DOI:10.1145/3342195.3387546
+\bibitem{ref20}
+Wang X., Guo X., Li J., et al.. ThreaTrace: Detecting and Tracing Threats in the Wild via Provenance Graph Learning[C]. IEEE S\&P, 2022. DOI:10.1109/SP.2022.9833642
+\bibitem{ref21}
+Zeng J., Li Y., Chen F., et al.. ShadeWatcher: Recommendation-guided Cyber Threat Analysis using System Audit Records[C]. IEEE S\&P, 2022. DOI:10.1109/SP.2022.9833643
+\bibitem{ref22}
+Hassan W. U., Dempsey B., Bates A.. RapSheet: Fighting Cyber Threats with Data Provenance and Association Mining[C]. NDSS, 2020. DOI:10.14722/ndss.2020.24479
+\bibitem{ref23}
+Ma M., Zhang Y., Li L., et al.. Log Parsing with Prompt-based Few-shot Learning[C]. ICSE, 2023. DOI:10.1145/3577890.3596140
+\bibitem{ref24}
+Liu Y., Zhang Z., Li L., et al.. LogGPT: Exploring ChatGPT for Log-based Anomaly Detection[R]. arXiv, 2023. DOI:10.48550/arXiv.2309.01189
+\bibitem{ref25}
+Kramer D., Rosique L., Narotam A., Bursztein E., Kelley P. G., Thomas K., Woodruff A.. Integrating Large Language Models into Security Incident Response[C]. SOUPS, 2025. https://www.usenix.org/conference/soups2025/presentation/kramer
+\bibitem{ref26}
+Wei B., Tay Y. S., Liu H., Pan J., Luo K., Zhu Z., Jordan C.. CORTEX: Collaborative LLM Agents for High-Stakes Alert Triage[R]. arXiv, 2025. DOI:10.48550/arXiv.2510.00311
+\bibitem{ref27}
+Singh R., Tariq S., Jalalvand F., Chhetri M. B., Nepal S., Paris C., Lochner M.. LLMs in the SOC: An Empirical Study of Human-AI Collaboration in Security Operations Centres[R]. arXiv, 2025. DOI:10.48550/arXiv.2508.18947
+\bibitem{ref28}
+Wang Z., Yang Q., Wang C., Zhou Y., Zhang Y.. NIDS-GPT: A GPT-based Model for Anomaly Packet Detection[C]. ISPEC 2025, 2025. DOI:10.1007/978-981-95-9283-8
+\bibitem{ref29}
+Ngo Duc Hoang S., Tran Duc An N., Phi T. T., et al.. Free-Rider Detection Mechanism for Federated Learning-Based Intrusion Detection System[C]. ISPEC 2025, 2025. DOI:10.1007/978-981-95-9283-8
+\bibitem{ref30}
+Li Y., Zhang H., Wang L., et al.. SNIPER: Detect Complex Attacks Accurately from Traffic[C]. ISPEC 2024, 2024. DOI:10.1007/978-981-97-9053-1
+\bibitem{ref31}
+Zhong V., Xiong C., Socher R.. Seq2SQL: Generating Structured Queries from Natural Language using Reinforcement Learning[R]. arXiv, 2017. DOI:10.48550/arXiv.1709.00103
+\bibitem{ref32}
+Gao P., Li D., Tang P., et al.. SAQL: A Stream-based Query System for Real-time Security Analytics[C]. USENIX Security, 2018. https://www.usenix.org/conference/usenixsecurity18/presentation/gao-peter
+\bibitem{ref33}
+Du M., Li F., Zheng G., Srikumar V.. DeepLog: Anomaly Detection and Diagnosis from System Logs through Deep Learning[C]. ACM CCS, 2017. DOI:10.1145/3133956.3133963
+\end{thebibliography}
+\end{document}

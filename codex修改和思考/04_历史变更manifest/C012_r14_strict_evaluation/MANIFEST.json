@@ -1,0 +1,121 @@
+{
+  "change": "C012_r14_strict_evaluation",
+  "diffs": [
+    {
+      "changed_lines": 10,
+      "label": "camera_ready/RESPONSE_TO_REVIEWERS_DRAFT.md",
+      "patch": "patches/camera_ready__RESPONSE_TO_REVIEWERS_DRAFT.md.diff"
+    },
+    {
+      "changed_lines": 21,
+      "label": "camera_ready/REVISION_ANALYSIS_ZH.md",
+      "patch": "patches/camera_ready__REVISION_ANALYSIS_ZH.md.diff"
+    },
+    {
+      "changed_lines": 75,
+      "label": "llncs_submit/main.tex",
+      "patch": "patches/llncs_submit__main.tex.diff"
+    }
+  ],
+  "files": [
+    {
+      "bytes": 7831,
+      "path": "patches/camera_ready__RESPONSE_TO_REVIEWERS_DRAFT.md.diff",
+      "sha256": "46C3C7B50C0BB7CD133902DC1E9045105A9057C53CF56F5B27CD6964257CFC97"
+    },
+    {
+      "bytes": 8529,
+      "path": "patches/camera_ready__REVISION_ANALYSIS_ZH.md.diff",
+      "sha256": "6553995F51E13DBE0F19D48D83DD2C3F5D81A2AC2FD97FF2E61BA389E6252E88"
+    },
+    {
+      "bytes": 19362,
+      "path": "patches/llncs_submit__main.tex.diff",
+      "sha256": "E341A4E99EE7C325A46280497C94148E930005BC71D62A08EFA4C741C3F3A99B"
+    },
+    {
+      "bytes": 8907,
+      "path": "postchange/camera_ready/RESPONSE_TO_REVIEWERS_DRAFT.md",
+      "sha256": "A5240CA88D6C92DC6918DDB07E82B0DFF2FBFBF7846F4AEE0C8608CB5426783E"
+    },
+    {
+      "bytes": 10094,
+      "path": "postchange/camera_ready/REVISION_ANALYSIS_ZH.md",
+      "sha256": "F40CEAB1BDDBC86EB20C83CA5E838BF2BD32657AD2CD1AB8DAF99136968D28F2"
+    },
+    {
+      "bytes": 12012,
+      "path": "postchange/camera_ready/strict_text_to_spl_audit.py",
+      "sha256": "929A4F0B961A8C45F1B236CA719C45AE9EE9694366EACABE443213402AD5708C"
+    },
+    {
+      "bytes": 1915,
+      "path": "postchange/camera_ready/tests/test_strict_text_to_spl_audit.py",
+      "sha256": "452F9DD288C6B6816215AEF7A02A6E1059B76BB5FBCCB7F6CFF898E43D5D548A"
+    },
+    {
+      "bytes": 47797,
+      "path": "postchange/llncs_submit/main.tex",
+      "sha256": "7FDEDCE7E9ECEA926A71D32E15FCEC440AA0273182437EE27E940E22F93507E8"
+    },
+    {
+      "bytes": 12682,
+      "path": "prechange/4.2/generate_benchmark.py",
+      "sha256": "3D86D05A019DB541E84EF22B6276C93778C5D94533D8A3200E54FBA8ED4243FA"
+    },
+    {
+      "bytes": 39602,
+      "path": "prechange/4.2/run_hetero_exp.py",
+      "sha256": "0C2910C249A83C3CE78F4DECEB70275F34714A28DCCF90CBB6F98A3D255D5296"
+    },
+    {
+      "bytes": 43031,
+      "path": "prechange/4.2/semantic_validator.py",
+      "sha256": "AC08FE303A3EF5EB5805A262EB1983E45764E46C77C6C0B0E662631947207525"
+    },
+    {
+      "bytes": 4426,
+      "path": "prechange/camera_ready/recompute_text_to_spl_diagnostic.py",
+      "sha256": "9693C4E450512780A31D016B7D6FBEE8E7F0693647A69C0745B14876C24703E8"
+    },
+    {
+      "bytes": 7510,
+      "path": "prechange/camera_ready/RESPONSE_TO_REVIEWERS_DRAFT.md",
+      "sha256": "09C2A54D050EE9BD98BCCDF44D41C1163FEA3900F81039D9597C0BF5CAF039C4"
+    },
+    {
+      "bytes": 8774,
+      "path": "prechange/camera_ready/REVISION_ANALYSIS_ZH.md",
+      "sha256": "4AD60C55EB5DADBEB36789EB93F4E10967A0F8BD327BFCD1DE5C9ECA4C0D4948"
+    },
+    {
+      "bytes": 1630,
+      "path": "prechange/camera_ready/tests/test_text_to_spl_diagnostic.py",
+      "sha256": "BBFE91A60B3A16D5AC475363B2512B04D6AC129BE78555BB93E95C57A9ED04E2"
+    },
+    {
+      "bytes": 44124,
+      "path": "prechange/llncs_submit/main.tex",
+      "sha256": "E0741F4F35648C0B52F24F3060568F73786C4AC9E51EFD278C4A4AB7E6EAD85B"
+    },
+    {
+      "bytes": 2078,
+      "path": "results/r14-strict-audit-20260909T1330/manifest.json",
+      "sha256": "E37B4CEE0A9B6FE453FCA9DA48B17CA015A0633EC870A0C08ED89FE06809FB1D"
+    },
+    {
+      "bytes": 80,
+      "path": "results/r14-strict-audit-20260909T1330/manifest.sha256",
+      "sha256": "C937C4BA7B8B7E3A472F0C5D6AF46363FDB9AED2604B56AA300930A9C97ED99C"
+    },
+    {
+      "bytes": 522928,
+      "path": "results/r14-strict-audit-20260909T1330/results/strict_text_to_spl_audit.json",
+      "sha256": "4BDAA1826CEE39E4C4A5FA0F32819BEFA4D463EB914358CEF2FCFA0A15F542B4"
+    }
+  ],
+  "prechange_snapshots_present": true,
+  "revision_id": "20260908T083917_P0",
+  "schema_version": 1,
+  "summary": "Reviewer 1.4 strict archival Text-to-SPL audit, matched t=0 metrics, separate validator/oracle outcomes, Full-prototype ablation boundary, tests, and immutable run artifact."
+}

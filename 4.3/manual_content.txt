@@ -1,0 +1,81 @@
+﻿浣犲ソ锛佷綔涓哄湪绯荤粺瀹夊叏椤朵細锛堝 NDSS, USENIX Security锛夊拰椤跺垔锛堝 IEEE TDSC锛夋懜鐖粴鎵?5骞寸殑鑰佸叺锛屾垜澶竻妤氫綘鐜板湪闈复鐨勬寫鎴樹簡銆?
+浣犵殑 RQ2锛堢鍒扮杞婚噺绾ф函婧愭晥鑳藉垎鏋?$\mathbb{E}_{prov}$锛?鏄暣绡囪鏂囩殑**鈥滄牳姝﹀簱鈥?*銆傚湪杩欓噷锛屾垜浠粷涓嶈兘鍙皥澶фā鍨嬫湁澶氳仾鏄庯紝蹇呴』鐢ㄥ啺鍐风殑浠ｇ爜銆佸浘璁虹畻娉曞拰缁熻瀛︽寚鏍囷紙Precision, Recall, F1锛夛紝鎶婁紶缁?SIEM銆佽涓烘娊璞℃ā鍨嬶紙WATSON锛変互鍙婃渶鏂伴《浼氫唬琛紙Captain锛夋寜鍦ㄥ湴涓婃懇鎿︺€?
+涓轰簡瀹岀編鎵挎帴浣犲湪 3.5 鑺傛彁鍑虹殑 $\mathcal{O}(c \cdot d)$ 鐞嗚 锛屾垜涓轰綘閲忚韩瀹氬埗浜嗚繖濂?*銆奓LM-Trace 绔埌绔函婧愭晥鑳?($\mathbb{E}_{prov}$) 瀹炶瘉鎿嶄綔鎵嬪唽銆?*銆備綘鍙互鐩存帴灏嗘湰鎵嬪唽鐨勫唴瀹硅瀺鍏ヤ綘鐨勫疄楠岃璁℃柟妗堜腑銆?
+馃搶 闆躲€佹牳蹇冪墿鐞嗛噺閲婁箟涓庝弗鏍奸槇鍊奸檺瀹?(RQ2 涓撳睘)
+鍦ㄥ熀浜庡浘璁＄畻鐨勬函婧愶紙Provenance Graph锛夎瘎浼颁腑锛屾垜浠繀椤诲鍥剧殑鎷撴墤鍙橀噺鍜岀畻娉曡秴鍙傛暟杩涜鏋佸叾涓ヨ嫑鐨勫伐绋嬬晫瀹氾紝杩欐槸淇濊瘉瀹為獙鍏峰闃叉潬锛圧eviewer-proof锛夎兘鍔涚殑鍓嶆彁銆?
+馃洜锔?鏍稿績鎿嶄綔姝ラ涓庝唬鐮佽鑼?
+鏈樁娈靛疄楠岀殑鏍稿績鏄€氳繃绠楁硶鏋勫缓涓嶅悓鐨勬函婧愬浘锛屽苟璁＄畻瀹冧滑涓庘€滀笂甯濊瑙掞紙Ground Truth锛夆€濈殑閲嶅悎搴︺€?
+1
+绗竴闃舵锛氭瀯寤哄甫鈥滆涔変吉瑁呪€濈殑鍥炬暟鎹熀鍑?(Ground Truth Generation)
+瀵瑰簲 4.1.2 鑺?
+銆愯璁￠€昏緫銆戯細鎴戜滑涓嶈兘鐢ㄧ湡瀹炵殑鐗╃悊鏈鸿窇鍑犱釜鏈堟姄鏁版嵁锛堝洜涓烘棤娉曠‘瀹氱粷瀵圭湡瀹炵殑 Ground Truth锛夈€傚繀椤诲湪 Python 涓娇鐢ㄥ浘娉ㄥ叆绠楁硶锛圙raph Injection锛夈€?
+銆愬啓浠ｇ爜鐨勯檺鍒朵笌瑙勮寖銆戯細
+瀹氫箟鏀诲嚮涓荤嚎 ($P_{gt}$)锛氭墜鍔ㄥ畾涔変竴鏉″寘鍚?5-8 涓妭鐐圭殑闅愯斀瓒婃潈閾捐矾锛堝锛歋SH Login -> Read Database config -> Connect 4A -> Export dump锛夈€?
+娉婃澗鍒嗗竷娉ㄥ叆鍣０锛氬湪杩欎簺鍏抽敭鑺傜偣鍛ㄥ洿锛屼娇鐢ㄦ硦鏉惧垎甯冪敓鎴愭捣閲忕殑鍚堟硶骞跺彂杩炴帴锛堟ā鎷?4A 骞冲彴鐨勨€滃捊鍠夎妭鐐光€濈壒鎬э級銆?
+Python 绠楁硶妗嗘灦锛?
+import networkx as nx
+import random
+def generate_adversarial_graph(noise_ratio=1000):
+    G = nx.DiGraph()
+    # 1. 娉ㄥ叆 Ground Truth 鏀诲嚮閾?(鏍囪涓?is_attack=True)
+    attack_edges = [("node_A", "node_B"), ("node_B", "node_C"), ("node_C", "node_D")]
+    for u, v in attack_edges:
+        G.add_edge(u, v, is_attack=True, timestamp=time.time())
+    # 2. 娉ㄥ叆澶氳矾澶嶇敤骞跺彂鍣０ (妯℃嫙 4A 骞冲彴渚濊禆鐖嗙偢)
+    for node in ["node_B", "node_C"]: # 鍦ㄥ捊鍠夎妭鐐瑰埗閫犱緷璧栫垎鐐?
+        for i in range(noise_ratio):
+            noise_node = f"noise_{node}_{i}"
+            # 鍣０杈瑰悓鏍锋弧瓒崇墿鐞嗘椂闂寸獥鍙ｏ紝鏋佸叿娆洪獥鎬?
+            G.add_edge(node, noise_node, is_attack=False, timestamp=time.time()+random.uniform(0.1, 5.0))
+    return G # 杩欐槸涓€寮犲寘鍚暟鍗冩潯杈圭殑鍥?
+2
+绗簩闃舵锛氱紪鐮佺珵浜夊熀绾?(Baseline Implementation)
+瀵瑰簲 4.3.1 鑺?
+銆愯璁￠€昏緫銆戯細蹇呴』鐢ㄤ弗璋ㄧ殑绠楁硶澶嶇幇 SIEM銆乄ATSON 鍜?Captain 鐨勬函婧愰€昏緫锛屽睍绀哄畠浠殑鑷村懡缂洪櫡銆?
+銆愬啓浠ｇ爜鐨勯檺鍒朵笌瑙勮寖銆戯細
+SIEM 妯℃嫙鍣細 鍙仛闈欐€佹鍒欏尮閰嶃€傞亣鍒扳€滅鍦版敾鍑伙紙鍚堟硶宸ュ叿鎵ц锛夆€濈洿鎺ヨ烦杩囷紝瀵艰嚧 Recall 鏋佷綆锛堥摼鏉℃柇瑁傦級 銆?
+WATSON 妯℃嫙鍣細 鎻愬彇涓婁笅鏂囧鐨勭郴缁熻皟鐢ㄣ€傜敱浜庝笉鎳備笟鍔¤涔夛紝浼氭妸鎵€鏈夌浉浼兼椂闂寸殑骞跺彂鍏ㄨ繛璧锋潵锛屽鑷村浘鏋佸叾搴炲ぇ锛孭recision 鏋佷綆 銆?
+Captain 妯℃嫙鍣細 寮鸿皟鍏跺墠缃娴嬬畻鍔涘紑閿€鏋佷綆锛?\mathcal{C}_{det}$ 浼樺寲锛夛紝浣嗗湪浜嬪悗婧簮锛?\mathcal{C}_{prov}$锛夋椂锛屽彧浣跨敤浼犵粺鐨勬椂绌烘函婧愮畻娉曪紝渚濈劧浼氬皢 noise_ratio 浜х敓鐨勬暟鍗冧釜骞跺彂鑺傜偣鍏ㄩ儴鍦堝叆鍥句腑锛堝紩鍙?$\mathcal{O}(k^d)$ 渚濊禆鐖嗙偢锛?銆?
+3
+绗笁闃舵锛氶儴缃?LLM-Trace 鐨勫弻閲嶈繃婊ょ绾?
+瀵瑰簲 3.5.1 涓?3.5.2 鑺?
+銆愯璁￠€昏緫銆戯細鐗╃悊纭害鏉?+ 璇箟杞鍓€傚埄鐢ㄥぇ妯″瀷浣滀负鍚彂寮忚瘎浼板櫒 $\mathcal{H}_{sem}$锛屽皢搴炲ぇ鐨勫苟鍙戝浘淇壀涓轰竴鏉″共鍑€鐨勫洜鏋滄尝鏉?銆?銆愬啓浠ｇ爜鐨勯檺鍒朵笌瑙勮寖銆戯細
+缁濆涓嶈兘鎶婃暣涓浘鍠傜粰 LLM锛堜細瓒呰繃 Token 闄愬埗锛夈€傚繀椤婚噰鐢ㄨ竟绾у埆鐨勯亶鍘嗭紙Edge-wise Evaluation锛夈€?
+鍙姹?LLM 杈撳嚭涓€涓?0 鍒?1 鐨勬鐜囧垎锛圠ogit/Prob锛夛紝涓ョ鍏剁敓鎴愭枃鏈В閲娿€?
+Python 鏍稿績閫昏緫锛?
+def llm_heuristic_pruning(G_trace, X_comp, tau=0.85):
+    G_pruned = nx.DiGraph()
+    for u, v, data in G_trace.edges(data=True):
+        # 1. 鐗╃悊鏃剁┖绾︽潫 (I_causal): 蹇呴』婊¤冻 Delta t
+        if data['timestamp_v'] - data['timestamp_u'] > 3600:
+            continue # 鐩存帴鐗╃悊鏂╂柇
+        # 2. LLM 璇箟姒傜巼鏍囬噺璇勪及 (H_sem)
+        # 鏋勯€犳瀬绠€ Prompt: 璇勪及杩欎袱鏉℃棩蹇楀湪涓婁笅鏂囦腑鏄惁鍏锋湁鎭舵剰鍥犳灉杩炶疮鎬э紵
+        prompt = f"[Context]: {X_comp}\n[Event 1]: {u}\n[Event 2]: {v}\n杈撳嚭缃俊搴?0.0-1.0):"
+        # 寮哄埗妯″瀷鍙緭鍑烘暟瀛楋紝鑾峰彇 H_sem
+        h_sem_score = float(call_llm_api(prompt, temperature=0.0)) 
+        # 3. 鍔ㄦ€佸壀鏋濋槇鍊艰繃婊?
+        if h_sem_score >= tau:
+            G_pruned.add_edge(u, v) # 鍙湁楂樼淮瀵归綈鐨勮竟鎵嶅厑璁稿瓨娲?
+    return G_pruned # 姝ゆ椂锛屽浘浠?10^4 鏉¤竟鍧嶇缉鍒颁簡 涓綅鏁?
+馃搳 绗洓闃舵锛氬疄楠岃瘎浼扮粨鏋滀笌瀹氭€у垎鏋愯鑼?(Expected Results)
+褰撲綘鐨?Python 鑴氭湰杩愯瀹屾瘯锛岀敓鎴愮殑 CSV 缁撴灉灏嗘敮鎾戜綘缁樺埗鏋佸叾闇囨捈鐨勫鏈浘琛ㄣ€傝繖閲屾垜涓轰綘鏄庣‘姣忎竴姝ョ殑璇勪及绠楁硶涓庣粨鏋滆瘽鏈€?
+1. 鎸囨爣璁＄畻绠楁硶 (Python 楠岃瘉)
+瀵逛簬姣忎竴绉嶆函婧愮畻娉曪紙SIEM, Captain, LLM-Trace锛夎緭鍑虹殑瀛愬浘 $\mathcal{G}_{out}$锛屼笌 Ground Truth 鏀诲嚮閾?$\mathcal{G}_{gt}$ 杩涜杈圭骇鍒紙Edge-level锛夌殑姣斿锛?
+True Positives (TP)锛?\mathcal{G}_{out}$ 涓瓨鍦ㄧ殑鐪熷疄鏀诲嚮杈广€?
+False Positives (FP)锛?\mathcal{G}_{out}$ 涓敊璇寘鍚殑鑳屾櫙鍣０杈癸紙Captain 鐨勮嚧鍛戒激锛夈€?
+False Negatives (FN)锛?\mathcal{G}_{out}$ 婕忔帀鐨勭湡瀹炴敾鍑昏竟锛圫IEM 鐨勮嚧鍛戒激锛夈€?
+璁＄畻鍏紡锛?$Precision = TP / (TP + FP)$锛?$Recall = TP / (TP + FN)$锛?$F1 = 2 \cdot P \cdot R / (P + R)$銆?
+2. 缁撴灉 A锛氱簿鍑嗘墦鍑?Captain 涓庝紶缁熸ā鍨嬶紙鍥捐〃棰勬湡锛?
+鍦ㄨ鏂?4.3.1 鑺傦紝浣犲皢灞曠ず涓€寮犲寘鍚?Precision, Recall, F1-Score 鐨勬煴鐘跺浘銆?
+SIEM锛?Recall < 30%锛堣鈥滆涔変吉瑁呪€濇楠楋紝閾捐矾鏂锛夈€?
+WATSON锛?Precision < 20%锛堣繛鍏ヤ簡澶ч噺姣棤鍥犳灉鍏崇郴鐨勭郴缁熻皟鐢級銆?
+Captain锛?Recall 鏋侀珮锛堝畠涓嶄細婕忥級锛屼絾 Precision 鏆磋穼鑷?10% 浠ヤ笅銆備綘闇€瑕佸湪姝ｆ枃涓棤鎯呭湴鎸囧嚭锛氣€淐aptain 铏界劧鍦ㄥ墠缃娴嬪紑閿€鏋佷綆锛屼絾褰撳垎鏋愬笀鍦ㄥ悗鍙板皾璇曡繕鍘?4A 骞冲彴鐨勮秺鏉冭矾寰勬椂锛孋aptain 鍍靛寲鐨勭墿鐞嗘函婧愮畻娉曞皢鏁板崈鏉″悎娉曞鍖呬汉鍛樼殑骞跺彂 SSH 浼氳瘽鍏ㄩ儴鍦堝叆浜嗘函婧愬浘璋憋紝寮曞彂浜嗙伨闅炬€х殑 $\mathcal{O}(k^d)$ 渚濊禆鐖嗙偢 銆傗€?
+LLM-Trace锛?鍑€?$\mathcal{H}_{sem}$ 鐨勯檷缁存墦鍑?锛岀簿鍑嗗墧闄や簡 99% 鐨勫苟鍙戜吉瑁呰竟銆侾recision > 95%, Recall > 90%, F1-Score 杈惧埌 93.6% 鐨勬渶浼樿〃鐜?銆?
+3. 缁撴灉 B锛氶瞾妫掓€ц竟鐣屾祴璇曡“鍑忔洸绾匡紙鍥捐〃棰勬湡锛?
+鍦ㄨ鏂?4.3.2 鑺傦紝浣犲皢灞曠ず涓€寮犳í鍧愭爣涓?鈥滆儗鏅苟鍙戝瘑搴︼紙$\rho_{noise}$锛夆€濓紝绾靛潗鏍囦负 鈥淔1-Score鈥?鐨勬姌绾胯“鍑忓浘 銆?
+闅忕潃 $\rho_{noise}$ 浠?$10^2$ 澧炲姞鍒?$10^4$锛堝嵆缃戠粶娴侀噺瓒婃潵瓒婂瘑闆嗗鏉傦級锛?
+Captain 涓?WATSON 鐨勬洸绾夸細鍙戠敓鈥滈洩宕╁紡鈥濇毚璺岋紝鍥犱负鍒嗘瘝 FP 鎬ュ墽鑶ㄨ儉銆?
+LLM-Trace 鏇茬嚎鍑犱箮淇濇寔姘村钩锛堜竴鏉″偛瑙嗙兢闆勭殑骞虫粦鐩寸嚎锛夈€傝繖璇佹槑浜嗭細鏃犺鍜藉枆鑺傜偣鏈夊灏戝苟鍙戝櫔澹帮紝LLM 楂樼淮搴︾殑璇箟瀵归綈寮曟搸濡傚悓鈥滅嫏鍑婚暅鈥濅竴鑸紝鍙鍥犳灉锛屼笉琚墿鐞嗘暟閲忓共鎵帮紝灞曠幇鍑轰簡鏋佸己鐨勫伐绋嬮瞾妫掓€с€?
+馃挕 澶х墰鎸囧鎬荤粨锛?
+鎸夌収杩欎唤鎵嬪唽杩涜缂栫爜鍜屽疄楠岋紝浣犵殑璁烘枃灏嗘嫢鏈夋棤鎳堝彲鍑荤殑鐗╃悊閲忓畾涔夊拰鎺у埗鍙橀噺閫昏緫銆傚绋夸汉鐪嬪埌鐨勪笉鍐嶆槸涓€涓┖璋堚€滃ぇ妯″瀷璧嬭兘鈥濈殑浼蹇碉紝鑰屾槸涓€涓湡姝ｅ埄鐢?LLM 姒傜巼鍒嗗竷瀵?$\mathcal{G}_{trace}$ 鍥剧粨鏋勮繘琛?$\mathcal{O}(c \cdot d)$ 鎷撴墤鍘嬬缉鐨勭郴缁熷畨鍏ㄩ噸鍣ㄣ€?

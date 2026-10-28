@@ -1,0 +1,131 @@
+{
+  "change": "C016_boundary_audit",
+  "diffs": [
+    {
+      "changed_lines": 4,
+      "label": "camera_ready/HANDOFF_TO_5_6_SOL.md",
+      "patch": "patches/camera_ready__HANDOFF_TO_5_6_SOL.md.diff"
+    },
+    {
+      "changed_lines": 7,
+      "label": "camera_ready/REVISION_ANALYSIS_ZH.md",
+      "patch": "patches/camera_ready__REVISION_ANALYSIS_ZH.md.diff"
+    },
+    {
+      "changed_lines": 5,
+      "label": "camera_ready/REVIEW_CLOSURE_AUDIT_ZH.md",
+      "patch": "patches/camera_ready__REVIEW_CLOSURE_AUDIT_ZH.md.diff"
+    },
+    {
+      "changed_lines": 2,
+      "label": "camera_ready/RESPONSE_TO_REVIEWERS_DRAFT.md",
+      "patch": "patches/camera_ready__RESPONSE_TO_REVIEWERS_DRAFT.md.diff"
+    }
+  ],
+  "files": [
+    {
+      "bytes": 4019,
+      "path": "patches/camera_ready__HANDOFF_TO_5_6_SOL.md.diff",
+      "sha256": "0A6342E2945E5D913F43B3BFBB62BDB1F5D5DE9FB26C95395E7CCB244C3B737C"
+    },
+    {
+      "bytes": 1412,
+      "path": "patches/camera_ready__RESPONSE_TO_REVIEWERS_DRAFT.md.diff",
+      "sha256": "6DE29AF4F2C427228A03593BEFA3FA800FC9B7D6F4BB5CEDB5E9092709477443"
+    },
+    {
+      "bytes": 2944,
+      "path": "patches/camera_ready__REVIEW_CLOSURE_AUDIT_ZH.md.diff",
+      "sha256": "123998CA473E2C37E63A8D59C0EF4B6D7D37F4FD6F1EC0FC796208535EFDB46B"
+    },
+    {
+      "bytes": 4328,
+      "path": "patches/camera_ready__REVISION_ANALYSIS_ZH.md.diff",
+      "sha256": "273CB1CCA7C8E9BBC069D1511CA75ED8E390C9C7BA306420DA2FF173A42A949B"
+    },
+    {
+      "bytes": 6901,
+      "path": "postchange/camera_ready/audit_boundary_findings.py",
+      "sha256": "576B1494FFC095319D74356460D73B41472AC1D991A8BCFD525C4FCF4D2B49BA"
+    },
+    {
+      "bytes": 5777,
+      "path": "postchange/camera_ready/HANDOFF_TO_5_6_SOL.md",
+      "sha256": "2D34568D17D37028A3E21D4F315DA70CE94A2BE5F7D00887F57D18A3DC43E175"
+    },
+    {
+      "bytes": 9521,
+      "path": "postchange/camera_ready/RESPONSE_TO_REVIEWERS_DRAFT.md",
+      "sha256": "B57E39A6F0656DDEC1A08D9201E945FA0F7701EDF6FB83AB6AAD8140480BB3B6"
+    },
+    {
+      "bytes": 9940,
+      "path": "postchange/camera_ready/REVIEW_CLOSURE_AUDIT_ZH.md",
+      "sha256": "7D14CFA17377F2F8FB4F1476509217D64FD0715DA98DC3ACA870065C9101B3C6"
+    },
+    {
+      "bytes": 11402,
+      "path": "postchange/camera_ready/REVISION_ANALYSIS_ZH.md",
+      "sha256": "D976CC7AF5052E02AB2FF5E7ACAF9887F5F8ACBB3528A9F678091FC421275EE8"
+    },
+    {
+      "bytes": 975,
+      "path": "postchange/camera_ready/tests/test_boundary_audit.py",
+      "sha256": "05FE9961590F8B673F3B029BF48BAB4D800F0B0FC863F3AAF0A7430F47E75D2B"
+    },
+    {
+      "bytes": 36,
+      "path": "prechange/camera_ready/audit_boundary_findings.py.ABSENT",
+      "sha256": "C37976140E8E607ECB8A1F0309E1077DD2E1F5A261F7A59B68445CD678D9B10A"
+    },
+    {
+      "bytes": 4792,
+      "path": "prechange/camera_ready/HANDOFF_TO_5_6_SOL.md",
+      "sha256": "19155B48F4C4E447BE8F52107C6C2BF07EA3FE3B985EF2CA36EEADE5B52E0AC1"
+    },
+    {
+      "bytes": 9472,
+      "path": "prechange/camera_ready/RESPONSE_TO_REVIEWERS_DRAFT.md",
+      "sha256": "DA1ABE4E8D1A1CB137C018E04D3466597D8962A25A6CF50EDE95EAF95C25264C"
+    },
+    {
+      "bytes": 9500,
+      "path": "prechange/camera_ready/REVIEW_CLOSURE_AUDIT_ZH.md",
+      "sha256": "5891E8FBF0FFFCB195FEC0ECFB21DB877A7AE68E686C3B2975D72124F21ED578"
+    },
+    {
+      "bytes": 10612,
+      "path": "prechange/camera_ready/REVISION_ANALYSIS_ZH.md",
+      "sha256": "A51EE0266D015846BFC44670B4CEDF4F9FCECF9DC31EAF1913E81CA5DBBF0847"
+    },
+    {
+      "bytes": 36,
+      "path": "prechange/camera_ready/tests/test_boundary_audit.py.ABSENT",
+      "sha256": "C37976140E8E607ECB8A1F0309E1077DD2E1F5A261F7A59B68445CD678D9B10A"
+    },
+    {
+      "bytes": 2455,
+      "path": "results/r16-boundary-audit-20260909T1600/manifest.json",
+      "sha256": "1B562885692E468D4A27CF593D47A42F26E5BC7906E39E61F325FDBC8F2104FF"
+    },
+    {
+      "bytes": 80,
+      "path": "results/r16-boundary-audit-20260909T1600/manifest.sha256",
+      "sha256": "D7DF34321936870032EDC384ABA46AFDEECA2178812AD1B7F5A39DCC291B5FC3"
+    },
+    {
+      "bytes": 5282,
+      "path": "results/r16-boundary-audit-20260909T1600/results/boundary_audit.json",
+      "sha256": "D123D0D8B2B609A85BC73777D92E356093ED36F7F4AFDC7272076A926A0A3113"
+    },
+    {
+      "bytes": 132,
+      "path": "results/test_summary.json",
+      "sha256": "A1CD31301C4B656C7086120EEB412A819A7B34D372CCD4711FE6C4AD9E88F264"
+    }
+  ],
+  "prechange_snapshots_present": true,
+  "revision_id": "20260908T083917_P0",
+  "schema_version": 1,
+  "summary": "Mechanical R1.3/R1.4 boundary audit: timestamp fingerprint omission, candidate-scope diagnostics, supervision boundary, historical GT callsites, and GT-free replay provenance."
+}

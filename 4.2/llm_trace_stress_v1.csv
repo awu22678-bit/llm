@@ -1,0 +1,76 @@
+﻿query_id,target_db,nl_intent,difficulty,ground_truth_logic
+S001,sql,分析所有部门中账号状态从过期变更为正常的记录，关联对应的工单审批流程,hard+,STATUS_CHANGE FROM 过期 TO 正常 | JOIN_WITH_APPROVAL_FLOW | COMPLEX_CORRELATION
+S002,splunk,对比最近3天同一账号的日志清理行为序列是否出现明显异常跳变，检测语义伪装攻击,hard+,TIME=最近3天 AND ACTION=日志清理 | STATS_SEQUENCE | ANOMALY_DETECTION | COMPLEX_CORRELATION
+S003,splunk,对比本月同一账号的网络扫描行为序列是否出现明显异常跳变，检测语义伪装攻击,hard+,TIME=本月 AND ACTION=网络扫描 | STATS_SEQUENCE | ANOMALY_DETECTION | COMPLEX_CORRELATION
+S004,splunk,结合4A工单审批记录，找出过去7天无审批单却执行数据库查询的外包账号，并关联系统配置修改事件,hard+,TIME=过去7天 AND ACTION=数据库查询 | JOIN_WITH_TICKETS | NO_APPROVAL | COMPLEX_CORRELATION
+S005,sql,分析所有部门中账号状态从禁用变更为过期的记录，关联对应的工单审批流程,hard+,STATUS_CHANGE FROM 禁用 TO 过期 | JOIN_WITH_APPROVAL_FLOW | COMPLEX_CORRELATION
+S006,sql,查询研发部中正常状态且工单号不在合规审批清单内的账号，并统计数量,hard+,DEPT=研发部 AND STATUS=正常 | JOIN_WITH_APPROVAL | NOT_IN_WHITELIST | COUNT_AGGREGATION
+S007,splunk,找出过去7天在工作时间窗口外执行文件上传且来源IP与注册IP不符的可疑会话,hard+,TIME=过去7天 AND ACTION=文件上传 | OFF_HOURS_FILTER | IP_ANOMALY | COMPLEX_CORRELATION
+S008,splunk,结合4A工单审批记录，找出最近3天无审批单却执行敏感文件读取的外包账号，并关联网络扫描事件,hard+,TIME=最近3天 AND ACTION=敏感文件读取 | JOIN_WITH_TICKETS | NO_APPROVAL | COMPLEX_CORRELATION
+S009,splunk,结合4A工单审批记录，找出最近48小时无审批单却执行网络扫描的外包账号，并关联数据导出事件,hard+,TIME=最近48小时 AND ACTION=网络扫描 | JOIN_WITH_TICKETS | NO_APPROVAL | COMPLEX_CORRELATION
+S010,splunk,对比最近一周同一账号的敏感文件读取行为序列是否出现明显异常跳变，检测语义伪装攻击,hard+,TIME=最近一周 AND ACTION=敏感文件读取 | STATS_SEQUENCE | ANOMALY_DETECTION | COMPLEX_CORRELATION
+S011,sql,找出同时处于过期和存在T-123工单关联的账号，排除已在测试部审批的例外情况,hard+,STATUS=过期 AND TICKET_NO=T-123 | EXCLUDE_APPROVED | DEPT_FILTER | COMPLEX_FILTERS
+S012,splunk,对比过去7天同一账号的敏感文件读取行为序列是否出现明显异常跳变，检测语义伪装攻击,hard+,TIME=过去7天 AND ACTION=敏感文件读取 | STATS_SEQUENCE | ANOMALY_DETECTION | COMPLEX_CORRELATION
+S013,splunk,结合4A工单审批记录，找出昨天到今天无审批单却执行数据导出的外包账号，并关联高危提权事件,hard+,TIME=昨天到今天 AND ACTION=数据导出 | JOIN_WITH_TICKETS | NO_APPROVAL | COMPLEX_CORRELATION
+S014,splunk,检测上周账号zhangtt的敏感文件读取行为是否符合合规红线，关联账号创建的时间窗口合理性,hard+,TIME=上周 AND USER=zhangtt AND (ACTION=敏感文件读取 OR ACTION=账号创建) | COMPLIANCE_CHECK | COMPLEX_CORRELATION
+S015,sql,统计各部门中正常账号占比超过30%的部门，输出账号清单及关联工单,hard+,STATUS=正常 | GROUP_BY_DEPT | HAVING_RATIO | JOIN_WITH_TICKETS | COMPLEX_AGGREGATION
+S016,sql,分析所有部门中账号状态从待审核变更为禁用的记录，关联对应的工单审批流程,hard+,STATUS_CHANGE FROM 待审核 TO 禁用 | JOIN_WITH_APPROVAL_FLOW | COMPLEX_CORRELATION
+S017,splunk,结合4A工单审批记录，找出最近48小时无审批单却执行账号创建的外包账号，并关联文件上传事件,hard+,TIME=最近48小时 AND ACTION=账号创建 | JOIN_WITH_TICKETS | NO_APPROVAL | COMPLEX_CORRELATION
+S018,sql,查询法务部中正常状态且工单号不在合规审批清单内的账号，并统计数量,hard+,DEPT=法务部 AND STATUS=正常 | JOIN_WITH_APPROVAL | NOT_IN_WHITELIST | COUNT_AGGREGATION
+S019,splunk,分析本月来自192.168.1.100的敏感文件读取与日志清理是否存在时序因果关联，输出攻击链路,hard+,TIME=本月 AND (ACTION=敏感文件读取 OR ACTION=日志清理) AND IP=192.168.1.100 | JOIN_WITH_TICKETS | COMPLEX_CORRELATION | TIMELINE_CHAIN
+S020,splunk,检测昨天到今天账号wangwei的日志清理行为是否符合合规红线，关联账号创建的时间窗口合理性,hard+,TIME=昨天到今天 AND USER=wangwei AND (ACTION=日志清理 OR ACTION=账号创建) | COMPLIANCE_CHECK | COMPLEX_CORRELATION
+S021,splunk,结合4A工单审批记录，找出最近一周无审批单却执行数据库查询的外包账号，并关联数据导出事件,hard+,TIME=最近一周 AND ACTION=数据库查询 | JOIN_WITH_TICKETS | NO_APPROVAL | COMPLEX_CORRELATION
+S022,sql,关联堡垒机会话记录，找出运维部中正常账号在T-234工单有效期内的所有操作,hard+,DEPT=运维部 AND STATUS=正常 | JOIN_WITH_BASTION | FILTER_TICKET=T-234 | COMPLEX_FILTERS
+S023,splunk,找出上周在工作时间窗口外执行文件上传且来源IP与注册IP不符的可疑会话,hard+,TIME=上周 AND ACTION=文件上传 | OFF_HOURS_FILTER | IP_ANOMALY | COMPLEX_CORRELATION
+S024,sql,统计各部门中过期账号占比超过30%的部门，输出账号清单及关联工单,hard+,STATUS=过期 | GROUP_BY_DEPT | HAVING_RATIO | JOIN_WITH_TICKETS | COMPLEX_AGGREGATION
+S025,splunk,找出最近48小时在工作时间窗口外执行系统配置修改且来源IP与注册IP不符的可疑会话,hard+,TIME=最近48小时 AND ACTION=系统配置修改 | OFF_HOURS_FILTER | IP_ANOMALY | COMPLEX_CORRELATION
+S026,splunk,对比最近3天同一账号的系统配置修改行为序列是否出现明显异常跳变，检测语义伪装攻击,hard+,TIME=最近3天 AND ACTION=系统配置修改 | STATS_SEQUENCE | ANOMALY_DETECTION | COMPLEX_CORRELATION
+S027,sql,统计各部门中正常账号占比超过30%的部门，输出账号清单及关联工单,hard+,STATUS=正常 | GROUP_BY_DEPT | HAVING_RATIO | JOIN_WITH_TICKETS | COMPLEX_AGGREGATION
+S028,sql,统计各部门中正常账号占比超过30%的部门，输出账号清单及关联工单,hard+,STATUS=正常 | GROUP_BY_DEPT | HAVING_RATIO | JOIN_WITH_TICKETS | COMPLEX_AGGREGATION
+S029,splunk,找出最近一周在工作时间窗口外执行权限变更且来源IP与注册IP不符的可疑会话,hard+,TIME=最近一周 AND ACTION=权限变更 | OFF_HOURS_FILTER | IP_ANOMALY | COMPLEX_CORRELATION
+S030,sql,统计各部门中禁用账号占比超过30%的部门，输出账号清单及关联工单,hard+,STATUS=禁用 | GROUP_BY_DEPT | HAVING_RATIO | JOIN_WITH_TICKETS | COMPLEX_AGGREGATION
+S031,sql,分析所有部门中账号状态从正常变更为锁定的记录，关联对应的工单审批流程,hard+,STATUS_CHANGE FROM 正常 TO 锁定 | JOIN_WITH_APPROVAL_FLOW | COMPLEX_CORRELATION
+S032,sql,找出同时处于过期和存在T-890工单关联的账号，排除已在运维部审批的例外情况,hard+,STATUS=过期 AND TICKET_NO=T-890 | EXCLUDE_APPROVED | DEPT_FILTER | COMPLEX_FILTERS
+S033,sql,找出同时处于正常和存在T-7724工单关联的账号，排除已在安全部审批的例外情况,hard+,STATUS=正常 AND TICKET_NO=T-7724 | EXCLUDE_APPROVED | DEPT_FILTER | COMPLEX_FILTERS
+S034,sql,找出同时处于待审核和存在T-1012工单关联的账号，排除已在人力资源部审批的例外情况,hard+,STATUS=待审核 AND TICKET_NO=T-1012 | EXCLUDE_APPROVED | DEPT_FILTER | COMPLEX_FILTERS
+S035,splunk,结合4A工单审批记录，找出最近24小时无审批单却执行账号创建的外包账号，并关联网络扫描事件,hard+,TIME=最近24小时 AND ACTION=账号创建 | JOIN_WITH_TICKETS | NO_APPROVAL | COMPLEX_CORRELATION
+S036,splunk,结合4A工单审批记录，找出昨天到今天无审批单却执行系统配置修改的外包账号，并关联网络扫描事件,hard+,TIME=昨天到今天 AND ACTION=系统配置修改 | JOIN_WITH_TICKETS | NO_APPROVAL | COMPLEX_CORRELATION
+S037,splunk,检测昨天到今天账号admin_01的敏感文件读取行为是否符合合规红线，关联网络扫描的时间窗口合理性,hard+,TIME=昨天到今天 AND USER=admin_01 AND (ACTION=敏感文件读取 OR ACTION=网络扫描) | COMPLIANCE_CHECK | COMPLEX_CORRELATION
+S038,sql,分析所有部门中账号状态从锁定变更为过期的记录，关联对应的工单审批流程,hard+,STATUS_CHANGE FROM 锁定 TO 过期 | JOIN_WITH_APPROVAL_FLOW | COMPLEX_CORRELATION
+S039,splunk,对比本月同一账号的权限变更行为序列是否出现明显异常跳变，检测语义伪装攻击,hard+,TIME=本月 AND ACTION=权限变更 | STATS_SEQUENCE | ANOMALY_DETECTION | COMPLEX_CORRELATION
+S040,sql,分析所有部门中账号状态从待审核变更为过期的记录，关联对应的工单审批流程,hard+,STATUS_CHANGE FROM 待审核 TO 过期 | JOIN_WITH_APPROVAL_FLOW | COMPLEX_CORRELATION
+S041,sql,查询财务部中禁用状态且工单号不在合规审批清单内的账号，并统计数量,hard+,DEPT=财务部 AND STATUS=禁用 | JOIN_WITH_APPROVAL | NOT_IN_WHITELIST | COUNT_AGGREGATION
+S042,splunk,分析过去7天来自192.168.2.50的日志清理与权限变更是否存在时序因果关联，输出攻击链路,hard+,TIME=过去7天 AND (ACTION=日志清理 OR ACTION=权限变更) AND IP=192.168.2.50 | JOIN_WITH_TICKETS | COMPLEX_CORRELATION | TIMELINE_CHAIN
+S043,splunk,找出最近一周在工作时间窗口外执行数据导出且来源IP与注册IP不符的可疑会话,hard+,TIME=最近一周 AND ACTION=数据导出 | OFF_HOURS_FILTER | IP_ANOMALY | COMPLEX_CORRELATION
+S044,sql,分析所有部门中账号状态从过期变更为禁用的记录，关联对应的工单审批流程,hard+,STATUS_CHANGE FROM 过期 TO 禁用 | JOIN_WITH_APPROVAL_FLOW | COMPLEX_CORRELATION
+S045,splunk,对比上周同一账号的日志清理行为序列是否出现明显异常跳变，检测语义伪装攻击,hard+,TIME=上周 AND ACTION=日志清理 | STATS_SEQUENCE | ANOMALY_DETECTION | COMPLEX_CORRELATION
+S046,sql,统计各部门中过期账号占比超过30%的部门，输出账号清单及关联工单,hard+,STATUS=过期 | GROUP_BY_DEPT | HAVING_RATIO | JOIN_WITH_TICKETS | COMPLEX_AGGREGATION
+S047,splunk,对比昨天到今天同一账号的网络扫描行为序列是否出现明显异常跳变，检测语义伪装攻击,hard+,TIME=昨天到今天 AND ACTION=网络扫描 | STATS_SEQUENCE | ANOMALY_DETECTION | COMPLEX_CORRELATION
+S048,sql,分析所有部门中账号状态从待审核变更为锁定的记录，关联对应的工单审批流程,hard+,STATUS_CHANGE FROM 待审核 TO 锁定 | JOIN_WITH_APPROVAL_FLOW | COMPLEX_CORRELATION
+S049,sql,分析所有部门中账号状态从禁用变更为过期的记录，关联对应的工单审批流程,hard+,STATUS_CHANGE FROM 禁用 TO 过期 | JOIN_WITH_APPROVAL_FLOW | COMPLEX_CORRELATION
+S050,sql,分析所有部门中账号状态从待审核变更为锁定的记录，关联对应的工单审批流程,hard+,STATUS_CHANGE FROM 待审核 TO 锁定 | JOIN_WITH_APPROVAL_FLOW | COMPLEX_CORRELATION
+S051,splunk,对比最近3天同一账号的敏感文件读取行为序列是否出现明显异常跳变，检测语义伪装攻击,hard+,TIME=最近3天 AND ACTION=敏感文件读取 | STATS_SEQUENCE | ANOMALY_DETECTION | COMPLEX_CORRELATION
+S052,splunk,找出最近一周在工作时间窗口外执行日志清理且来源IP与注册IP不符的可疑会话,hard+,TIME=最近一周 AND ACTION=日志清理 | OFF_HOURS_FILTER | IP_ANOMALY | COMPLEX_CORRELATION
+S053,sql,查询安全部中待审核状态且工单号不在合规审批清单内的账号，并统计数量,hard+,DEPT=安全部 AND STATUS=待审核 | JOIN_WITH_APPROVAL | NOT_IN_WHITELIST | COUNT_AGGREGATION
+S054,sql,查询法务部中锁定状态且工单号不在合规审批清单内的账号，并统计数量,hard+,DEPT=法务部 AND STATUS=锁定 | JOIN_WITH_APPROVAL | NOT_IN_WHITELIST | COUNT_AGGREGATION
+S055,sql,统计各部门中过期账号占比超过30%的部门，输出账号清单及关联工单,hard+,STATUS=过期 | GROUP_BY_DEPT | HAVING_RATIO | JOIN_WITH_TICKETS | COMPLEX_AGGREGATION
+S056,sql,找出同时处于待审核和存在T-234工单关联的账号，排除已在研发部审批的例外情况,hard+,STATUS=待审核 AND TICKET_NO=T-234 | EXCLUDE_APPROVED | DEPT_FILTER | COMPLEX_FILTERS
+S057,sql,查询测试部中待审核状态且工单号不在合规审批清单内的账号，并统计数量,hard+,DEPT=测试部 AND STATUS=待审核 | JOIN_WITH_APPROVAL | NOT_IN_WHITELIST | COUNT_AGGREGATION
+S058,splunk,对比最近48小时同一账号的日志清理行为序列是否出现明显异常跳变，检测语义伪装攻击,hard+,TIME=最近48小时 AND ACTION=日志清理 | STATS_SEQUENCE | ANOMALY_DETECTION | COMPLEX_CORRELATION
+S059,sql,分析所有部门中账号状态从锁定变更为正常的记录，关联对应的工单审批流程,hard+,STATUS_CHANGE FROM 锁定 TO 正常 | JOIN_WITH_APPROVAL_FLOW | COMPLEX_CORRELATION
+S060,splunk,找出本月在工作时间窗口外执行网络扫描且来源IP与注册IP不符的可疑会话,hard+,TIME=本月 AND ACTION=网络扫描 | OFF_HOURS_FILTER | IP_ANOMALY | COMPLEX_CORRELATION
+S061,splunk,找出最近一周在工作时间窗口外执行敏感文件读取且来源IP与注册IP不符的可疑会话,hard+,TIME=最近一周 AND ACTION=敏感文件读取 | OFF_HOURS_FILTER | IP_ANOMALY | COMPLEX_CORRELATION
+S062,splunk,检测昨天到今天账号chenxb的文件上传行为是否符合合规红线，关联系统配置修改的时间窗口合理性,hard+,TIME=昨天到今天 AND USER=chenxb AND (ACTION=文件上传 OR ACTION=系统配置修改) | COMPLIANCE_CHECK | COMPLEX_CORRELATION
+S063,sql,关联堡垒机会话记录，找出人力资源部中锁定账号在T-1012工单有效期内的所有操作,hard+,DEPT=人力资源部 AND STATUS=锁定 | JOIN_WITH_BASTION | FILTER_TICKET=T-1012 | COMPLEX_FILTERS
+S064,splunk,结合4A工单审批记录，找出过去7天无审批单却执行文件上传的外包账号，并关联网络扫描事件,hard+,TIME=过去7天 AND ACTION=文件上传 | JOIN_WITH_TICKETS | NO_APPROVAL | COMPLEX_CORRELATION
+S065,splunk,分析最近48小时来自192.168.2.50的数据库查询与权限变更是否存在时序因果关联，输出攻击链路,hard+,TIME=最近48小时 AND (ACTION=数据库查询 OR ACTION=权限变更) AND IP=192.168.2.50 | JOIN_WITH_TICKETS | COMPLEX_CORRELATION | TIMELINE_CHAIN
+S066,splunk,对比最近24小时同一账号的数据导出行为序列是否出现明显异常跳变，检测语义伪装攻击,hard+,TIME=最近24小时 AND ACTION=数据导出 | STATS_SEQUENCE | ANOMALY_DETECTION | COMPLEX_CORRELATION
+S067,sql,查询财务部中禁用状态且工单号不在合规审批清单内的账号，并统计数量,hard+,DEPT=财务部 AND STATUS=禁用 | JOIN_WITH_APPROVAL | NOT_IN_WHITELIST | COUNT_AGGREGATION
+S068,splunk,检测最近48小时账号sec_analyst的数据库查询行为是否符合合规红线，关联敏感文件读取的时间窗口合理性,hard+,TIME=最近48小时 AND USER=sec_analyst AND (ACTION=数据库查询 OR ACTION=敏感文件读取) | COMPLIANCE_CHECK | COMPLEX_CORRELATION
+S069,sql,关联堡垒机会话记录，找出安全部中锁定账号在T-1205工单有效期内的所有操作,hard+,DEPT=安全部 AND STATUS=锁定 | JOIN_WITH_BASTION | FILTER_TICKET=T-1205 | COMPLEX_FILTERS
+S070,sql,分析所有部门中账号状态从过期变更为正常的记录，关联对应的工单审批流程,hard+,STATUS_CHANGE FROM 过期 TO 正常 | JOIN_WITH_APPROVAL_FLOW | COMPLEX_CORRELATION
+S071,sql,统计各部门中锁定账号占比超过30%的部门，输出账号清单及关联工单,hard+,STATUS=锁定 | GROUP_BY_DEPT | HAVING_RATIO | JOIN_WITH_TICKETS | COMPLEX_AGGREGATION
+S072,sql,查询产品部中过期状态且工单号不在合规审批清单内的账号，并统计数量,hard+,DEPT=产品部 AND STATUS=过期 | JOIN_WITH_APPROVAL | NOT_IN_WHITELIST | COUNT_AGGREGATION
+S073,sql,统计各部门中过期账号占比超过30%的部门，输出账号清单及关联工单,hard+,STATUS=过期 | GROUP_BY_DEPT | HAVING_RATIO | JOIN_WITH_TICKETS | COMPLEX_AGGREGATION
+S074,splunk,对比上周同一账号的敏感文件读取行为序列是否出现明显异常跳变，检测语义伪装攻击,hard+,TIME=上周 AND ACTION=敏感文件读取 | STATS_SEQUENCE | ANOMALY_DETECTION | COMPLEX_CORRELATION
+S075,splunk,结合4A工单审批记录，找出过去7天无审批单却执行高危提权的外包账号，并关联系统配置修改事件,hard+,TIME=过去7天 AND ACTION=高危提权 | JOIN_WITH_TICKETS | NO_APPROVAL | COMPLEX_CORRELATION

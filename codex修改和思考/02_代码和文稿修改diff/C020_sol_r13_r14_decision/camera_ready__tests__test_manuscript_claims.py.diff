@@ -1,0 +1,77 @@
+diff --git a/.codex_backups/llm_trace_camera_ready/20260908T083917_P0/changes/C020_sol_r13_r14_decision/prechange/camera_ready/tests/test_manuscript_claims.py b/.codex_backups/llm_trace_camera_ready/20260908T083917_P0/changes/C020_sol_r13_r14_decision/postchange/camera_ready/tests/test_manuscript_claims.py
+index acb3f5a..744ee03 100644
+--- a/.codex_backups/llm_trace_camera_ready/20260908T083917_P0/changes/C020_sol_r13_r14_decision/prechange/camera_ready/tests/test_manuscript_claims.py
++++ b/.codex_backups/llm_trace_camera_ready/20260908T083917_P0/changes/C020_sol_r13_r14_decision/postchange/camera_ready/tests/test_manuscript_claims.py
+@@ -32,6 +32,13 @@ GT_FREE_TEXT_TO_SPL_RUN_ROOT = (
+     / "runs"
+     / "r14-strict-audit-gtfree-20260909T1430"
+ )
++SUFFICIENCY_RUN_ROOT = (
++    REPO_ROOT
++    / "camera_ready"
++    / "artifacts"
++    / "runs"
++    / "r21-sol-sufficiency-20260909T1720"
++)
+ 
+ 
+ class ManuscriptClaimTests(unittest.TestCase):
+@@ -59,6 +66,13 @@ class ManuscriptClaimTests(unittest.TestCase):
+                 / "strict_text_to_spl_audit.json"
+             ).read_text(encoding="utf-8")
+         )
++        cls.sufficiency = json.loads(
++            (
++                SUFFICIENCY_RUN_ROOT
++                / "results"
++                / "review_sufficiency_audit.json"
++            ).read_text(encoding="utf-8")
++        )
+ 
+     def test_primary_table_matches_canonical_summary(self) -> None:
+         expected_rows = {
+@@ -171,6 +185,44 @@ class ManuscriptClaimTests(unittest.TestCase):
+         ):
+             self.assertIn(required, self.tex)
+ 
++    def test_entity_and_timestamp_boundaries_match_sufficiency_audit(self) -> None:
++        r13 = self.sufficiency["r13"]
++        gate = r13["timestamp_migration_gate"]
++        fixture = r13["entity_disconnect_fixture"]
++        self.assertEqual(gate["v2_required_keys"], 3258)
++        self.assertEqual(gate["v2_legacy_cache_hits"], 0)
++        self.assertFalse(fixture["llm_scores_used"])
++        for required in (
++            "zero legacy hits for all 3,258 hypothetical time-sensitive v2 keys",
++            "entity-filter interaction remains untested",
++            "uses no LLM scores and is not a dataset-level performance result",
++        ):
++            self.assertIn(required, self.tex)
++        for forbidden in (
++            "resolves the specific upstream-filter confound",
++            "entity filter is fully isolated",
++        ):
++            self.assertNotIn(forbidden, self.tex)
++
++    def test_sqlite_scope_matches_sufficiency_audit(self) -> None:
++        oracle = self.sufficiency["r14"]["sqlite_oracle"]
++        main = oracle["archived"]["main"]["categories"]
++        stress = oracle["archived"]["stress"]["categories"]
++        self.assertEqual(main["weak_witness_pass"], 130)
++        self.assertEqual(main["seeded_empty_result"], 45)
++        self.assertEqual(main["harness_missing_bastion_table"], 18)
++        self.assertEqual(main["complex_skip"], 12)
++        self.assertEqual(stress, {"complex_skip": 26})
++        for required in (
++            "among 205 main Full-prototype $t=0$ SQL rows",
++            "130 pass the weak witness",
++            "45 return empty on the seed",
++            "18 fail because the simple harness omits",
++            "all 26 stress Full-prototype $t=0$ SQL rows are skipped",
++            "r21-sol-sufficiency-20260909T1720",
++        ):
++            self.assertIn(required, self.tex)
++
+     def test_manual_numeric_citations_have_matching_bibliography_entries(self) -> None:
+         cited = {int(value) for value in re.findall(r"\[(\d+)\]", self.tex)}
+         bibliography = {

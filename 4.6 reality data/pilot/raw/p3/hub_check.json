@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "max_deg": 72,
+  "min_degree": 4,
+  "top": [
+    [
+      "ssh_appgw_2090",
+      72,
+      "appgw",
+      "proxy_connect"
+    ],
+    [
+      "ssh_appgw_919",
+      71,
+      "appgw",
+      "proxy_connect"
+    ],
+    [
+      "ssh_appgw_929",
+      71,
+      "appgw",
+      "proxy_connect"
+    ],
+    [
+      "ssh_appgw_1756",
+      71,
+      "appgw",
+      "proxy_connect"
+    ],
+    [
+      "ssh_appgw_1765",
+      71,
+      "appgw",
+      "proxy_connect"
+    ]
+  ]
+}

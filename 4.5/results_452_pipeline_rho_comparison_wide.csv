@@ -1,0 +1,4 @@
+﻿Battle,rho3000_T_compile_ms,rho3000_T_retrieval_ms,rho3000_T_LLM_prune_ms,rho3000_T_total_s
+C_01,0.1,63.24,4.95,0.07
+C_05,0.11,62.63,3.72,0.07
+C_08,0.11,60.83,3.59,0.06

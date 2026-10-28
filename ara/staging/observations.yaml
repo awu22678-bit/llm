@@ -1,0 +1,11 @@
+observations:
+  - id: O01
+    timestamp: "2026-09-10T09:50+08:00"
+    provenance: ai-executed
+    content: >
+      The delayed audit mixed genuine residual problems with findings already repaired in
+      C026, demonstrating that audit outputs are version-sensitive evidence.
+    context: "C027 bibliography reconciliation"
+    potential_type: heuristic
+    promoted: true
+    promoted_to: H01

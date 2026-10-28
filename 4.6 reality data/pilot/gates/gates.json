@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "root": "4.6 reality data/pilot",
+  "steps": {
+    "0": {
+      "title": "Freeze + scope + paper anchor",
+      "require_files": [
+        "FREEZE_MAIN.txt",
+        "PAPER_ANCHOR_5x.md",
+        "../README_SCOPE.txt",
+        "README_SCOPE.txt"
+      ],
+      "require_file_contains": {
+        "FREEZE_MAIN.txt": ["results_431.csv", "llm_trace_cache.json"]
+      }
+    },
+    "1": {
+      "title": "Compose + collection + clock + 3-hop acceptance",
+      "require_files": [
+        "docker-compose.yml",
+        "ACCEPTANCE_STEP1.md",
+        "logs/bastion/sshd.log",
+        "logs/bastion/auth.log",
+        "logs/appgw/commands.jsonl",
+        "logs/db/postgres.log",
+        "logs/web/access.log",
+        "raw/collector/unified.jsonl"
+      ],
+      "require_containers": ["mr_bastion", "mr_appgw", "mr_db", "mr_web", "mr_collector"],
+      "require_log_min_bytes": {
+        "logs/bastion/auth.log": 1,
+        "logs/appgw/commands.jsonl": 1,
+        "logs/appgw/session.log": 1,
+        "logs/db/postgres.log": 1,
+        "logs/web/access.log": 1
+      },
+      "forbid_unstamped_paths": [
+        {"path": "logs/bastion/sshd.log", "max_unstamped_accepted": 0},
+        {"path": "logs/appgw/sshd.log", "max_unstamped_accepted": 0}
+      ],
+      "require_file_contains": {
+        "ACCEPTANCE_STEP1.md": ["Triple-hop", "ssh_connection"]
+      }
+    },
+    "2": {
+      "title": "Ingestion spec + templates + ingest selftest",
+      "require_files": [
+        "INGESTION_SPEC.md",
+        "templates/meta.json.example",
+        "templates/gt_checklist_p1.csv",
+        "templates/gt_checklist_p2.csv",
+        "templates/gt_checklist_p3.csv",
+        "raw/_selftest/events.jsonl",
+        "raw/_selftest/ingest_metrics.json",
+        "scripts/ingest_window.py",
+        "scripts/annotate_gt.py",
+        "scripts/build_pilot_graph.py",
+        "scripts/check_hub.py"
+      ],
+      "require_file_contains": {
+        "INGESTION_SPEC.md": ["DETACH_TRIGGER", "W_ingest", "edge_type=soft"]
+      }
+    },
+    "3": {
+      "title": "Long benign hub background (>=30 min before attack)",
+      "require_files": ["raw/benign_pid.txt", "raw/benign_start_iso.txt"],
+      "require_benign_elapsed_sec": 1800,
+      "require_log_min_bytes": {
+        "logs/appgw/commands.jsonl": 500
+      }
+    },
+    "4": {
+      "title": "P1/P2/P3 capture + checklists filled",
+      "require_files": [
+        "raw/p1/meta.json",
+        "raw/p2/meta.json",
+        "raw/p3/meta.json",
+        "raw/p1/gt_checklist.csv",
+        "raw/p2/gt_checklist.csv",
+        "raw/p3/gt_checklist.csv"
+      ],
+      "require_file_contains": {
+        "raw/p3/gt_checklist.csv": ["stage_to_public_web"],
+        "raw/p2/gt_checklist.csv": ["../secret"],
+        "logs/appgw/commands.jsonl": ["ext_contractor", "dev_int", "cust_seg", "/var/www/html/assets/data_p3.tgz", "/var/log/app/../secret/"]
+      }
+    },
+    "5": {
+      "title": "Ingest annotate build hub + anti-cheat",
+      "require_files": [
+        "raw/p1/events.jsonl",
+        "raw/p1/events_annotated.jsonl",
+        "raw/p1/graph.json",
+        "raw/p1/gt.json",
+        "raw/p1/hub_check.json",
+        "raw/p1/anticheat_proof.json",
+        "raw/p2/events.jsonl",
+        "raw/p2/events_annotated.jsonl",
+        "raw/p2/graph.json",
+        "raw/p2/anticheat_proof.json",
+        "raw/p3/events.jsonl",
+        "raw/p3/events_annotated.jsonl",
+        "raw/p3/graph.json",
+        "raw/p3/anticheat_proof.json"
+      ],
+      "require_json_true": [
+        "raw/p1/anticheat_proof.json",
+        "raw/p2/anticheat_proof.json",
+        "raw/p3/anticheat_proof.json"
+      ]
+    },
+    "6": {
+      "title": "Eval CSV independent cache",
+      "require_files": [
+        "results/results_pilot.csv",
+        "llm_trace_cache_pilot.json"
+      ],
+      "require_csv_nonempty_cols": {
+        "results/results_pilot.csv": [
+          "F1_Watson",
+          "F1_Captain",
+          "F1_LLM",
+          "F1_LLM_e2e",
+          "F1_LLM_e2e_unpruned",
+          "F1_LLM_waypoint"
+        ]
+      },
+      "forbid_csv_note_contains": {
+        "results/results_pilot.csv": [
+          "schema_adapter_pending",
+          "pending",
+          "waypoint_mle;e2e_reported"
+        ]
+      }
+    }
+  }
+}

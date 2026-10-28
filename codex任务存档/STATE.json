@@ -1,0 +1,26 @@
+{
+  "snapshot_date": "2026-09-09",
+  "workspace": "F:/llm_trace_exp",
+  "deadline": "2026-09-13",
+  "latest_completed_change_before_this_snapshot": "C022_codex_thoughts_and_changes_bundle",
+  "review_status": {
+    "R1.1": "claim narrowed; enterprise validation open",
+    "R1.2": "failure retained; robustness frequency open",
+    "R1.3": "partially empirically addressed; entity-filter-by-LLM interaction open",
+    "R1.4": "historical result corrected; schema-disjoint and denotation validation open",
+    "R1.5": "benefit claim removed; analyst study open",
+    "R2": "implementation, manuscript, rerun, and tests complete"
+  },
+  "tests": {
+    "passed": 53,
+    "failed": 0,
+    "hash_seeds_verified": [1, 7, 42]
+  },
+  "tex": {
+    "xdv_pages": 17,
+    "final_pdf_complete": false,
+    "blocker": "offline cache missing cmmi5.pfb"
+  },
+  "next_archive_id": "C024",
+  "paid_api_authorized": false
+}

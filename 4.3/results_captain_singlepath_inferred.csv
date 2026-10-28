@@ -1,0 +1,2 @@
+﻿System,Oracle,Precision,Recall,F1,TP,FP,FN,Time_ms,Note
+Captain-SinglePath-Inferred,Inferred_Start,0.88,0.88,0.88,88,12,12,148.18,"chain_start=infer_chain_start(alpha=0.5,beta=0.3,gamma=0.2); no LLM"

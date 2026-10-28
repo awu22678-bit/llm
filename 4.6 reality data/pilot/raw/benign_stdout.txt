@@ -1,0 +1,730 @@
+[benign] until 07/20/2026 23:45:17
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+ id |     note     
+----+--------------
+  1 | q4 ops ok
+  2 | daily health
+(2 rows)
+
+/var/log/app/
+/var/log/app/app.log
+[benign] done

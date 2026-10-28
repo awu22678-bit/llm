@@ -1,0 +1,2 @@
+﻿rho,campaign,G_nodes,G_edges,captain_nodes,captain_edges,icausal_window_dropped_edges,icausal_rule_pruned_edges,icausal_kept_edges,llm_mle_path_nodes,llm_mle_path_edges,precision,recall,f1,tp,fp,fn,llm_trace_ms,semantic_disk_cache,dry_run
+100000,C_05,105094,105102,5256,5258,0,0,5258,6,5,1.0,1.0,1.0,5,0,0,298923.1,disabled,False

@@ -1,0 +1,2 @@
+﻿Oracle_Type,Precision,Recall,F1,TP,FP,FN,Campaigns,Note
+UEBA_1hop_Full_API,1.0,0.2,0.3333,20,0,80,20,chain_start=alert 1-hop predecessor; attack-edge tie-break; 4.3/llm_trace_cache.json

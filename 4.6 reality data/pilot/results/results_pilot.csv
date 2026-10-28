@@ -1,0 +1,6 @@
+Pilot,|V|,|E|,hub_max_deg,F1_Watson,FP_Watson,F1_Captain,FP_Captain,F1_LLM,FP_LLM,P_LLM,R_LLM,F1_LLM_e2e,FP_LLM_e2e,F1_LLM_e2e_unpruned,FP_LLM_e2e_unpruned,P_LLM_e2e_unpruned,R_LLM_e2e_unpruned,F1_LLM_waypoint,FP_LLM_waypoint,P_LLM_waypoint,R_LLM_waypoint,Note,link_fail_rate,soft_ratio,coverage_gap,ms_watson,ms_captain,ms_llm
+p1,676,14721,72,0.0002,50000,0.0086,1153,1.0,0,1.0,1.0,1.0,0,0.5,1,0.6667,0.4,1.0,0,1.0,1.0,e2e_pruned_primary;unpruned_reported;waypoint_supp,0.10074117995849396,0.0,0,47.0,0.3,193.4
+p2,676,14721,72,0.0002,50000,0.025,390,1.0,0,1.0,1.0,1.0,0,0.0,3,0.0,0.0,1.0,0,1.0,1.0,e2e_pruned_primary;unpruned_reported;waypoint_supp,0.10074117995849396,0.0,0,47.6,0.1,86.3
+p3,676,14721,72,0.0002,50000,0.0062,1615,1.0,0,1.0,1.0,1.0,0,0.5,1,0.6667,0.4,1.0,0,1.0,1.0,e2e_pruned_primary;unpruned_reported;waypoint_supp,0.10074117995849396,0.0,0,47.6,0.3,213.4
+p4,676,15731,70,0.0002,50000,0.0006,15626,0.0,0,0.0,0.0,0.0,0,0.4444,2,0.5,0.4,1.0,0,1.0,1.0,e2e_pruned_primary;unpruned_reported;waypoint_supp,0.0937569801206165,0.0,0,71.9,4.4,11910.0
+p5,676,15736,70,0.0002,50000,0.2286,27,1.0,0,1.0,1.0,1.0,0,0.6667,2,0.6,0.75,0.6667,2,0.6,0.75,e2e_pruned_primary;unpruned_reported;waypoint_supp,0.09375174493271543,0.0,0,58.2,0.0,4223.5

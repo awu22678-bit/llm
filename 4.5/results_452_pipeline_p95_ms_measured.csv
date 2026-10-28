@@ -1,0 +1,5 @@
+﻿Battle,T_compile_ms,T_retrieval_ms,T_LLM_prune_ms,T_total_s,tokens_in,tokens_out,tokens_total,note
+C_01,0.47,819.91,11889.53,12.71,18767,747,19514,measured;p95;n=10;rho=3000;cache=fresh_campaign;clear_each_rep=True;dry_run=False;api_http
+C_05,3.6,942.5,11123.05,12.07,18451,757,19208,measured;p95;n=10;rho=3000;cache=fresh_campaign;clear_each_rep=True;dry_run=False;api_http
+C_08,0.3,488.44,10025.02,10.51,16955,693,17648,measured;p95;n=10;rho=3000;cache=fresh_campaign;clear_each_rep=True;dry_run=False;api_http
+Human_Tier3_MTTR_s,-,-,-,2700,,,,illustrative_reference_only

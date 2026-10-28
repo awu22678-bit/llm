@@ -1,0 +1,11 @@
+{
+  "victim_eid": "p4_v6",
+  "victim_command": "cp /tmp/ops_exfil_p4.tgz /var/www/html/assets/ops_exfil_p4.tgz",
+  "events_still_present": true,
+  "annotated_is_attack_false": true,
+  "n_events": 676,
+  "n_annotated": 676,
+  "n_still": 2,
+  "n_labeled_false": 2,
+  "pass": true
+}

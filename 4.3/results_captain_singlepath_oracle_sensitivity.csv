@@ -1,0 +1,4 @@
+﻿Oracle_Type,Precision,Recall,F1,TP,FP,FN
+GT_Oracle,0.92,0.92,0.92,92,8,8
+Heuristic_Leaf,0.72,0.72,0.72,72,28,28
+Random_Start,0.65,0.52,0.5778,52,28,48

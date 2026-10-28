@@ -1,0 +1,33 @@
+--- a/camera_ready/REVISION_ANALYSIS_ZH.md
++++ b/camera_ready/REVISION_ANALYSIS_ZH.md
+@@ -48,7 +48,7 @@
+ 
+ 措施：把贡献名称改为 conditional downstream ranking；新增完整闭包/时间窗/部署过滤三范围因子，预测接口显式接受预选边并对缺失指纹 fail-closed。三范围 F1 都是 Rule=.88、LLM=.92，candidate recall=1.0，$C_E$ 的 p=.0759，$C_W/C_I$ 的 p=.0539；不能称统计显著。
+ 
+-残余风险：当前合成生成器的 causal_drop=0，$C_W=C_I$，所以仍没有验证 entity-anchor 过滤在真实图中的交互。下一步仍需在独立 graph builder、candidate filter 和 semantic scorer 上做 2×2×2 因子设计，并报告每层 recall 和边数。
++残余风险：当前合成生成器的 causal_drop=0，$C_W=C_I$，所以仍没有验证 entity-anchor 过滤在真实图中的交互。机械审计还确认：prompt 暴露了 $time_u/time_v$，但修改任一端点时间不会改变当前 semantic fingerprint；这不是本轮擅自修改的内容，因为会使历史 score cache 失效。下一步仍需由 5.6-sol 决定是否在独立 graph builder、candidate filter 和 semantic scorer 上做 2×2×2 因子设计，并报告每层 recall 和边数。边界审计产物为 `r16-boundary-audit-20260909T1600`。
+ 
+ ### Review 1.4：RAG 100% 不可复现
+ 
+@@ -56,7 +56,7 @@
+ 
+ 措施：主表改报无后续 GT 修复的 t=0 通过率 91.0%，hard 70.0%；schema-only 对应为 78.8% overall，压力集为 85.3%。严格审计另报 final repair-assisted 79.4%/100%，并发现 Full 首轮有 63 个 overall-valid 但 SQLite-oracle-false；500/500 只作为被排除的历史值解释，不再是贡献。进一步加入无 GT、无 API 的规则重放边界检查：schema-only 为 350/496（70.6%），Full 为 353/455（77.6%），压力集为 46/64（71.9%）；这不是新生成或独立 benchmark，但明确表明历史 100% 不能解释为无真值 RAG 结果。压力集使用同两类 schema，不构成公开或 schema-disjoint benchmark。
+ 
+-后续必要实验：按 schema 隔离训练/开发/测试；冻结测试集后再开发 prompt；生成与修复阶段禁止读取 GT；分别报告 syntax、execution 和 denotation accuracy；发布全部输入输出。
++后续必要实验：按 schema 隔离训练/开发/测试；冻结测试集后再开发 prompt；生成与修复阶段禁止读取 GT；分别报告 syntax、execution 和 denotation accuracy；发布全部输入输出。代码审计确认 `4.2/run_hetero_exp.py` 有 19 处 `ground_truth_logic` 使用，其中包含 Full prototype 的 JOIN repair 与语义/oracle 评估；当前无 GT replay 只是在历史生成结果上重放，不能替代独立生成。
+ 
+ ### Review 1.5：分析员负担没有用户研究
+ 
+@@ -74,10 +74,11 @@
+ 
+ ## 四、工程自验证结果
+ 
+-- 完整测试：44/44 通过（2026-09-09 复核；新增候选范围接口、冻结路径回放、严格 Text-to-SPL 指标、无 GT 重放边界和文稿绑定测试）。
++- 完整测试：46/46 通过（2026-09-09 复核；新增候选范围接口、冻结路径回放、严格 Text-to-SPL 指标、无 GT 重放边界、指纹时间审计和文稿绑定测试）。
+ - 主 canonical run：manifest 和所有 payload SHA-256 通过。
+ - 候选范围因子 run：`r13-factorial-full-20260909T1300`，完整闭包分数表 2,905/2,905 覆盖，manifest 通过。
+ - Text-to-SPL 严格审计 run：`r14-strict-audit-20260909T1330`，manifest 通过，重复 run ID 被拒绝且原 manifest 不变；无 GT/无 API 重放 run：`r14-strict-audit-gtfree-20260909T1430`，manifest 通过。
++- R1.3/R1.4 机械边界审计 run：`r16-boundary-audit-20260909T1600`，manifest 通过；确认时间字段未进入 fingerprint、当前 causal_drop=0、预测接口无监督参数，以及历史 Text-to-SPL 的 19 处 GT 使用点。
+ - LaTeX：历史 C009 PDF 为 16 页且通过既有视觉审计；当前 R13/R14 集成源在本机达到 17 页 XDV，但离线 TeX 缓存缺少 `cmmi5.pfb`，尚未产生可替换 PDF，不能把当前源称为已完成最终编译。
+ - PDF 文本核对：不存在 0.96、未解析 ?? 或 DARPA schema 表。
+ - 视觉核对：主结果、置换、试点、复现映射、逐 campaign 和 Text-to-SPL 表均在页面边界内。

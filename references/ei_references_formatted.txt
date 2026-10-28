@@ -1,0 +1,27 @@
+[1] Rose S., Borchert O., Dodson D., et al.. Zero Trust Architecture[S]. NIST SP 800-207, 2020. DOI:10.6028/NIST.SP.800-207
+[2] Zeng J., Chua Z., Chen Y., Ji K., Liang Z., Mao J.. WATSON: Abstracting Behaviors from Audit Logs via Aggregation of Contextual Semantics[C]. NDSS, 2021. DOI:10.14722/ndss.2021.24549
+[3] Shen M., Wang X., Zhang D., et al.. Captain: Context-Aware Prompt Tuning for Provenance Graph Neural Network-based Attack Detection[C]. NDSS, 2025. DOI:10.48550/arXiv.2404.14720
+[4] Motger A., Al-Khateeb H., Nurse J. R., et al.. Large Language Models for Cyber Security: A Systematic Literature Review[J]. ACM Computing Surveys, 2024. DOI:10.1145/3687281
+[5] Pourreza M., Rafiei D.. DIN-SQL: Decomposed In-Context Learning of Text-to-SQL with Self-Correction[C]. NeurIPS, 2023. DOI:10.48550/arXiv.2304.11015
+[6] Zhong V., Xiong C., Socher R.. Seq2SQL: Generating Structured Queries from Natural Language using Reinforcement Learning[R]. arXiv, 2017. DOI:10.48550/arXiv.1709.00103
+[7] Lewis P., Perez E., Piktus A., et al.. Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks[C]. NeurIPS, 2020. DOI:10.5555/3495724.3496517
+[8] Bader J., Ossmann D.. Sigma: Generic Signature Format for SIEM Systems[EB/OL]. GitHub Open Source Project, 2017.
+[9] MITRE Corporation. MITRE ATT&CK: Design and Philosophy[EB/OL]. MITRE, 2018.
+[10] DARPA I2O. Transparent Computing Program Proposer's Day[EB/OL]. DARPA, 2015.
+[11] Pasquier T., Liu T., Jin X., et al.. Practical Whole-System Provenance Tracing[C]. OSDI, 2018.
+[12] Milajerdi S. M., Gjomemo R., Eshete B., Sekar R., Venkatakrishnan V. N.. HOLMES: Real-Time APT Detection through Correlation of Suspicious Information Flows[C]. IEEE S&P, 2019. DOI:10.1109/SP.2019.00026
+[13] Milajerdi S. M., Dempsey B., Gjomemo R., Venkatakrishnan V. N.. POIROT: Aligning Attack Patterns with Provenance Graphs[C]. IEEE S&P, 2019. DOI:10.1109/SP.2019.00027
+[14] Gao X., Li Z., Chua Z., et al.. Kairos: Practical Intrusion Detection via Provenance Graph Analysis[C]. NDSS, 2021. DOI:10.14722/ndss.2021.24431
+[15] Wang H., Guo X., Li J., et al.. Toward Fine-grained Attack Detection via Provenance Graph Analysis[C]. ACSAC, 2020. DOI:10.1145/3427228.3427257
+[16] Wang X., Guo X., Li J., et al.. MORSE: Triaging Anomaly Alerts in Provenance Graphs[C]. NDSS, 2022. DOI:10.14722/ndss.2022.24255
+[17] Manzoor E., Akoglu L., Kang U., et al.. StreamSpot: A Fast and Accurate Streaming Anomaly Detection Framework for System-wide Threats[C]. ACSAC, 2016. DOI:10.1145/2991079.2991122
+[18] Wang X., Guo X., Li J., et al.. ThreaTrace: Detecting and Tracing Threats in the Wild via Provenance Graph Learning[C]. IEEE S&P, 2022. DOI:10.1109/SP.2022.9833642
+[19] Zeng J., Li Y., Chen F., et al.. ShadeWatcher: Recommendation-guided Cyber Threat Analysis using System Audit Records[C]. IEEE S&P, 2022. DOI:10.1109/SP.2022.9833643
+[20] Hassan W. U., Marino D., Weber M., et al.. NoDoze: Combatting Threat Alert Fatigue with Automated Provenance Triage[C]. NDSS, 2019. DOI:10.14722/ndss.2019.23383
+[21] Hassan W. U., Dempsey B., Bates A.. RapSheet: Fighting Cyber Threats with Data Provenance and Association Mining[C]. NDSS, 2020. DOI:10.14722/ndss.2020.24479
+[22] Ma M., Zhang Y., Li L., et al.. Log Parsing with Prompt-based Few-shot Learning[C]. ICSE, 2023. DOI:10.1145/3577890.3596140
+[23] Liu Y., Zhang Z., Li L., et al.. LogGPT: Exploring ChatGPT for Log-based Anomaly Detection[R]. arXiv, 2023. DOI:10.48550/arXiv.2309.01189
+[24] Gao P., Li D., Tang P., et al.. SAQL: A Stream-based Query System for Real-time Security Analytics[C]. USENIX Security, 2018.
+[25] Du M., Li F., Zheng G., Srikumar V.. DeepLog: Anomaly Detection and Diagnosis from System Logs through Deep Learning[C]. ACM CCS, 2017. DOI:10.1145/3133956.3133963
+[26] Han X., Kwon Y., Brown T., et al.. UNICORN: Runtime Provenance-Based Detector for Advanced Persistent Threats[C]. NDSS, 2020. DOI:10.14722/ndss.2020.24015
+[27] Hassan W. U., Guo X., Li P., et al.. PrioTracker: Towards Practical Provenance Tracking by Semi-supervised Learning[C]. EuroSys, 2020. DOI:10.1145/3342195.3387546

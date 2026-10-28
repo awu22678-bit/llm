@@ -1,0 +1,13 @@
+\begin{table}[t]
+  \centering
+  \caption{C\_08 ($\rho=3000$): subgraph scale, edge compression, undirected BFS frontier (depth $d\in[0,5]$).}
+  \label{tab:topology-c08}
+  \begin{tabular}{l l l l l}
+    \hline
+    Campaign & Configuration & $|V|,|E|$ & Compression & Frontier \\
+    \hline
+    C\_08 & w/o Pruning ($I_{\mathrm{causal}}$ only) & 162,\ 161 & --- & $[1,1,53,53,53,1]$ \\
+    C\_08 & LLM-Trace (w/ Pruning) & 6,\ 5 & 96.89\% & $[1,1,1,1,1,1]$ \\
+    \hline
+  \end{tabular}
+\end{table}

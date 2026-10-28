@@ -1,0 +1,4 @@
+﻿Stage,Precision,Recall,F1,TP,FP,FN,Time_ms,Note
+L1_Captain_BFS_closure,0.0306,1.0,0.0594,100,3168,0,2.67,full predecessor closure per campaign
+L2_I_causal_filter,0.0306,1.0,0.0594,100,3168,0,23.98,"Captain closure + 3600s entity filter, no LLM"
+L3_LLM_MLE_path,0.96,0.96,0.96,96,4,4,928332.7701091766,from cached LLM scores; canonical=results_431

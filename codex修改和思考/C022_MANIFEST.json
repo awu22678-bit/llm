@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "revision_id": "20260908T083917_P0",
+  "change": "C022_evidence_mapping_audit",
+  "summary": "Corrected manuscript and reviewer response to distinguish the primary/shuffle run from the separate candidate-scope factorial run; no experiment or frozen cache modified.",
+  "modifications": [
+    {
+      "file": "llncs_submit/main.tex",
+      "change": "Updated reproducibility section to name both immutable runs; updated canonical evidence map table to associate primary tables with synthetic-oracle run and factorial table with r13-factorial run",
+      "sha256": "863082e1275ac2f411cfee075cee25c76f2ba03d55d7fb765fc0d2bb92923b14"
+    },
+    {
+      "file": "camera_ready/RESPONSE_TO_REVIEWERS_DRAFT.md",
+      "change": "Named both run IDs explicitly in the reproducibility paragraph",
+      "sha256": "66b8d82f2f91606c5bb383c00a50e8eaf79cffec0e17d29ca005b49b7f16cdb8"
+    },
+    {
+      "file": "camera_ready/tests/test_manuscript_claims.py",
+      "change": "Added regression test that enforces evidence-map separation between primary and factorial runs",
+      "sha256": "49a5360ecc6f5dae25cc59ca5a36785ae2e82c16c7039e8279c352b01c42d2ea"
+    },
+    {
+      "file": "codex修改和思考/06_完整修订账本/REVISION_LEDGER.md",
+      "change": "Appended C022 entry",
+      "sha256": "7b7a941c8c642af03dd8abffd57d4cf1836062b7918f0ffbb89f08ee17f44128"
+    },
+    {
+      "file": "codex修改和思考/C022_evidence_mapping_audit.md",
+      "change": "Created audit record for C022",
+      "sha256": "60b26097855090249ad8d8804182bf82fc060f693ba7069da962f424127f2331"
+    }
+  ],
+  "verification": {
+    "tests_run": 54,
+    "tests_passed": 54,
+    "new_regression_test": "test_evidence_map_separates_primary_and_factorial_runs",
+    "immutable_runs_verified": [
+      "synthetic-oracle-rho3000-binary-scores-shuffle1000-20260908T1000",
+      "r13-factorial-full-20260909T1300",
+      "r21-sol-sufficiency-20260909T1720"
+    ]
+  },
+  "reviewer_closure_assessment": {
+    "R1.1": "PARTIAL - real enterprise validation absent, claim withdrawn",
+    "R1.2": "PARTIAL - collapse retained as diagnostic, not robustness estimate",
+    "R1.3": "PARTIAL - conditional ranking and time-window documented; entity-filter untested (C_W=C_I)",
+    "R1.4": "PARTIAL - overclaim corrected, boundaries archived; schema-disjoint validation open",
+    "R1.5": "PARTIAL - analyst-burden claims withdrawn, no user study",
+    "R2": "PASS - cost correction, rerun, and regression evidence complete (C022 only repairs mapping)"
+  },
+  "immutable_policy_compliance": true,
+  "api_calls": 0,
+  "timestamp": "2026-09-09T10:05:00Z"
+}

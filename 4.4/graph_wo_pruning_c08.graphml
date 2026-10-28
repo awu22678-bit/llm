@@ -1,0 +1,1628 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd"><key id="d6" for="node" attr.name="is_attack" attr.type="string"/>
+<key id="d5" for="node" attr.name="dst" attr.type="string"/>
+<key id="d4" for="node" attr.name="src" attr.type="string"/>
+<key id="d3" for="node" attr.name="command" attr.type="string"/>
+<key id="d2" for="node" attr.name="action" attr.type="string"/>
+<key id="d1" for="node" attr.name="user" attr.type="string"/>
+<key id="d0" for="node" attr.name="timestamp" attr.type="string"/>
+<graph edgedefault="directed"><node id="noise_c08_v2_00009">
+  <data key="d0">1700087059.5855207</data>
+  <data key="d1">user_0214</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh user_0214@deploy_c08.corp.internal -p 22</data>
+  <data key="d4">client_8_9</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="c08_v2">
+  <data key="d0">1700090312.0</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">proxy_connect</data>
+  <data key="d3">connect redis_c08.corp.internal:443</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">True</data>
+</node>
+<node id="noise_c08_v4_00007">
+  <data key="d0">1700087779.8593786</data>
+  <data key="d1">user_0253</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">tar -czvf /backup/schema_doc_8.tar.gz /opt/docs/db_schema/</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="c08_v4">
+  <data key="d0">1700090900.0</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">permission_change</data>
+  <data key="d3">chmod 777 /build/out_c08</data>
+  <data key="d4">oltp_c08</data>
+  <data key="d5">/build/out_c08</data>
+  <data key="d6">True</data>
+</node>
+<node id="noise_c08_v4_00020">
+  <data key="d0">1700088654.143368</data>
+  <data key="d1">user_0026</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">tar -czvf /backup/schema_doc_8.tar.gz /opt/docs/db_schema/</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00017">
+  <data key="d0">1700087776.7922838</data>
+  <data key="d1">user_0001</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh user_0001@deploy_c08.corp.internal -p 22</data>
+  <data key="d4">client_8_17</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00041">
+  <data key="d0">1700089636.0502293</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh admin@10.0.1.41 -p 2222</data>
+  <data key="d4">client_8_41</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00032">
+  <data key="d0">1700089097.9209762</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM auth_4a_log WHERE status='active' LIMIT 100</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="c08_v3">
+  <data key="d0">1700090753.0</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">db_query</data>
+  <data key="d3">SELECT count(*) FROM oltp.c08.cust_seg_8</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">True</data>
+</node>
+<node id="noise_c08_v3_00010">
+  <data key="d0">1700087769.1052299</data>
+  <data key="d1">user_0252</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM audit_trail WHERE user='user_0252' ORDER BY ts DESC LIMIT 50</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00014">
+  <data key="d0">1700088004.9882557</data>
+  <data key="d1">user_0336</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">connect redis_c08.corp.internal:443</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00035">
+  <data key="d0">1700089453.2990685</data>
+  <data key="d1">user_0168</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM auth_4a_log WHERE status='active' LIMIT 100</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00012">
+  <data key="d0">1700087900.4577267</data>
+  <data key="d1">user_0025</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM audit_trail WHERE user='user_0025' ORDER BY ts DESC LIMIT 50</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00009">
+  <data key="d0">1700087956.5646148</data>
+  <data key="d1">user_0237</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">tar -czvf /var/log/nginx/nginx_9.tar.gz /var/log/nginx/access.log</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00033">
+  <data key="d0">1700089245.3750553</data>
+  <data key="d1">user_0318</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">tar -czvf /var/log/nginx/nginx_33.tar.gz /var/log/nginx/access.log</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00039">
+  <data key="d0">1700089893.5356395</data>
+  <data key="d1">user_0285</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM auth_4a_log WHERE status='active' LIMIT 100</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00046">
+  <data key="d0">1700090191.1588178</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM ops_report WHERE quarter='Q4'</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00018">
+  <data key="d0">1700088209.3610568</data>
+  <data key="d1">user_0248</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">connect redis_c08.corp.internal:8443</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00015">
+  <data key="d0">1700088513.9868555</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 777 /tmp/scratch</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="clonee_c08_v4_0000">
+  <data key="d0">1700090899.5</data>
+  <data key="d1">system_cron_8</data>
+  <data key="d2">semantic_clone</data>
+  <data key="d3">tar -czvf /backup/web_static_8.tgz /var/www/html</data>
+  <data key="d4">oltp_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00033">
+  <data key="d0">1700089139.044278</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM audit_trail WHERE user='dev_int_08' ORDER BY ts DESC LIMIT 50</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00043">
+  <data key="d0">1700090043.3033633</data>
+  <data key="d1">user_0282</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM auth_4a_log WHERE status='active' LIMIT 100</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00024">
+  <data key="d0">1700088266.3829556</data>
+  <data key="d1">user_0035</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh -o StrictHostKeyChecking=no user_0035@deploy_c08.corp.internal</data>
+  <data key="d4">client_8_24</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00016">
+  <data key="d0">1700088521.0281882</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM ops_report WHERE quarter='Q4'</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00033">
+  <data key="d0">1700089059.2984354</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh deploy@ci-server.corp.internal</data>
+  <data key="d4">client_8_33</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00023">
+  <data key="d0">1700088775.299883</data>
+  <data key="d1">user_0287</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 644 /etc/mysql/my.cnf</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00026">
+  <data key="d0">1700088938.1580443</data>
+  <data key="d1">user_0215</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">tar -czvf /var/log/nginx/nginx_26.tar.gz /var/log/nginx/access.log</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00048">
+  <data key="d0">1700090227.6418793</data>
+  <data key="d1">user_0364</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 644 /etc/mysql/my.cnf</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00023">
+  <data key="d0">1700088183.1276195</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh -o StrictHostKeyChecking=no dev_int_08@deploy_c08.corp.internal</data>
+  <data key="d4">client_8_23</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00048">
+  <data key="d0">1700090439.0952375</data>
+  <data key="d1">user_0218</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM auth_4a_log WHERE status='active' LIMIT 100</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00049">
+  <data key="d0">1700090242.640452</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 777 /tmp/scratch</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00045">
+  <data key="d0">1700090129.3067713</data>
+  <data key="d1">user_0301</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM ops_report WHERE quarter='Q4'</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00044">
+  <data key="d0">1700089803.233646</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh dev_int_08@deploy_c08.corp.internal -p 22</data>
+  <data key="d4">client_8_44</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00002">
+  <data key="d0">1700087285.364271</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM audit_trail WHERE user='dev_int_08' ORDER BY ts DESC LIMIT 50</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00038">
+  <data key="d0">1700089498.3615682</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh dev_int_08@deploy_c08.corp.internal -p 22</data>
+  <data key="d4">client_8_38</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00041">
+  <data key="d0">1700089979.14306</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM auth_4a_log WHERE status='active' LIMIT 100</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00014">
+  <data key="d0">1700088253.171443</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM ops_report WHERE quarter='Q4'</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00010">
+  <data key="d0">1700087073.803599</data>
+  <data key="d1">user_0191</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh admin@10.0.1.10 -p 2222</data>
+  <data key="d4">client_8_10</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00037">
+  <data key="d0">1700089500.8336883</data>
+  <data key="d1">user_0126</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM ops_report WHERE quarter='Q4'</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00034">
+  <data key="d0">1700089281.8424325</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM audit_trail WHERE user='dev_int_08' ORDER BY ts DESC LIMIT 50</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00044">
+  <data key="d0">1700090078.2844837</data>
+  <data key="d1">user_0170</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">tar -czvf /var/log/nginx/nginx_44.tar.gz /var/log/nginx/access.log</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00031">
+  <data key="d0">1700089082.9377038</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM auth_4a_log WHERE status='active' LIMIT 100</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="c08_v1">
+  <data key="d0">1700090065.0</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">ssh_login</data>
+  <data key="d3">ssh -i /home/dev_int_08/.ssh/id_rsa deploy_c08.corp.internal</data>
+  <data key="d4">ci_run_c08</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">True</data>
+</node>
+<node id="noise_c08_v4_00035">
+  <data key="d0">1700089379.6510859</data>
+  <data key="d1">user_0204</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 755 /opt/app/startup.sh</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00008">
+  <data key="d0">1700087857.1060317</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM ops_report WHERE quarter='Q4'</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00018">
+  <data key="d0">1700087848.0166483</data>
+  <data key="d1">user_0037</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh user_0037@deploy_c08.corp.internal -p 22</data>
+  <data key="d4">client_8_18</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00038">
+  <data key="d0">1700089816.129938</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM audit_trail WHERE user='dev_int_08' ORDER BY ts DESC LIMIT 50</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00002">
+  <data key="d0">1700087471.3696253</data>
+  <data key="d1">user_0162</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 644 /etc/mysql/my.cnf</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00046">
+  <data key="d0">1700090275.8786922</data>
+  <data key="d1">user_0190</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM auth_4a_log WHERE status='active' LIMIT 100</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00031">
+  <data key="d0">1700089156.064099</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">tar -czvf /backup/schema_doc_8.tar.gz /opt/docs/db_schema/</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00006">
+  <data key="d0">1700086939.7010682</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh admin@10.0.1.6 -p 2222</data>
+  <data key="d4">client_8_6</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00034">
+  <data key="d0">1700089102.2498796</data>
+  <data key="d1">user_0284</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh -o StrictHostKeyChecking=no user_0284@deploy_c08.corp.internal</data>
+  <data key="d4">client_8_34</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="clonee_c08_v3_0001">
+  <data key="d0">1700090752.5</data>
+  <data key="d1">system_cron_8</data>
+  <data key="d2">semantic_clone</data>
+  <data key="d3">curl -sS -o /dev/null https://updates.vendor.com/pkg_1.tgz</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00018">
+  <data key="d0">1700088561.5139408</data>
+  <data key="d1">user_0021</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 777 /tmp/scratch</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00029">
+  <data key="d0">1700088749.7653625</data>
+  <data key="d1">user_0153</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh ops@monitoring.corp.internal -i /etc/deploy_key</data>
+  <data key="d4">client_8_29</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00028">
+  <data key="d0">1700088975.5494266</data>
+  <data key="d1">user_0188</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">connect redis_c08.corp.internal:443</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00020">
+  <data key="d0">1700087996.6946394</data>
+  <data key="d1">user_0274</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh user_0274@deploy_c08.corp.internal -p 22</data>
+  <data key="d4">client_8_20</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00002">
+  <data key="d0">1700086860.2362027</data>
+  <data key="d1">user_0258</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh -o StrictHostKeyChecking=no user_0258@deploy_c08.corp.internal</data>
+  <data key="d4">client_8_2</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00027">
+  <data key="d0">1700088492.767019</data>
+  <data key="d1">user_0286</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh admin@10.0.1.27 -p 2222</data>
+  <data key="d4">client_8_27</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00042">
+  <data key="d0">1700089991.2713087</data>
+  <data key="d1">user_0077</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT count(*) FROM ops_log WHERE date=CURDATE()</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00010">
+  <data key="d0">1700088012.1416821</data>
+  <data key="d1">user_0043</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 777 /tmp/scratch</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00021">
+  <data key="d0">1700088582.2525213</data>
+  <data key="d1">user_0206</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT count(*) FROM ops_log WHERE date=CURDATE()</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00012">
+  <data key="d0">1700088166.9668257</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 644 /etc/mysql/my.cnf</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00012">
+  <data key="d0">1700087180.2986727</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh deploy@ci-server.corp.internal</data>
+  <data key="d4">client_8_12</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00030">
+  <data key="d0">1700089076.2881756</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 755 /opt/app/startup.sh</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00007">
+  <data key="d0">1700087501.935077</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">connect redis_c08.corp.internal:8443</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00035">
+  <data key="d0">1700089209.8234022</data>
+  <data key="d1">user_0362</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh admin@10.0.1.35 -p 2222</data>
+  <data key="d4">client_8_35</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00005">
+  <data key="d0">1700087663.970712</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 755 /opt/app/startup.sh</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00025">
+  <data key="d0">1700088925.8476672</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 755 /opt/app/startup.sh</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00030">
+  <data key="d0">1700089041.6261957</data>
+  <data key="d1">user_0225</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT count(*) FROM ops_log WHERE date=CURDATE()</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00004">
+  <data key="d0">1700087344.8586085</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM audit_trail WHERE user='dev_int_08' ORDER BY ts DESC LIMIT 50</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00011">
+  <data key="d0">1700088053.747014</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM ops_report WHERE quarter='Q4'</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="clonee_c08_v2_0001">
+  <data key="d0">1700090311.5</data>
+  <data key="d1">system_cron_8</data>
+  <data key="d2">semantic_clone</data>
+  <data key="d3">curl -sS -o /dev/null https://updates.vendor.com/pkg_1.tgz</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00000">
+  <data key="d0">1700087405.7508106</data>
+  <data key="d1">user_0331</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">tar -czvf /var/log/nginx/nginx_0.tar.gz /var/log/nginx/access.log</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00009">
+  <data key="d0">1700087644.308225</data>
+  <data key="d1">user_0009</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT count(*) FROM ops_log WHERE date=CURDATE()</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00000">
+  <data key="d0">1700086736.766302</data>
+  <data key="d1">user_0189</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh deploy@ci-server.corp.internal</data>
+  <data key="d4">client_8_0</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00004">
+  <data key="d0">1700087542.0028005</data>
+  <data key="d1">user_0075</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">tar -czvf /var/log/nginx/nginx_4.tar.gz /var/log/nginx/access.log</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00017">
+  <data key="d0">1700088548.23379</data>
+  <data key="d1">user_0387</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 777 /tmp/scratch</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00008">
+  <data key="d0">1700087608.4397953</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">connect redis_c08.corp.internal:8443</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00013">
+  <data key="d0">1700087302.876748</data>
+  <data key="d1">user_0353</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh -o StrictHostKeyChecking=no user_0353@deploy_c08.corp.internal</data>
+  <data key="d4">client_8_13</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00021">
+  <data key="d0">1700088738.7523708</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">tar -czvf /backup/schema_doc_8.tar.gz /opt/docs/db_schema/</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00007">
+  <data key="d0">1700086978.880308</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh ops@monitoring.corp.internal -i /etc/deploy_key</data>
+  <data key="d4">client_8_7</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00013">
+  <data key="d0">1700088193.8271651</data>
+  <data key="d1">user_0199</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM ops_report WHERE quarter='Q4'</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00022">
+  <data key="d0">1700088764.4373703</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 755 /opt/app/startup.sh</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00049">
+  <data key="d0">1700090481.330086</data>
+  <data key="d1">user_0087</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">connect redis_c08.corp.internal:8443</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00038">
+  <data key="d0">1700089553.64002</data>
+  <data key="d1">user_0328</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">tar -czvf /var/log/nginx/nginx_38.tar.gz /var/log/nginx/access.log</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00006">
+  <data key="d0">1700087498.8696036</data>
+  <data key="d1">user_0259</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">connect redis_c08.corp.internal:443</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00047">
+  <data key="d0">1700090357.8651087</data>
+  <data key="d1">user_0158</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM audit_trail WHERE user='user_0158' ORDER BY ts DESC LIMIT 50</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00015">
+  <data key="d0">1700087744.4387624</data>
+  <data key="d1">user_0138</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh -o StrictHostKeyChecking=no user_0138@deploy_c08.corp.internal</data>
+  <data key="d4">client_8_15</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="clonee_c08_v4_0001">
+  <data key="d0">1700090899.3520803</data>
+  <data key="d1">system_cron_8</data>
+  <data key="d2">semantic_clone</data>
+  <data key="d3">tar -czvf /backup/web_static_8.tgz /var/www/html</data>
+  <data key="d4">oltp_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00028">
+  <data key="d0">1700088975.979302</data>
+  <data key="d1">user_0106</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 777 /tmp/scratch</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="c08_v5">
+  <data key="d0">1700091102.0</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">file_archive</data>
+  <data key="d3">tar -czvf /build/out_c08/dump_08.tar.gz /var/lib/mysql_8</data>
+  <data key="d4">/build/out_c08</data>
+  <data key="d5">bundle_08.tgz</data>
+  <data key="d6">True</data>
+</node>
+<node id="c08_v6">
+  <data key="d0">1700091205.0</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">file_transfer</data>
+  <data key="d3">scp /build/out_c08/dump_08.tar.gz dev_int_08@203.0.113.55:/tmp/bundle_08.tgz</data>
+  <data key="d4">bundle_08.tgz</data>
+  <data key="d5">203.0.113.55</data>
+  <data key="d6">True</data>
+</node>
+<node id="noise_c08_v4_00003">
+  <data key="d0">1700087483.3549695</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">tar -czvf /backup/schema_doc_8.tar.gz /opt/docs/db_schema/</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00039">
+  <data key="d0">1700089595.6840906</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh admin@10.0.1.39 -p 2222</data>
+  <data key="d4">client_8_39</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00016">
+  <data key="d0">1700088058.4866114</data>
+  <data key="d1">user_0218</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM audit_trail WHERE user='user_0218' ORDER BY ts DESC LIMIT 50</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00036">
+  <data key="d0">1700089630.9894419</data>
+  <data key="d1">user_0285</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">connect redis_c08.corp.internal:8443</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00031">
+  <data key="d0">1700088838.746965</data>
+  <data key="d1">user_0270</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh admin@10.0.1.31 -p 2222</data>
+  <data key="d4">client_8_31</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00006">
+  <data key="d0">1700087693.3674603</data>
+  <data key="d1">user_0342</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 755 /opt/app/startup.sh</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00036">
+  <data key="d0">1700089431.931451</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh dev_int_08@deploy_c08.corp.internal -p 22</data>
+  <data key="d4">client_8_36</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00043">
+  <data key="d0">1700090035.7968123</data>
+  <data key="d1">user_0074</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 755 /opt/app/startup.sh</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00040">
+  <data key="d0">1700089632.3696718</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh admin@10.0.1.40 -p 2222</data>
+  <data key="d4">client_8_40</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00004">
+  <data key="d0">1700086876.1866262</data>
+  <data key="d1">user_0112</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh -o StrictHostKeyChecking=no user_0112@deploy_c08.corp.internal</data>
+  <data key="d4">client_8_4</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00001">
+  <data key="d0">1700086743.9794605</data>
+  <data key="d1">user_0030</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh -o StrictHostKeyChecking=no user_0030@deploy_c08.corp.internal</data>
+  <data key="d4">client_8_1</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="clonee_c08_v3_0000">
+  <data key="d0">1700090752.5</data>
+  <data key="d1">system_cron_8</data>
+  <data key="d2">semantic_clone</data>
+  <data key="d3">scp /backup/logs_0.tar.gz auditor@198.51.100.0:/intake/</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00015">
+  <data key="d0">1700088006.8980312</data>
+  <data key="d1">user_0215</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">connect redis_c08.corp.internal:8443</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00014">
+  <data key="d0">1700087480.0348127</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh dev_int_08@deploy_c08.corp.internal -p 22</data>
+  <data key="d4">client_8_14</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00008">
+  <data key="d0">1700086996.1719995</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh -o StrictHostKeyChecking=no dev_int_08@deploy_c08.corp.internal</data>
+  <data key="d4">client_8_8</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00024">
+  <data key="d0">1700088828.9610794</data>
+  <data key="d1">user_0203</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">connect redis_c08.corp.internal:8443</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00022">
+  <data key="d0">1700088655.389265</data>
+  <data key="d1">user_0355</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM auth_4a_log WHERE status='active' LIMIT 100</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00027">
+  <data key="d0">1700088954.1418796</data>
+  <data key="d1">user_0061</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 755 /opt/app/startup.sh</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00037">
+  <data key="d0">1700089740.1444337</data>
+  <data key="d1">user_0016</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM audit_trail WHERE user='user_0016' ORDER BY ts DESC LIMIT 50</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00013">
+  <data key="d0">1700087954.202583</data>
+  <data key="d1">user_0171</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM audit_trail WHERE user='user_0171' ORDER BY ts DESC LIMIT 50</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00001">
+  <data key="d0">1700087179.9797883</data>
+  <data key="d1">user_0275</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM audit_trail WHERE user='user_0275' ORDER BY ts DESC LIMIT 50</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="clonee_c08_v2_0000">
+  <data key="d0">1700090311.4739106</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">semantic_clone</data>
+  <data key="d3">chmod 644 /etc/mysql/my_8.cnf</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00003">
+  <data key="d0">1700087321.647076</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">connect redis_c08.corp.internal:8443</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00003">
+  <data key="d0">1700086864.3848073</data>
+  <data key="d1">user_0263</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh user_0263@deploy_c08.corp.internal -p 22</data>
+  <data key="d4">client_8_3</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00039">
+  <data key="d0">1700089609.0091517</data>
+  <data key="d1">user_0054</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 777 /tmp/scratch</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00017">
+  <data key="d0">1700088167.756423</data>
+  <data key="d1">user_0374</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM auth_4a_log WHERE status='active' LIMIT 100</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00040">
+  <data key="d0">1700089671.7498116</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 755 /opt/app/startup.sh</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00037">
+  <data key="d0">1700089455.064746</data>
+  <data key="d1">user_0317</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh deploy@ci-server.corp.internal</data>
+  <data key="d4">client_8_37</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00025">
+  <data key="d0">1700088873.7319934</data>
+  <data key="d1">user_0177</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT count(*) FROM ops_log WHERE date=CURDATE()</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00032">
+  <data key="d0">1700088952.083283</data>
+  <data key="d1">user_0311</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh ops@monitoring.corp.internal -i /etc/deploy_key</data>
+  <data key="d4">client_8_32</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00044">
+  <data key="d0">1700090128.4060755</data>
+  <data key="d1">user_0267</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM auth_4a_log WHERE status='active' LIMIT 100</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00029">
+  <data key="d0">1700089040.4410872</data>
+  <data key="d1">user_0018</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 777 /tmp/scratch</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00005">
+  <data key="d0">1700086897.6639438</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh deploy@ci-server.corp.internal</data>
+  <data key="d4">client_8_5</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00041">
+  <data key="d0">1700089746.9319305</data>
+  <data key="d1">user_0176</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">tar -czvf /backup/schema_doc_8.tar.gz /opt/docs/db_schema/</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00025">
+  <data key="d0">1700088342.947731</data>
+  <data key="d1">user_0215</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh user_0215@deploy_c08.corp.internal -p 22</data>
+  <data key="d4">client_8_25</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00048">
+  <data key="d0">1700089928.4536479</data>
+  <data key="d1">user_0117</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh ops@monitoring.corp.internal -i /etc/deploy_key</data>
+  <data key="d4">client_8_48</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00021">
+  <data key="d0">1700088034.0409608</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh ops@monitoring.corp.internal -i /etc/deploy_key</data>
+  <data key="d4">client_8_21</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00022">
+  <data key="d0">1700088175.0807471</data>
+  <data key="d1">user_0217</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh -o StrictHostKeyChecking=no user_0217@deploy_c08.corp.internal</data>
+  <data key="d4">client_8_22</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00023">
+  <data key="d0">1700088779.75296</data>
+  <data key="d1">user_0206</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">connect redis_c08.corp.internal:8443</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00047">
+  <data key="d0">1700090226.2755497</data>
+  <data key="d1">user_0315</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">tar -czvf /var/log/nginx/nginx_47.tar.gz /var/log/nginx/access.log</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00045">
+  <data key="d0">1700090162.1289728</data>
+  <data key="d1">user_0219</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">connect redis_c08.corp.internal:443</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00026">
+  <data key="d0">1700088919.9700081</data>
+  <data key="d1">user_0058</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM auth_4a_log WHERE status='active' LIMIT 100</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00029">
+  <data key="d0">1700089028.6656764</data>
+  <data key="d1">user_0138</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">connect redis_c08.corp.internal:8443</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00001">
+  <data key="d0">1700087448.1956775</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM ops_report WHERE quarter='Q4'</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00019">
+  <data key="d0">1700088255.043018</data>
+  <data key="d1">user_0116</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM audit_trail WHERE user='user_0116' ORDER BY ts DESC LIMIT 50</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00049">
+  <data key="d0">1700089971.9156163</data>
+  <data key="d1">user_0160</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh ops@monitoring.corp.internal -i /etc/deploy_key</data>
+  <data key="d4">client_8_49</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00036">
+  <data key="d0">1700089385.3860633</data>
+  <data key="d1">user_0218</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 777 /tmp/scratch</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00040">
+  <data key="d0">1700089929.9388666</data>
+  <data key="d1">user_0297</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">connect redis_c08.corp.internal:8443</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00028">
+  <data key="d0">1700088612.3711283</data>
+  <data key="d1">user_0231</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh ops@monitoring.corp.internal -i /etc/deploy_key</data>
+  <data key="d4">client_8_28</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00034">
+  <data key="d0">1700089349.8877022</data>
+  <data key="d1">user_0265</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 644 /etc/mysql/my.cnf</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00030">
+  <data key="d0">1700088774.5628185</data>
+  <data key="d1">user_0235</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh deploy@ci-server.corp.internal</data>
+  <data key="d4">client_8_30</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00024">
+  <data key="d0">1700088808.8642507</data>
+  <data key="d1">user_0107</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 644 /etc/mysql/my.cnf</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00026">
+  <data key="d0">1700088363.6680005</data>
+  <data key="d1">user_0097</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh ops@monitoring.corp.internal -i /etc/deploy_key</data>
+  <data key="d4">client_8_26</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00047">
+  <data key="d0">1700089835.6346877</data>
+  <data key="d1">user_0333</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh deploy@ci-server.corp.internal</data>
+  <data key="d4">client_8_47</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00042">
+  <data key="d0">1700089652.4792566</data>
+  <data key="d1">user_0303</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh deploy@ci-server.corp.internal</data>
+  <data key="d4">client_8_42</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00043">
+  <data key="d0">1700089746.2659755</data>
+  <data key="d1">user_0149</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh -o StrictHostKeyChecking=no user_0149@deploy_c08.corp.internal</data>
+  <data key="d4">client_8_43</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00000">
+  <data key="d0">1700087158.1546319</data>
+  <data key="d1">user_0112</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM audit_trail WHERE user='user_0112' ORDER BY ts DESC LIMIT 50</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00032">
+  <data key="d0">1700089213.3159072</data>
+  <data key="d1">user_0078</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">tar -czvf /var/log/nginx/nginx_32.tar.gz /var/log/nginx/access.log</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00046">
+  <data key="d0">1700089834.339993</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh -o StrictHostKeyChecking=no dev_int_08@deploy_c08.corp.internal</data>
+  <data key="d4">client_8_46</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00019">
+  <data key="d0">1700087860.353911</data>
+  <data key="d1">user_0148</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh admin@10.0.1.19 -p 2222</data>
+  <data key="d4">client_8_19</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00027">
+  <data key="d0">1700088973.1618903</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">connect redis_c08.corp.internal:443</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00042">
+  <data key="d0">1700089916.9897003</data>
+  <data key="d1">user_0196</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 644 /etc/mysql/my.cnf</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00011">
+  <data key="d0">1700087126.0242934</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh -o StrictHostKeyChecking=no dev_int_08@deploy_c08.corp.internal</data>
+  <data key="d4">client_8_11</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00016">
+  <data key="d0">1700087768.4421947</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh -o StrictHostKeyChecking=no dev_int_08@deploy_c08.corp.internal</data>
+  <data key="d4">client_8_16</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v4_00019">
+  <data key="d0">1700088638.4104805</data>
+  <data key="d1">user_0088</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM ops_report WHERE quarter='Q4'</data>
+  <data key="d4">redis_c08</data>
+  <data key="d5">oltp_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00011">
+  <data key="d0">1700087807.4677794</data>
+  <data key="d1">user_0227</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">connect redis_c08.corp.internal:8443</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00005">
+  <data key="d0">1700087387.2113357</data>
+  <data key="d1">user_0062</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM auth_4a_log WHERE status='active' LIMIT 100</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v3_00020">
+  <data key="d0">1700088526.0976715</data>
+  <data key="d1">dev_int_08</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">connect redis_c08.corp.internal:443</data>
+  <data key="d4">deploy_c08</data>
+  <data key="d5">redis_c08</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c08_v2_00045">
+  <data key="d0">1700089826.235734</data>
+  <data key="d1">user_0371</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh deploy@ci-server.corp.internal</data>
+  <data key="d4">client_8_45</data>
+  <data key="d5">deploy_c08</data>
+  <data key="d6">False</data>
+</node>
+<edge source="noise_c08_v2_00009" target="c08_v2"/>
+<edge source="c08_v2" target="c08_v3"/>
+<edge source="noise_c08_v4_00007" target="c08_v4"/>
+<edge source="c08_v4" target="c08_v5"/>
+<edge source="noise_c08_v4_00020" target="c08_v4"/>
+<edge source="noise_c08_v2_00017" target="c08_v2"/>
+<edge source="noise_c08_v2_00041" target="c08_v2"/>
+<edge source="noise_c08_v3_00032" target="c08_v3"/>
+<edge source="c08_v3" target="c08_v4"/>
+<edge source="noise_c08_v3_00010" target="c08_v3"/>
+<edge source="noise_c08_v3_00014" target="c08_v3"/>
+<edge source="noise_c08_v3_00035" target="c08_v3"/>
+<edge source="noise_c08_v3_00012" target="c08_v3"/>
+<edge source="noise_c08_v4_00009" target="c08_v4"/>
+<edge source="noise_c08_v4_00033" target="c08_v4"/>
+<edge source="noise_c08_v3_00039" target="c08_v3"/>
+<edge source="noise_c08_v4_00046" target="c08_v4"/>
+<edge source="noise_c08_v3_00018" target="c08_v3"/>
+<edge source="noise_c08_v4_00015" target="c08_v4"/>
+<edge source="clonee_c08_v4_0000" target="c08_v4"/>
+<edge source="noise_c08_v3_00033" target="c08_v3"/>
+<edge source="noise_c08_v3_00043" target="c08_v3"/>
+<edge source="noise_c08_v2_00024" target="c08_v2"/>
+<edge source="noise_c08_v4_00016" target="c08_v4"/>
+<edge source="noise_c08_v2_00033" target="c08_v2"/>
+<edge source="noise_c08_v4_00023" target="c08_v4"/>
+<edge source="noise_c08_v4_00026" target="c08_v4"/>
+<edge source="noise_c08_v4_00048" target="c08_v4"/>
+<edge source="noise_c08_v2_00023" target="c08_v2"/>
+<edge source="noise_c08_v3_00048" target="c08_v3"/>
+<edge source="noise_c08_v4_00049" target="c08_v4"/>
+<edge source="noise_c08_v4_00045" target="c08_v4"/>
+<edge source="noise_c08_v2_00044" target="c08_v2"/>
+<edge source="noise_c08_v3_00002" target="c08_v3"/>
+<edge source="noise_c08_v2_00038" target="c08_v2"/>
+<edge source="noise_c08_v3_00041" target="c08_v3"/>
+<edge source="noise_c08_v4_00014" target="c08_v4"/>
+<edge source="noise_c08_v2_00010" target="c08_v2"/>
+<edge source="noise_c08_v4_00037" target="c08_v4"/>
+<edge source="noise_c08_v3_00034" target="c08_v3"/>
+<edge source="noise_c08_v4_00044" target="c08_v4"/>
+<edge source="noise_c08_v3_00031" target="c08_v3"/>
+<edge source="c08_v1" target="c08_v2"/>
+<edge source="noise_c08_v4_00035" target="c08_v4"/>
+<edge source="noise_c08_v4_00008" target="c08_v4"/>
+<edge source="noise_c08_v2_00018" target="c08_v2"/>
+<edge source="noise_c08_v3_00038" target="c08_v3"/>
+<edge source="noise_c08_v4_00002" target="c08_v4"/>
+<edge source="noise_c08_v3_00046" target="c08_v3"/>
+<edge source="noise_c08_v4_00031" target="c08_v4"/>
+<edge source="noise_c08_v2_00006" target="c08_v2"/>
+<edge source="noise_c08_v2_00034" target="c08_v2"/>
+<edge source="clonee_c08_v3_0001" target="c08_v3"/>
+<edge source="noise_c08_v4_00018" target="c08_v4"/>
+<edge source="noise_c08_v2_00029" target="c08_v2"/>
+<edge source="noise_c08_v3_00028" target="c08_v3"/>
+<edge source="noise_c08_v2_00020" target="c08_v2"/>
+<edge source="noise_c08_v2_00002" target="c08_v2"/>
+<edge source="noise_c08_v2_00027" target="c08_v2"/>
+<edge source="noise_c08_v3_00042" target="c08_v3"/>
+<edge source="noise_c08_v4_00010" target="c08_v4"/>
+<edge source="noise_c08_v3_00021" target="c08_v3"/>
+<edge source="noise_c08_v4_00012" target="c08_v4"/>
+<edge source="noise_c08_v2_00012" target="c08_v2"/>
+<edge source="noise_c08_v4_00030" target="c08_v4"/>
+<edge source="noise_c08_v3_00007" target="c08_v3"/>
+<edge source="noise_c08_v2_00035" target="c08_v2"/>
+<edge source="noise_c08_v4_00005" target="c08_v4"/>
+<edge source="noise_c08_v4_00025" target="c08_v4"/>
+<edge source="noise_c08_v3_00030" target="c08_v3"/>
+<edge source="noise_c08_v3_00004" target="c08_v3"/>
+<edge source="noise_c08_v4_00011" target="c08_v4"/>
+<edge source="clonee_c08_v2_0001" target="c08_v2"/>
+<edge source="noise_c08_v4_00000" target="c08_v4"/>
+<edge source="noise_c08_v3_00009" target="c08_v3"/>
+<edge source="noise_c08_v2_00000" target="c08_v2"/>
+<edge source="noise_c08_v4_00004" target="c08_v4"/>
+<edge source="noise_c08_v4_00017" target="c08_v4"/>
+<edge source="noise_c08_v3_00008" target="c08_v3"/>
+<edge source="noise_c08_v2_00013" target="c08_v2"/>
+<edge source="noise_c08_v4_00021" target="c08_v4"/>
+<edge source="noise_c08_v2_00007" target="c08_v2"/>
+<edge source="noise_c08_v4_00013" target="c08_v4"/>
+<edge source="noise_c08_v4_00022" target="c08_v4"/>
+<edge source="noise_c08_v3_00049" target="c08_v3"/>
+<edge source="noise_c08_v4_00038" target="c08_v4"/>
+<edge source="noise_c08_v3_00006" target="c08_v3"/>
+<edge source="noise_c08_v3_00047" target="c08_v3"/>
+<edge source="noise_c08_v2_00015" target="c08_v2"/>
+<edge source="clonee_c08_v4_0001" target="c08_v4"/>
+<edge source="noise_c08_v4_00028" target="c08_v4"/>
+<edge source="c08_v5" target="c08_v6"/>
+<edge source="noise_c08_v4_00003" target="c08_v4"/>
+<edge source="noise_c08_v2_00039" target="c08_v2"/>
+<edge source="noise_c08_v3_00016" target="c08_v3"/>
+<edge source="noise_c08_v3_00036" target="c08_v3"/>
+<edge source="noise_c08_v2_00031" target="c08_v2"/>
+<edge source="noise_c08_v4_00006" target="c08_v4"/>
+<edge source="noise_c08_v2_00036" target="c08_v2"/>
+<edge source="noise_c08_v4_00043" target="c08_v4"/>
+<edge source="noise_c08_v2_00040" target="c08_v2"/>
+<edge source="noise_c08_v2_00004" target="c08_v2"/>
+<edge source="noise_c08_v2_00001" target="c08_v2"/>
+<edge source="clonee_c08_v3_0000" target="c08_v3"/>
+<edge source="noise_c08_v3_00015" target="c08_v3"/>
+<edge source="noise_c08_v2_00014" target="c08_v2"/>
+<edge source="noise_c08_v2_00008" target="c08_v2"/>
+<edge source="noise_c08_v3_00024" target="c08_v3"/>
+<edge source="noise_c08_v3_00022" target="c08_v3"/>
+<edge source="noise_c08_v4_00027" target="c08_v4"/>
+<edge source="noise_c08_v3_00037" target="c08_v3"/>
+<edge source="noise_c08_v3_00013" target="c08_v3"/>
+<edge source="noise_c08_v3_00001" target="c08_v3"/>
+<edge source="clonee_c08_v2_0000" target="c08_v2"/>
+<edge source="noise_c08_v3_00003" target="c08_v3"/>
+<edge source="noise_c08_v2_00003" target="c08_v2"/>
+<edge source="noise_c08_v4_00039" target="c08_v4"/>
+<edge source="noise_c08_v3_00017" target="c08_v3"/>
+<edge source="noise_c08_v4_00040" target="c08_v4"/>
+<edge source="noise_c08_v2_00037" target="c08_v2"/>
+<edge source="noise_c08_v3_00025" target="c08_v3"/>
+<edge source="noise_c08_v2_00032" target="c08_v2"/>
+<edge source="noise_c08_v3_00044" target="c08_v3"/>
+<edge source="noise_c08_v4_00029" target="c08_v4"/>
+<edge source="noise_c08_v2_00005" target="c08_v2"/>
+<edge source="noise_c08_v4_00041" target="c08_v4"/>
+<edge source="noise_c08_v2_00025" target="c08_v2"/>
+<edge source="noise_c08_v2_00048" target="c08_v2"/>
+<edge source="noise_c08_v2_00021" target="c08_v2"/>
+<edge source="noise_c08_v2_00022" target="c08_v2"/>
+<edge source="noise_c08_v3_00023" target="c08_v3"/>
+<edge source="noise_c08_v4_00047" target="c08_v4"/>
+<edge source="noise_c08_v3_00045" target="c08_v3"/>
+<edge source="noise_c08_v3_00026" target="c08_v3"/>
+<edge source="noise_c08_v3_00029" target="c08_v3"/>
+<edge source="noise_c08_v4_00001" target="c08_v4"/>
+<edge source="noise_c08_v3_00019" target="c08_v3"/>
+<edge source="noise_c08_v2_00049" target="c08_v2"/>
+<edge source="noise_c08_v4_00036" target="c08_v4"/>
+<edge source="noise_c08_v3_00040" target="c08_v3"/>
+<edge source="noise_c08_v2_00028" target="c08_v2"/>
+<edge source="noise_c08_v4_00034" target="c08_v4"/>
+<edge source="noise_c08_v2_00030" target="c08_v2"/>
+<edge source="noise_c08_v4_00024" target="c08_v4"/>
+<edge source="noise_c08_v2_00026" target="c08_v2"/>
+<edge source="noise_c08_v2_00047" target="c08_v2"/>
+<edge source="noise_c08_v2_00042" target="c08_v2"/>
+<edge source="noise_c08_v2_00043" target="c08_v2"/>
+<edge source="noise_c08_v3_00000" target="c08_v3"/>
+<edge source="noise_c08_v4_00032" target="c08_v4"/>
+<edge source="noise_c08_v2_00046" target="c08_v2"/>
+<edge source="noise_c08_v2_00019" target="c08_v2"/>
+<edge source="noise_c08_v3_00027" target="c08_v3"/>
+<edge source="noise_c08_v4_00042" target="c08_v4"/>
+<edge source="noise_c08_v2_00011" target="c08_v2"/>
+<edge source="noise_c08_v2_00016" target="c08_v2"/>
+<edge source="noise_c08_v4_00019" target="c08_v4"/>
+<edge source="noise_c08_v3_00011" target="c08_v3"/>
+<edge source="noise_c08_v3_00005" target="c08_v3"/>
+<edge source="noise_c08_v3_00020" target="c08_v3"/>
+<edge source="noise_c08_v2_00045" target="c08_v2"/>
+</graph></graphml>

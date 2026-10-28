@@ -1,0 +1,2 @@
+Backend,LLM_BASE_URL,Baseline_Macro_F1,Local_Macro_F1,Delta_Macro_F1,Pass_2pp,TP,FP,FN,Total_Wall_ms_20,Avg_Wall_ms_per_campaign,Cache_File
+Qwen2.5-7B-Instruct,http://127.0.0.1:8000/v1,0.96,0.9,-0.06,False,90,10,10,302353.7,15117.7,4.3/llm_trace_cache_qwen_local.json

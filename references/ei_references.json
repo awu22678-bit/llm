@@ -1,0 +1,412 @@
+[
+  {
+    "title": "DARPA Transparent Computing Program",
+    "authors": [
+      "DARPA I2O"
+    ],
+    "year": 2015,
+    "venue": "DARPA",
+    "doi": "",
+    "type": "report"
+  },
+  {
+    "title": "Opprentice",
+    "authors": [
+      "Liu D.",
+      "Zhao Y.",
+      "Xu H.",
+      "Sun Y.",
+      "Pei D.",
+      "Luo J.",
+      "et al."
+    ],
+    "year": 2015,
+    "venue": "Proceedings of the 2015 Internet Measurement Conference",
+    "doi": "10.1145/2815675.2815679",
+    "pages": "211-224",
+    "volume": "",
+    "issue": "",
+    "type": "proceedings-article"
+  },
+  {
+    "title": "The Doppelgänger Bot Attack",
+    "authors": [
+      "Goga O.",
+      "Venkatadri G.",
+      "Gummadi K."
+    ],
+    "year": 2015,
+    "venue": "Proceedings of the 2015 Internet Measurement Conference",
+    "doi": "10.1145/2815675.2815699",
+    "pages": "141-153",
+    "volume": "",
+    "issue": "",
+    "type": "proceedings-article"
+  },
+  {
+    "title": "User and Entity Behavior Analytics for Enterprise Security",
+    "authors": [
+      "Gartner Inc."
+    ],
+    "year": 2015,
+    "venue": "Gartner Research",
+    "doi": "",
+    "type": "report"
+  },
+  {
+    "title": "Cut Tree Construction from Massive Graphs",
+    "authors": [
+      "Akiba T.",
+      "Iwata Y.",
+      "Sameshima Y.",
+      "Mizuno N.",
+      "Yano Y."
+    ],
+    "year": 2016,
+    "venue": "2016 IEEE 16th International Conference on Data Mining (ICDM)",
+    "doi": "10.1109/ICDM.2016.0089",
+    "pages": "775-780",
+    "volume": "",
+    "issue": "",
+    "type": "proceedings-article"
+  },
+  {
+    "title": "StreamSpot: A Fast and Accurate Streaming Anomaly Detection Framework for System-wide Threats",
+    "authors": [
+      "Manzoor E.",
+      "Akoglu L.",
+      "Kang U.",
+      "et al."
+    ],
+    "year": 2016,
+    "venue": "ACSAC",
+    "doi": "10.1145/2991079.2991122",
+    "type": "conference"
+  },
+  {
+    "title": "Seq2SQL: Generating Structured Queries from Natural Language using Reinforcement Learning",
+    "authors": [
+      "Zhong V.",
+      "Xiong C.",
+      "Socher R."
+    ],
+    "year": 2017,
+    "venue": "arXiv",
+    "doi": "10.48550/arXiv.1709.00103",
+    "type": "preprint"
+  },
+  {
+    "title": "Sigma: Generic Signature Format for SIEM Systems",
+    "authors": [
+      "Bader J.",
+      "Ossmann D."
+    ],
+    "year": 2017,
+    "venue": "GitHub",
+    "doi": "",
+    "type": "report"
+  },
+  {
+    "title": "The MITRE ATT&CK Framework",
+    "authors": [
+      "MITRE Corporation"
+    ],
+    "year": 2018,
+    "venue": "MITRE",
+    "doi": "",
+    "type": "report"
+  },
+  {
+    "title": "Using Logic Programming to Recover C++ Classes and Methods from Compiled Executables",
+    "authors": [
+      "Schwartz E.",
+      "Cohen C.",
+      "Duggan M.",
+      "Gennari J.",
+      "Havrilla J.",
+      "Hines C."
+    ],
+    "year": 2018,
+    "venue": "Proceedings of the 2018 ACM SIGSAC Conference on Computer and Communications Security",
+    "doi": "10.1145/3243734.3243793",
+    "pages": "426-441",
+    "volume": "",
+    "issue": "",
+    "type": "proceedings-article"
+  },
+  {
+    "title": "Does Certificate Transparency Break the Web? Measuring Adoption and Error Rate",
+    "authors": [
+      "Stark E.",
+      "Sleevi R.",
+      "Muminovic R.",
+      "O'Brien D.",
+      "Messeri E.",
+      "Felt A.",
+      "et al."
+    ],
+    "year": 2019,
+    "venue": "2019 IEEE Symposium on Security and Privacy (SP)",
+    "doi": "10.1109/SP.2019.00027",
+    "pages": "",
+    "volume": "",
+    "issue": "",
+    "type": "proceedings-article"
+  },
+  {
+    "title": "HOLMES: Real-Time APT Detection through Correlation of Suspicious Information Flows",
+    "authors": [
+      "Milajerdi S.",
+      "Gjomemo R.",
+      "Eshete B.",
+      "Sekar R.",
+      "Venkatakrishnan V."
+    ],
+    "year": 2019,
+    "venue": "2019 IEEE Symposium on Security and Privacy (SP)",
+    "doi": "10.1109/SP.2019.00026",
+    "pages": "1137-1152",
+    "volume": "",
+    "issue": "",
+    "type": "proceedings-article"
+  },
+  {
+    "title": "Improving Subseasonal Forecasting in the Western U.S. with Machine Learning",
+    "authors": [
+      "Hwang J.",
+      "Orenstein P.",
+      "Cohen J.",
+      "Pfeiffer K.",
+      "Mackey L."
+    ],
+    "year": 2019,
+    "venue": "Proceedings of the 25th ACM SIGKDD International Conference on Knowledge Discovery &amp; Data Mining",
+    "doi": "10.1145/3292500.3330674",
+    "pages": "2325-2335",
+    "volume": "",
+    "issue": "",
+    "type": "proceedings-article"
+  },
+  {
+    "title": "Nodoze: Combatting Threat Alert Fatigue with Automated Provenance Triage",
+    "authors": [
+      "Hassan W. U.",
+      "Marino D.",
+      "Weber M.",
+      "et al."
+    ],
+    "year": 2019,
+    "venue": "NDSS",
+    "doi": "10.14722/ndss.2019.23383",
+    "type": "conference"
+  },
+  {
+    "title": "Living off the Land: A New Class of Fileless Malware Attacks",
+    "authors": [
+      "Kumar A.",
+      "Sinha S.",
+      "Hardy M.",
+      "et al."
+    ],
+    "year": 2020,
+    "venue": "Black Hat USA",
+    "doi": "",
+    "type": "conference"
+  },
+  {
+    "title": "PrioTracker: Fast and Accurate Provenance-based Attack Detection",
+    "authors": [
+      "Hassan W. U.",
+      "Guo X.",
+      "Li J.",
+      "et al."
+    ],
+    "year": 2020,
+    "venue": "EuroSys",
+    "doi": "10.1145/3342195.3387546",
+    "type": "conference"
+  },
+  {
+    "title": "ProvDetector: A System for Detecting Stealthy Attacks via Provenance Graph Analysis",
+    "authors": [
+      "Wang H.",
+      "Guo X.",
+      "Li J.",
+      "et al."
+    ],
+    "year": 2020,
+    "venue": "ACM CCS",
+    "doi": "10.1145/2815675.2815699",
+    "type": "conference"
+  },
+  {
+    "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+    "authors": [
+      "Lewis P.",
+      "Perez E.",
+      "Piktus A.",
+      "et al."
+    ],
+    "year": 2020,
+    "venue": "NeurIPS",
+    "doi": "10.5555/3495724.3496517",
+    "type": "conference"
+  },
+  {
+    "title": "UNICORN: Runtime Provenance-Based Detector for Advanced Persistent Threats",
+    "authors": [
+      "Han X.",
+      "Kwon Y.",
+      "Brown T.",
+      "et al."
+    ],
+    "year": 2020,
+    "venue": "NDSS",
+    "doi": "10.14722/ndss.2020.24015",
+    "type": "conference"
+  },
+  {
+    "title": "Zero Trust Architecture",
+    "authors": [
+      "Rose S.",
+      "Borchert O.",
+      "Dodson D.",
+      "et al."
+    ],
+    "year": 2020,
+    "venue": "NIST SP 800-207",
+    "doi": "10.6028/NIST.SP.800-207",
+    "type": "standard"
+  },
+  {
+    "title": "WATSON: Abstracting Behaviors from Audit Logs via Aggregation of Contextual Semantics",
+    "authors": [
+      "Zeng J.",
+      "Chua Z.",
+      "Chen Y.",
+      "Ji K.",
+      "Liang Z.",
+      "Mao J."
+    ],
+    "year": 2021,
+    "venue": "Proceedings 2021 Network and Distributed System Security Symposium",
+    "doi": "10.14722/ndss.2021.24549",
+    "pages": "",
+    "volume": "",
+    "issue": "",
+    "type": "proceedings-article"
+  },
+  {
+    "title": "ShadeWatcher: Recommendation-guided Cyber Threat Analysis using System Audit Records",
+    "authors": [
+      "Zeng J.",
+      "Li Y.",
+      "Chen F.",
+      "et al."
+    ],
+    "year": 2022,
+    "venue": "IEEE S&P",
+    "doi": "10.1109/SP.2022.9833643",
+    "type": "conference"
+  },
+  {
+    "title": "ThreaTrace: Detecting and Tracing Threats in the Wild via Provenance Graph Learning",
+    "authors": [
+      "Wang X.",
+      "Guo X.",
+      "Li J.",
+      "et al."
+    ],
+    "year": 2022,
+    "venue": "IEEE S&P",
+    "doi": "10.1109/SP.2022.9833642",
+    "type": "conference"
+  },
+  {
+    "title": "DIN-SQL: Decomposed In-Context Learning of Text-to-SQL with Self-Correction",
+    "authors": [
+      "Pourreza M.",
+      "Rafiei D."
+    ],
+    "year": 2023,
+    "venue": "NeurIPS",
+    "doi": "10.48550/arXiv.2304.11015",
+    "type": "conference"
+  },
+  {
+    "title": "Log Parsing with Prompt-based Few-shot Learning",
+    "authors": [
+      "Ma M.",
+      "Zhang Y.",
+      "Li L.",
+      "et al."
+    ],
+    "year": 2023,
+    "venue": "ICSE",
+    "doi": "10.1145/3577890.3596140",
+    "type": "conference"
+  },
+  {
+    "title": "LogGPT: Exploring ChatGPT for Log-based Anomaly Detection",
+    "authors": [
+      "Liu Y.",
+      "Zhang Z.",
+      "Li L.",
+      "et al."
+    ],
+    "year": 2023,
+    "venue": "arXiv",
+    "doi": "10.48550/arXiv.2309.01189",
+    "type": "preprint"
+  },
+  {
+    "title": "Large Language Models for Cyber Security: A Systematic Literature Review",
+    "authors": [
+      "Motger A.",
+      "Al-Khateeb H.",
+      "Nurse J. R.",
+      "et al."
+    ],
+    "year": 2024,
+    "venue": "ACM Computing Surveys",
+    "doi": "10.1145/3687281",
+    "type": "journal"
+  },
+  {
+    "title": "Captain: Context-Aware Prompt Tuning for Provenance Graph Neural Network-based Attack Detection",
+    "authors": [
+      "Shen M.",
+      "Wang X.",
+      "Zhang D.",
+      "et al."
+    ],
+    "year": 2025,
+    "venue": "NDSS",
+    "doi": "10.48550/arXiv.2404.14720",
+    "type": "conference"
+  },
+  {
+    "title": "Proof-Carrying Answers: A Systematic Protocol for Verifiable Retrieval-Augmented Generation with Cryptographic Provenance",
+    "authors": [
+      "Shukla S.",
+      "Joshi H."
+    ],
+    "year": 2025,
+    "venue": "2025 Annual Computer Security Applications Conference Workshops (ACSAC Workshops)",
+    "doi": "10.1109/ACSACW69556.2025.00050",
+    "pages": "405-413",
+    "volume": "",
+    "issue": "",
+    "type": "proceedings-article"
+  },
+  {
+    "title": "VectorSmuggle: Steganographic Exfiltration in Embedding Stores and a Cryptographic Provenance Defense",
+    "authors": [
+      "Wanger J."
+    ],
+    "year": 2026,
+    "venue": "",
+    "doi": "10.5281/zenodo.20076420",
+    "type": "paper"
+  }
+]

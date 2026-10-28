@@ -1,0 +1,9 @@
+campaign,graph,BFS_mode,n_nodes,n_edges,root,num_layers,layer_count_json,layer_k_json
+C_08,w/o_Pruning_wo,Forward_BFS_Directed,162,161,c08_v1,6,"[1, 1, 1, 1, 1, 1]","[1.0, 1.0, 1.0, 1.0, 1.0]"
+C_08,w/o_Pruning_wo,Undirected_Physical_Tree,162,161,c08_v1,6,"[1, 1, 53, 53, 53, 1]","[1.0, 53.0, 1.0, 1.0, 0.018867924528301886]"
+C_08,w/Pruning_w,Forward_BFS_Directed,6,5,c08_v1,6,"[1, 1, 1, 1, 1, 1]","[1.0, 1.0, 1.0, 1.0, 1.0]"
+C_08,w/Pruning_w,Undirected_Physical_Tree,6,5,c08_v1,6,"[1, 1, 1, 1, 1, 1]","[1.0, 1.0, 1.0, 1.0, 1.0]"
+C_05,w/o_Pruning_wo,Forward_BFS_Directed,166,169,c05_v1,6,"[1, 1, 1, 1, 5, 1]","[1.0, 1.0, 1.0, 5.0, 0.2]"
+C_05,w/o_Pruning_wo,Undirected_Physical_Tree,166,169,c05_v1,6,"[1, 1, 53, 53, 57, 1]","[1.0, 53.0, 1.0, 1.0754716981132075, 0.017543859649122806]"
+C_05,w/Pruning_w,Forward_BFS_Directed,6,5,c05_v1,6,"[1, 1, 1, 1, 1, 1]","[1.0, 1.0, 1.0, 1.0, 1.0]"
+C_05,w/Pruning_w,Undirected_Physical_Tree,6,5,c05_v1,6,"[1, 1, 1, 1, 1, 1]","[1.0, 1.0, 1.0, 1.0, 1.0]"

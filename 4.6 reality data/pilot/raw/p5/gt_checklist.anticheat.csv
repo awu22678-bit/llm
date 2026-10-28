@@ -1,0 +1,6 @@
+eid,user,action,command,timestamp,is_attack,evidence_file:line,corr_id_hint
+p5_v1,dev_int,ssh_login,Accepted publickey for dev_int from,1784565420,true,bastion/sshd.log:,host_jump
+p5_v2,dev_int,proxy_connect,Accepted publickey for dev_int from,1784565420,true,appgw/sshd.log:,host_jump
+p5_v3,dev_int,db_query,SELECT id,segment FROM cust_seg WHERE id<=3,0,true,db/postgres.log:|appgw/commands.jsonl:
+p5_v4,dev_int,permission_change,chmod 777 /secret,1784565420,true,appgw/commands.jsonl:,cmd
+p5_v5,dev_int,file_archive,tar czvf /tmp/bundle_p5.tgz /secret/dump.txt /var/log/app/,1784565420,true,appgw/commands.jsonl:,cmd

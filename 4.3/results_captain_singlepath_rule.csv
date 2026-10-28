@@ -1,0 +1,2 @@
+﻿System,Precision,Recall,F1,TP,FP,FN,Time_ms,Note
+Captain-SinglePath-Rule,0.94,0.94,0.94,94,6,6,97.16,"I_causal + event-type prior shortest path, no LLM"

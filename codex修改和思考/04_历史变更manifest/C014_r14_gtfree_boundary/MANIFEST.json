@@ -1,0 +1,171 @@
+{
+  "change": "C014_r14_gtfree_boundary",
+  "diffs": [
+    {
+      "changed_lines": 49,
+      "label": "camera_ready/strict_text_to_spl_audit.py",
+      "patch": "patches/camera_ready__strict_text_to_spl_audit.py.diff"
+    },
+    {
+      "changed_lines": 10,
+      "label": "camera_ready/tests/test_strict_text_to_spl_audit.py",
+      "patch": "patches/camera_ready__tests__test_strict_text_to_spl_audit.py.diff"
+    },
+    {
+      "changed_lines": 45,
+      "label": "camera_ready/tests/test_manuscript_claims.py",
+      "patch": "patches/camera_ready__tests__test_manuscript_claims.py.diff"
+    },
+    {
+      "changed_lines": 4,
+      "label": "camera_ready/RESPONSE_TO_REVIEWERS_DRAFT.md",
+      "patch": "patches/camera_ready__RESPONSE_TO_REVIEWERS_DRAFT.md.diff"
+    },
+    {
+      "changed_lines": 8,
+      "label": "camera_ready/REVISION_ANALYSIS_ZH.md",
+      "patch": "patches/camera_ready__REVISION_ANALYSIS_ZH.md.diff"
+    },
+    {
+      "changed_lines": 4,
+      "label": "camera_ready/HANDOFF_TO_5_6_SOL.md",
+      "patch": "patches/camera_ready__HANDOFF_TO_5_6_SOL.md.diff"
+    },
+    {
+      "changed_lines": 4,
+      "label": "llncs_submit/main.tex",
+      "patch": "patches/llncs_submit__main.tex.diff"
+    }
+  ],
+  "files": [
+    {
+      "bytes": 2819,
+      "path": "patches/camera_ready__HANDOFF_TO_5_6_SOL.md.diff",
+      "sha256": "66EB1BA95BF61D632549C2B0E1E42E3B56BA68112A21368C6076CBF79964B2A5"
+    },
+    {
+      "bytes": 3458,
+      "path": "patches/camera_ready__RESPONSE_TO_REVIEWERS_DRAFT.md.diff",
+      "sha256": "C195E6D3482F39AE115A7B5FF1D858A4E9C96F850CD3CDB14313899D3BED366B"
+    },
+    {
+      "bytes": 3281,
+      "path": "patches/camera_ready__REVISION_ANALYSIS_ZH.md.diff",
+      "sha256": "FB3368A202A7451DC4C2FD97B4B806F4F10D7C7D44867DCEF75090D01D9448DC"
+    },
+    {
+      "bytes": 3711,
+      "path": "patches/camera_ready__strict_text_to_spl_audit.py.diff",
+      "sha256": "F8C2812256BBEA03D650AE063998D24ED0D4E9DEE2614A698488E7BB74EB9D57"
+    },
+    {
+      "bytes": 2673,
+      "path": "patches/camera_ready__tests__test_manuscript_claims.py.diff",
+      "sha256": "CAD994D2AC0B8A1CC8B56EC61D2130F7BFD83F4555AE505D3C060351D35EE12B"
+    },
+    {
+      "bytes": 1137,
+      "path": "patches/camera_ready__tests__test_strict_text_to_spl_audit.py.diff",
+      "sha256": "125D0508F17DFECEDA31A245F8523128295D77A884D97BE5FDEC314DBB98E14D"
+    },
+    {
+      "bytes": 4859,
+      "path": "patches/llncs_submit__main.tex.diff",
+      "sha256": "C8A2479448568F7C74D5133EC029E59B434FE0ECFC85E631B6678D9FA66DF2AE"
+    },
+    {
+      "bytes": 4792,
+      "path": "postchange/camera_ready/HANDOFF_TO_5_6_SOL.md",
+      "sha256": "19155B48F4C4E447BE8F52107C6C2BF07EA3FE3B985EF2CA36EEADE5B52E0AC1"
+    },
+    {
+      "bytes": 9472,
+      "path": "postchange/camera_ready/RESPONSE_TO_REVIEWERS_DRAFT.md",
+      "sha256": "DA1ABE4E8D1A1CB137C018E04D3466597D8962A25A6CF50EDE95EAF95C25264C"
+    },
+    {
+      "bytes": 10612,
+      "path": "postchange/camera_ready/REVISION_ANALYSIS_ZH.md",
+      "sha256": "A51EE0266D015846BFC44670B4CEDF4F9FCECF9DC31EAF1913E81CA5DBBF0847"
+    },
+    {
+      "bytes": 14109,
+      "path": "postchange/camera_ready/strict_text_to_spl_audit.py",
+      "sha256": "A8380220EA86E4DDDFF12FFACF0F18B16F71DE2D180A9D260C9202134DC539A2"
+    },
+    {
+      "bytes": 6924,
+      "path": "postchange/camera_ready/tests/test_manuscript_claims.py",
+      "sha256": "8019E9DBD4BFD80EBC039DAEF4AD6D5B3DBC331386428C8A9799B0D8106C5AC6"
+    },
+    {
+      "bytes": 2361,
+      "path": "postchange/camera_ready/tests/test_strict_text_to_spl_audit.py",
+      "sha256": "D83869DAF0824C7EB59F95854D28490DBF3B6B893639E12DF51EF77754CEE51C"
+    },
+    {
+      "bytes": 48601,
+      "path": "postchange/llncs_submit/main.tex",
+      "sha256": "C8B27987FAA5A28C0390CC2D88E4C64BCC3034FE6E51BED3CFE631731FE3E6A8"
+    },
+    {
+      "bytes": 4336,
+      "path": "prechange/camera_ready/HANDOFF_TO_5_6_SOL.md",
+      "sha256": "81D2A89B1326B6B2E81EB34FE5D5CC3B16C2FA8B1A7684E0367987ADA78323A5"
+    },
+    {
+      "bytes": 8907,
+      "path": "prechange/camera_ready/RESPONSE_TO_REVIEWERS_DRAFT.md",
+      "sha256": "A5240CA88D6C92DC6918DDB07E82B0DFF2FBFBF7846F4AEE0C8608CB5426783E"
+    },
+    {
+      "bytes": 10094,
+      "path": "prechange/camera_ready/REVISION_ANALYSIS_ZH.md",
+      "sha256": "F40CEAB1BDDBC86EB20C83CA5E838BF2BD32657AD2CD1AB8DAF99136968D28F2"
+    },
+    {
+      "bytes": 12012,
+      "path": "prechange/camera_ready/strict_text_to_spl_audit.py",
+      "sha256": "929A4F0B961A8C45F1B236CA719C45AE9EE9694366EACABE443213402AD5708C"
+    },
+    {
+      "bytes": 5175,
+      "path": "prechange/camera_ready/tests/test_manuscript_claims.py",
+      "sha256": "772B62568351C292008505710018EAA8E164875E61B03EF9CE1E6C8957574B62"
+    },
+    {
+      "bytes": 1915,
+      "path": "prechange/camera_ready/tests/test_strict_text_to_spl_audit.py",
+      "sha256": "452F9DD288C6B6816215AEF7A02A6E1059B76BB5FBCCB7F6CFF898E43D5D548A"
+    },
+    {
+      "bytes": 47797,
+      "path": "prechange/llncs_submit/main.tex",
+      "sha256": "7FDEDCE7E9ECEA926A71D32E15FCEC440AA0273182437EE27E940E22F93507E8"
+    },
+    {
+      "bytes": 2085,
+      "path": "results/r14-strict-audit-gtfree-20260909T1430/manifest.json",
+      "sha256": "CC26567A3F13CCB26248690DF8AD050B05A4690D1807D26DA52F6A8531E5AA04"
+    },
+    {
+      "bytes": 80,
+      "path": "results/r14-strict-audit-gtfree-20260909T1430/manifest.sha256",
+      "sha256": "AC11414CE49C2F23C87E47A886D9DD1954FDCC4CDE26405F4F5228B920D5A8F6"
+    },
+    {
+      "bytes": 524389,
+      "path": "results/r14-strict-audit-gtfree-20260909T1430/results/strict_text_to_spl_audit.json",
+      "sha256": "B49E53847C3E16EFDD2FD46418E340EDA0CBE3EBEF61EAC2D906915BB9A5D201"
+    },
+    {
+      "bytes": 135,
+      "path": "results/test_summary.json",
+      "sha256": "A20F9D19735283794E4F2D3D120A1C565FD4C287486ECEFC8620A07F5773C512"
+    }
+  ],
+  "prechange_snapshots_present": true,
+  "revision_id": "20260908T083917_P0",
+  "schema_version": 1,
+  "summary": "Ground-truth-free rule-only replay boundary check, manuscript claim binding, 5.6-sol handoff update, tests, and immutable artifact."
+}

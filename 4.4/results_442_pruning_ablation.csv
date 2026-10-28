@@ -1,0 +1,5 @@
+Mode,Rho_Noise,Campaign,Total_Nodes,Total_Edges,Compression_Ratio
+w/o Pruning (I_causal only),3000,C_08,162,161,0.00%
+LLM-Trace (w/ Pruning),3000,C_08,6,5,96.89%
+w/o Pruning (I_causal only),3000,C_05,166,169,0.00%
+LLM-Trace (w/ Pruning),3000,C_05,6,5,97.04%

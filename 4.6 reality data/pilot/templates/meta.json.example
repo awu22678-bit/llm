@@ -1,0 +1,14 @@
+{
+  "campaign_id": "pX",
+  "playbook": "p1|p2|p3",
+  "W_ingest_start_utc": "YYYY-MM-DDTHH:MM:SSZ",
+  "W_ingest_end_utc": "YYYY-MM-DDTHH:MM:SSZ",
+  "T_attack_start_utc": "YYYY-MM-DDTHH:MM:SSZ",
+  "T_attack_end_utc": "YYYY-MM-DDTHH:MM:SSZ",
+  "background_before_min": 30,
+  "background_after_min": 15,
+  "benign_job_id": "ops_backup_loop",
+  "hub_id": "appgw",
+  "overlap_seconds": 0,
+  "notes": "fill after capture"
+}

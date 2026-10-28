@@ -1,0 +1,11 @@
+{
+    "campaign_id":  "p3",
+    "playbook":  "p3",
+    "W_ingest_start_utc":  "2026-07-12T03:56:15Z",
+    "W_ingest_end_utc":  "2026-07-12T04:46:17Z",
+    "background_before_min":  30,
+    "background_after_min":  15,
+    "benign_job_id":  "ops_backup_loop",
+    "hub_id":  "appgw",
+    "notes":  "normalized"
+}

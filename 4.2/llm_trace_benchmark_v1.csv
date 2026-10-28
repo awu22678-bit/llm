@@ -1,0 +1,501 @@
+﻿query_id,target_db,nl_intent,difficulty,ground_truth_logic
+001,splunk,统计上个月各来源IP的敏感文件读取频率,medium,TIME=上个月 AND ACTION=敏感文件读取 | STATS_COUNT_BY_USER_IP
+002,sql,分析所有部门中正常账号的占比,medium,STATUS=正常 | GROUP_BY_DEPT | COUNT_AGGREGATION
+003,splunk,查询最近3天temp_dev执行的所有高危提权操作,easy,TIME=最近3天 AND USER=temp_dev AND ACTION=高危提权
+004,splunk,分析上周系统配置修改操作的时间分布规律,medium,TIME=上周 AND ACTION=系统配置修改 | STATS_COUNT_BY_USER_IP
+005,splunk,检查昨晚账号hux11是否执行过数据导出,easy,TIME=昨晚 AND USER=hux11 AND ACTION=数据导出
+006,splunk,拉取今天whzx的系统配置修改审计记录,easy,TIME=今天 AND USER=whzx AND ACTION=系统配置修改
+007,sql,查找工单号为T-234对应的所有账号,easy,TICKET_NO=T-234
+008,splunk,分析本月在非工作时间执行账号创建且IP来源异常的用户,hard,TIME=本月 AND (ACTION=账号创建 OR ACTION=数据库查询) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+009,splunk,统计本周admin_01的系统配置修改次数,easy,TIME=本周 AND USER=admin_01 AND ACTION=系统配置修改
+010,sql,统计各部门禁用账号的数量分布,medium,STATUS=禁用 | GROUP_BY_DEPT | COUNT_AGGREGATION
+011,sql,生成各部门待审核账号的对比报告,medium,STATUS=待审核 | GROUP_BY_DEPT | COUNT_AGGREGATION
+012,sql,生成各部门正常账号的对比报告,medium,STATUS=正常 | GROUP_BY_DEPT | COUNT_AGGREGATION
+013,splunk,统计过去30天各用户执行文件上传的次数分布,medium,TIME=过去30天 AND ACTION=文件上传 | STATS_COUNT_BY_USER_IP
+014,splunk,分析最近3天在非工作时间执行账号创建且IP来源异常的用户,hard,TIME=最近3天 AND (ACTION=账号创建 OR ACTION=网络扫描) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+015,sql,统计市场部锁定账号关联的各类工单数量分布,hard,DEPT=市场部 AND (STATUS=锁定 OR STATUS=待审核) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+016,splunk,拉取最近一周liuj的数据库查询审计记录,easy,TIME=最近一周 AND USER=liuj AND ACTION=数据库查询
+017,sql,统计每个部门当前处于正常状态的特权账号数,medium,STATUS=正常 | GROUP_BY_DEPT | COUNT_AGGREGATION
+018,splunk,找出最近48小时执行账号创建超过5次的账号,medium,TIME=最近48小时 AND ACTION=账号创建 | STATS_COUNT_BY_USER_IP
+019,splunk,关联分析最近3天先执行系统配置修改再执行文件上传的可疑行为链路,hard,TIME=最近3天 AND (ACTION=系统配置修改 OR ACTION=文件上传) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+020,sql,查询工单T-456涉及的账号清单,easy,TICKET_NO=T-456
+021,sql,找出运维部中待审核或过期状态且有工单关联的账号,hard,DEPT=运维部 AND (STATUS=待审核 OR STATUS=过期) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+022,sql,查找工单号为T-992对应的所有账号,easy,TICKET_NO=T-992
+023,sql,统计人力资源部禁用账号的数量,easy,DEPT=人力资源部 AND STATUS=禁用
+024,sql,生成各部门过期账号的对比报告,medium,STATUS=过期 | GROUP_BY_DEPT | COUNT_AGGREGATION
+025,splunk,拉取昨天zhaol的敏感文件读取审计记录,easy,TIME=昨天 AND USER=zhaol AND ACTION=敏感文件读取
+026,sql,统计研发部待审核账号关联的各类工单数量分布,hard,DEPT=研发部 AND (STATUS=待审核 OR STATUS=锁定) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+027,splunk,分析最近一周在非工作时间执行账号创建且IP来源异常的用户,hard,TIME=最近一周 AND (ACTION=账号创建 OR ACTION=日志清理) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+028,splunk,关联堡垒机与4A工单记录，分析最近24小时敏感文件读取操作的合规性,hard,TIME=最近24小时 AND (ACTION=敏感文件读取 OR ACTION=文件上传) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+029,splunk,检测上周账号ops_mgr的文件上传行为是否与数据导出存在因果关联,hard,TIME=上周 AND (ACTION=文件上传 OR ACTION=数据导出) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+030,splunk,找出上周执行高危提权后短时间内又执行数据库查询的高危行为序列,hard,TIME=上周 AND (ACTION=高危提权 OR ACTION=数据库查询) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+031,splunk,按用户分组统计上个月的权限变更次数,medium,TIME=上个月 AND ACTION=权限变更 | STATS_COUNT_BY_USER_IP
+032,splunk,分析最近48小时哪些IP频繁发起文件上传,medium,TIME=最近48小时 AND ACTION=文件上传 | STATS_COUNT_BY_USER_IP
+033,splunk,关联堡垒机与4A工单记录，分析本月系统配置修改操作的合规性,hard,TIME=本月 AND (ACTION=系统配置修改 OR ACTION=数据导出) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+034,splunk,检查今天下午账号ops_mgr是否执行过网络扫描,easy,TIME=今天下午 AND USER=ops_mgr AND ACTION=网络扫描
+035,sql,列出外包组目前正常的所有账号,easy,DEPT=外包组 AND STATUS=正常
+036,splunk,统计最近24小时lisiyuan的网络扫描次数,easy,TIME=最近24小时 AND USER=lisiyuan AND ACTION=网络扫描
+037,sql,统计人力资源部锁定账号关联的各类工单数量分布,hard,DEPT=人力资源部 AND (STATUS=锁定 OR STATUS=过期) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+038,splunk,查询上午outsorc_a执行的所有数据导出操作,easy,TIME=上午 AND USER=outsorc_a AND ACTION=数据导出
+039,splunk,关联分析最近一周先执行高危提权再执行权限变更的可疑行为链路,hard,TIME=最近一周 AND (ACTION=高危提权 OR ACTION=权限变更) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+040,splunk,找出最近24小时执行数据库查询超过5次的账号,medium,TIME=最近24小时 AND ACTION=数据库查询 | STATS_COUNT_BY_USER_IP
+041,sql,查看哪个部门的待审核账号最多,medium,STATUS=待审核 | GROUP_BY_DEPT | COUNT_AGGREGATION
+042,splunk,结合工单表，查出昨天到今天无特批工单却在堡垒机执行系统配置修改的人员,hard,TIME=昨天到今天 AND (ACTION=系统配置修改 OR ACTION=文件上传) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+043,splunk,分析最近72小时数据库查询操作的时间分布规律,medium,TIME=最近72小时 AND ACTION=数据库查询 | STATS_COUNT_BY_USER_IP
+044,splunk,分析过去7天在非工作时间执行数据库查询且IP来源异常的用户,hard,TIME=过去7天 AND (ACTION=数据库查询 OR ACTION=系统配置修改) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+045,sql,统计各部门禁用账号的数量分布,medium,STATUS=禁用 | GROUP_BY_DEPT | COUNT_AGGREGATION
+046,splunk,统计最近24小时各来源IP的数据导出频率,medium,TIME=最近24小时 AND ACTION=数据导出 | STATS_COUNT_BY_USER_IP
+047,splunk,按用户分组统计本季度的数据库查询次数,medium,TIME=本季度 AND ACTION=数据库查询 | STATS_COUNT_BY_USER_IP
+048,sql,生成各部门禁用账号的对比报告,medium,STATUS=禁用 | GROUP_BY_DEPT | COUNT_AGGREGATION
+049,splunk,检测上周账号chenxb的系统配置修改行为是否与网络扫描存在因果关联,hard,TIME=上周 AND (ACTION=系统配置修改 OR ACTION=网络扫描) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+050,splunk,分析本季度网络扫描操作的时间分布规律,medium,TIME=本季度 AND ACTION=网络扫描 | STATS_COUNT_BY_USER_IP
+051,splunk,按用户分组统计过去7天的数据库查询次数,medium,TIME=过去7天 AND ACTION=数据库查询 | STATS_COUNT_BY_USER_IP
+052,splunk,分析过去7天哪些IP频繁发起系统配置修改,medium,TIME=过去7天 AND ACTION=系统配置修改 | STATS_COUNT_BY_USER_IP
+053,sql,分析测试部过期账号与T-887类工单的关联模式,hard,DEPT=测试部 AND (STATUS=过期 OR STATUS=禁用) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+054,sql,统计人力资源部正常账号的数量,easy,DEPT=人力资源部 AND STATUS=正常
+055,splunk,排查dba_user在上午是否有数据库查询行为,easy,TIME=上午 AND USER=dba_user AND ACTION=数据库查询
+056,splunk,检测上周账号hux11的高危提权行为是否与数据库查询存在因果关联,hard,TIME=上周 AND (ACTION=高危提权 OR ACTION=数据库查询) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+057,sql,列出所有T-7724工单关联的账号,easy,TICKET_NO=T-7724
+058,splunk,找出过去7天执行网络扫描超过5次的账号,medium,TIME=过去7天 AND ACTION=网络扫描 | STATS_COUNT_BY_USER_IP
+059,splunk,分析本季度权限变更操作的时间分布规律,medium,TIME=本季度 AND ACTION=权限变更 | STATS_COUNT_BY_USER_IP
+060,sql,按部门分组统计锁定状态的账号数,medium,STATUS=锁定 | GROUP_BY_DEPT | COUNT_AGGREGATION
+061,splunk,关联分析最近3天先执行网络扫描再执行账号创建的可疑行为链路,hard,TIME=最近3天 AND (ACTION=网络扫描 OR ACTION=账号创建) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+062,sql,按部门分组统计禁用状态的账号数,medium,STATUS=禁用 | GROUP_BY_DEPT | COUNT_AGGREGATION
+063,splunk,查询今天下午lisiyuan执行的所有账号创建操作,easy,TIME=今天下午 AND USER=lisiyuan AND ACTION=账号创建
+064,splunk,找出最近一周执行数据库查询超过5次的账号,medium,TIME=最近一周 AND ACTION=数据库查询 | STATS_COUNT_BY_USER_IP
+065,splunk,检查本周账号temp_dev是否执行过网络扫描,easy,TIME=本周 AND USER=temp_dev AND ACTION=网络扫描
+066,splunk,分析上周哪些IP频繁发起网络扫描,medium,TIME=上周 AND ACTION=网络扫描 | STATS_COUNT_BY_USER_IP
+067,sql,查询工单T-123涉及的账号清单,easy,TICKET_NO=T-123
+068,splunk,关联分析最近48小时先执行敏感文件读取再执行账号创建的可疑行为链路,hard,TIME=最近48小时 AND (ACTION=敏感文件读取 OR ACTION=账号创建) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+069,sql,统计各部门过期账号的数量分布,medium,STATUS=过期 | GROUP_BY_DEPT | COUNT_AGGREGATION
+070,sql,查询运维部中正常且关联过T-7724工单的所有特权账号,hard,DEPT=运维部 AND (STATUS=正常 OR STATUS=锁定) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+071,splunk,分析本季度哪些IP频繁发起系统配置修改,medium,TIME=本季度 AND ACTION=系统配置修改 | STATS_COUNT_BY_USER_IP
+072,sql,找出产品部中锁定或过期状态且有工单关联的账号,hard,DEPT=产品部 AND (STATUS=锁定 OR STATUS=过期) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+073,sql,检查研发部是否存在待审核状态的账号,easy,DEPT=研发部 AND STATUS=待审核
+074,sql,统计每个部门当前处于正常状态的特权账号数,medium,STATUS=正常 | GROUP_BY_DEPT | COUNT_AGGREGATION
+075,sql,生成各部门过期账号的对比报告,medium,STATUS=过期 | GROUP_BY_DEPT | COUNT_AGGREGATION
+076,sql,分析所有部门中过期账号的占比,medium,STATUS=过期 | GROUP_BY_DEPT | COUNT_AGGREGATION
+077,splunk,检测最近24小时账号hux11的权限变更行为是否与数据导出存在因果关联,hard,TIME=最近24小时 AND (ACTION=权限变更 OR ACTION=数据导出) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+078,sql,分析所有部门中锁定账号的占比,medium,STATUS=锁定 | GROUP_BY_DEPT | COUNT_AGGREGATION
+079,splunk,分析昨天到今天在非工作时间执行账号创建且IP来源异常的用户,hard,TIME=昨天到今天 AND (ACTION=账号创建 OR ACTION=数据导出) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+080,splunk,按用户分组统计最近72小时的日志清理次数,medium,TIME=最近72小时 AND ACTION=日志清理 | STATS_COUNT_BY_USER_IP
+081,splunk,拉取最近24小时liuj的数据导出审计记录,easy,TIME=最近24小时 AND USER=liuj AND ACTION=数据导出
+082,splunk,检查本周账号lisiyuan是否执行过账号创建,easy,TIME=本周 AND USER=lisiyuan AND ACTION=账号创建
+083,sql,找出法务部中待审核或锁定状态且有工单关联的账号,hard,DEPT=法务部 AND (STATUS=待审核 OR STATUS=锁定) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+084,splunk,结合工单表，查出过去7天无特批工单却在堡垒机执行文件上传的人员,hard,TIME=过去7天 AND (ACTION=文件上传 OR ACTION=数据导出) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+085,sql,生成各部门锁定账号的对比报告,medium,STATUS=锁定 | GROUP_BY_DEPT | COUNT_AGGREGATION
+086,sql,查询研发部中既禁用又执行过特定操作的所有账号,hard,DEPT=研发部 AND (STATUS=禁用 OR STATUS=正常) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+087,sql,统计每个部门当前处于禁用状态的特权账号数,medium,STATUS=禁用 | GROUP_BY_DEPT | COUNT_AGGREGATION
+088,splunk,统计最近48小时各来源IP的敏感文件读取频率,medium,TIME=最近48小时 AND ACTION=敏感文件读取 | STATS_COUNT_BY_USER_IP
+089,sql,分析外包组过期账号与T-992类工单的关联模式,hard,DEPT=外包组 AND (STATUS=待审核 OR STATUS=过期) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+090,splunk,排查lisiyuan在最近一周是否有敏感文件读取行为,easy,TIME=最近一周 AND USER=lisiyuan AND ACTION=敏感文件读取
+091,splunk,统计过去7天各用户执行数据导出的次数分布,medium,TIME=过去7天 AND ACTION=数据导出 | STATS_COUNT_BY_USER_IP
+092,splunk,找出上周执行账号创建后短时间内又执行数据库查询的高危行为序列,hard,TIME=上周 AND (ACTION=账号创建 OR ACTION=数据库查询) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+093,sql,查询工单T-1205涉及的账号清单,easy,TICKET_NO=T-1205
+094,splunk,找出最近一周执行系统配置修改后短时间内又执行账号创建的高危行为序列,hard,TIME=最近一周 AND (ACTION=系统配置修改 OR ACTION=账号创建) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+095,splunk,关联分析最近24小时先执行文件上传再执行权限变更的可疑行为链路,hard,TIME=最近24小时 AND (ACTION=文件上传 OR ACTION=权限变更) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+096,splunk,分析过去7天哪些IP频繁发起高危提权,medium,TIME=过去7天 AND ACTION=高危提权 | STATS_COUNT_BY_USER_IP
+097,splunk,统计本季度各来源IP的系统配置修改频率,medium,TIME=本季度 AND ACTION=系统配置修改 | STATS_COUNT_BY_USER_IP
+098,sql,生成各部门正常账号的对比报告,medium,STATUS=正常 | GROUP_BY_DEPT | COUNT_AGGREGATION
+099,sql,按部门分组统计禁用状态的账号数,medium,STATUS=禁用 | GROUP_BY_DEPT | COUNT_AGGREGATION
+100,splunk,统计最近72小时各来源IP的敏感文件读取频率,medium,TIME=最近72小时 AND ACTION=敏感文件读取 | STATS_COUNT_BY_USER_IP
+101,splunk,关联堡垒机与4A工单记录，分析最近48小时文件上传操作的合规性,hard,TIME=最近48小时 AND (ACTION=文件上传 OR ACTION=数据库查询) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+102,sql,生成各部门待审核账号的对比报告,medium,STATUS=待审核 | GROUP_BY_DEPT | COUNT_AGGREGATION
+103,splunk,结合工单表，查出过去7天无特批工单却在堡垒机执行账号创建的人员,hard,TIME=过去7天 AND (ACTION=账号创建 OR ACTION=高危提权) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+104,sql,按部门分组统计禁用状态的账号数,medium,STATUS=禁用 | GROUP_BY_DEPT | COUNT_AGGREGATION
+105,splunk,统计上周各来源IP的权限变更频率,medium,TIME=上周 AND ACTION=权限变更 | STATS_COUNT_BY_USER_IP
+106,sql,列出测试部目前锁定的所有账号,easy,DEPT=测试部 AND STATUS=锁定
+107,splunk,分析过去7天账号创建操作的时间分布规律,medium,TIME=过去7天 AND ACTION=账号创建 | STATS_COUNT_BY_USER_IP
+108,sql,生成各部门待审核账号的对比报告,medium,STATUS=待审核 | GROUP_BY_DEPT | COUNT_AGGREGATION
+109,splunk,找出过去7天执行账号创建超过5次的账号,medium,TIME=过去7天 AND ACTION=账号创建 | STATS_COUNT_BY_USER_IP
+110,sql,列出所有T-1205工单关联的账号,easy,TICKET_NO=T-1205
+111,splunk,统计最近24小时outsorc_b的网络扫描次数,easy,TIME=最近24小时 AND USER=outsorc_b AND ACTION=网络扫描
+112,sql,按部门分组统计禁用状态的账号数,medium,STATUS=禁用 | GROUP_BY_DEPT | COUNT_AGGREGATION
+113,splunk,拉取本周dba_user的敏感文件读取审计记录,easy,TIME=本周 AND USER=dba_user AND ACTION=敏感文件读取
+114,splunk,找出最近24小时执行网络扫描超过5次的账号,medium,TIME=最近24小时 AND ACTION=网络扫描 | STATS_COUNT_BY_USER_IP
+115,sql,查看哪个部门的正常账号最多,medium,STATUS=正常 | GROUP_BY_DEPT | COUNT_AGGREGATION
+116,sql,统计法务部待审核账号关联的各类工单数量分布,hard,DEPT=法务部 AND (STATUS=待审核 OR STATUS=禁用) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+117,sql,查询安全部中既禁用又执行过特定操作的所有账号,hard,DEPT=安全部 AND (STATUS=禁用 OR STATUS=待审核) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+118,splunk,分析上个月哪些IP频繁发起系统配置修改,medium,TIME=上个月 AND ACTION=系统配置修改 | STATS_COUNT_BY_USER_IP
+119,splunk,统计今天上午sec_analyst的敏感文件读取次数,easy,TIME=今天上午 AND USER=sec_analyst AND ACTION=敏感文件读取
+120,splunk,关联分析最近48小时先执行日志清理再执行系统配置修改的可疑行为链路,hard,TIME=最近48小时 AND (ACTION=日志清理 OR ACTION=系统配置修改) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+121,splunk,统计最近24小时wangwei的敏感文件读取次数,easy,TIME=最近24小时 AND USER=wangwei AND ACTION=敏感文件读取
+122,sql,列出所有T-234工单关联的账号,easy,TICKET_NO=T-234
+123,sql,找出测试部中正常或过期状态且有工单关联的账号,hard,DEPT=测试部 AND (STATUS=正常 OR STATUS=过期) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+124,splunk,检测最近一周账号zhaol的数据库查询行为是否与文件上传存在因果关联,hard,TIME=最近一周 AND (ACTION=数据库查询 OR ACTION=文件上传) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+125,sql,列出所有T-890工单关联的账号,easy,TICKET_NO=T-890
+126,sql,分析所有部门中锁定账号的占比,medium,STATUS=锁定 | GROUP_BY_DEPT | COUNT_AGGREGATION
+127,sql,列出所有T-6613工单关联的账号,easy,TICKET_NO=T-6613
+128,splunk,检测最近24小时账号lisiyuan的系统配置修改行为是否与权限变更存在因果关联,hard,TIME=最近24小时 AND (ACTION=系统配置修改 OR ACTION=权限变更) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+129,splunk,统计本季度各用户执行日志清理的次数分布,medium,TIME=本季度 AND ACTION=日志清理 | STATS_COUNT_BY_USER_IP
+130,sql,查询工单T-4421涉及的账号清单,easy,TICKET_NO=T-4421
+131,sql,查找工单号为T-992对应的所有账号,easy,TICKET_NO=T-992
+132,splunk,检查上午账号outsorc_a是否执行过高危提权,easy,TIME=上午 AND USER=outsorc_a AND ACTION=高危提权
+133,splunk,排查wangwei在昨晚是否有数据库查询行为,easy,TIME=昨晚 AND USER=wangwei AND ACTION=数据库查询
+134,sql,分析安全部过期账号与T-992类工单的关联模式,hard,DEPT=安全部 AND (STATUS=过期 OR STATUS=正常) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+135,sql,查询财务部所有禁用状态的账号,easy,DEPT=财务部 AND STATUS=禁用
+136,splunk,统计本季度各来源IP的数据导出频率,medium,TIME=本季度 AND ACTION=数据导出 | STATS_COUNT_BY_USER_IP
+137,sql,查询工单T-5502涉及的账号清单,easy,TICKET_NO=T-5502
+138,sql,查询工单T-1012涉及的账号清单,easy,TICKET_NO=T-1012
+139,sql,按部门分组统计待审核状态的账号数,medium,STATUS=待审核 | GROUP_BY_DEPT | COUNT_AGGREGATION
+140,sql,找出研发部中锁定或待审核状态且有工单关联的账号,hard,DEPT=研发部 AND (STATUS=锁定 OR STATUS=待审核) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+141,splunk,按用户分组统计过去7天的文件上传次数,medium,TIME=过去7天 AND ACTION=文件上传 | STATS_COUNT_BY_USER_IP
+142,sql,找出安全部中禁用或过期状态且有工单关联的账号,hard,DEPT=安全部 AND (STATUS=禁用 OR STATUS=过期) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+143,splunk,查询最近一周zhaol执行的所有数据库查询操作,easy,TIME=最近一周 AND USER=zhaol AND ACTION=数据库查询
+144,splunk,找出本月执行数据库查询后短时间内又执行高危提权的高危行为序列,hard,TIME=本月 AND (ACTION=数据库查询 OR ACTION=高危提权) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+145,splunk,分析上周哪些IP频繁发起系统配置修改,medium,TIME=上周 AND ACTION=系统配置修改 | STATS_COUNT_BY_USER_IP
+146,splunk,分析上周系统配置修改操作的时间分布规律,medium,TIME=上周 AND ACTION=系统配置修改 | STATS_COUNT_BY_USER_IP
+147,sql,按部门分组统计正常状态的账号数,medium,STATUS=正常 | GROUP_BY_DEPT | COUNT_AGGREGATION
+148,sql,查看市场部有哪些账号处于锁定状态,easy,DEPT=市场部 AND STATUS=锁定
+149,sql,查询工单T-789涉及的账号清单,easy,TICKET_NO=T-789
+150,sql,查询市场部中正常且关联过T-1205工单的所有特权账号,hard,DEPT=市场部 AND (STATUS=正常 OR STATUS=锁定) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+151,splunk,分析最近48小时在非工作时间执行日志清理且IP来源异常的用户,hard,TIME=最近48小时 AND (ACTION=日志清理 OR ACTION=数据导出) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+152,splunk,按用户分组统计最近24小时的权限变更次数,medium,TIME=最近24小时 AND ACTION=权限变更 | STATS_COUNT_BY_USER_IP
+153,sql,找出财务部中锁定或待审核状态且有工单关联的账号,hard,DEPT=财务部 AND (STATUS=锁定 OR STATUS=待审核) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+154,sql,统计安全部过期账号的数量,easy,DEPT=安全部 AND STATUS=过期
+155,sql,查看哪个部门的待审核账号最多,medium,STATUS=待审核 | GROUP_BY_DEPT | COUNT_AGGREGATION
+156,sql,查询研发部中禁用且关联过T-456工单的所有特权账号,hard,DEPT=研发部 AND (STATUS=禁用 OR STATUS=锁定) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+157,sql,查找工单号为T-5502对应的所有账号,easy,TICKET_NO=T-5502
+158,splunk,统计最近一周zhaol的日志清理次数,easy,TIME=最近一周 AND USER=zhaol AND ACTION=日志清理
+159,sql,分析外包组过期账号与T-5502类工单的关联模式,hard,DEPT=外包组 AND (STATUS=锁定 OR STATUS=正常) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+160,splunk,拉取本周zhangtt的敏感文件读取审计记录,easy,TIME=本周 AND USER=zhangtt AND ACTION=敏感文件读取
+161,splunk,按用户分组统计最近24小时的高危提权次数,medium,TIME=最近24小时 AND ACTION=高危提权 | STATS_COUNT_BY_USER_IP
+162,splunk,关联分析过去7天先执行文件上传再执行数据库查询的可疑行为链路,hard,TIME=过去7天 AND (ACTION=文件上传 OR ACTION=数据库查询) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+163,sql,查询工单T-992涉及的账号清单,easy,TICKET_NO=T-992
+164,sql,列出所有T-1012工单关联的账号,easy,TICKET_NO=T-1012
+165,sql,生成各部门待审核账号的对比报告,medium,STATUS=待审核 | GROUP_BY_DEPT | COUNT_AGGREGATION
+166,sql,查询工单T-5502涉及的账号清单,easy,TICKET_NO=T-5502
+167,splunk,找出过去30天执行系统配置修改超过5次的账号,medium,TIME=过去30天 AND ACTION=系统配置修改 | STATS_COUNT_BY_USER_IP
+168,splunk,找出最近24小时执行权限变更后短时间内又执行账号创建的高危行为序列,hard,TIME=最近24小时 AND (ACTION=权限变更 OR ACTION=账号创建) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+169,sql,分析所有部门中禁用账号的占比,medium,STATUS=禁用 | GROUP_BY_DEPT | COUNT_AGGREGATION
+170,sql,分析所有部门中禁用账号的占比,medium,STATUS=禁用 | GROUP_BY_DEPT | COUNT_AGGREGATION
+171,splunk,找出最近3天执行日志清理后短时间内又执行权限变更的高危行为序列,hard,TIME=最近3天 AND (ACTION=日志清理 OR ACTION=权限变更) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+172,splunk,检测最近24小时账号lisiyuan的日志清理行为是否与网络扫描存在因果关联,hard,TIME=最近24小时 AND (ACTION=日志清理 OR ACTION=网络扫描) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+173,sql,统计各部门锁定账号的数量分布,medium,STATUS=锁定 | GROUP_BY_DEPT | COUNT_AGGREGATION
+174,splunk,查询本周liuj执行的所有高危提权操作,easy,TIME=本周 AND USER=liuj AND ACTION=高危提权
+175,splunk,统计今天上午whzx的数据导出次数,easy,TIME=今天上午 AND USER=whzx AND ACTION=数据导出
+176,splunk,统计最近一周各来源IP的文件上传频率,medium,TIME=最近一周 AND ACTION=文件上传 | STATS_COUNT_BY_USER_IP
+177,sql,查询工单T-567涉及的账号清单,easy,TICKET_NO=T-567
+178,splunk,检查今天上午账号zhangtt是否执行过系统配置修改,easy,TIME=今天上午 AND USER=zhangtt AND ACTION=系统配置修改
+179,sql,统计各部门正常账号的数量分布,medium,STATUS=正常 | GROUP_BY_DEPT | COUNT_AGGREGATION
+180,sql,统计法务部待审核账号关联的各类工单数量分布,hard,DEPT=法务部 AND (STATUS=待审核 OR STATUS=正常) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+181,sql,查找工单号为T-567对应的所有账号,easy,TICKET_NO=T-567
+182,splunk,找出最近一周执行敏感文件读取后短时间内又执行文件上传的高危行为序列,hard,TIME=最近一周 AND (ACTION=敏感文件读取 OR ACTION=文件上传) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+183,splunk,找出昨天到今天执行网络扫描后短时间内又执行数据库查询的高危行为序列,hard,TIME=昨天到今天 AND (ACTION=网络扫描 OR ACTION=数据库查询) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+184,sql,分析产品部过期账号与T-992类工单的关联模式,hard,DEPT=产品部 AND (STATUS=禁用 OR STATUS=锁定) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+185,sql,查看哪个部门的待审核账号最多,medium,STATUS=待审核 | GROUP_BY_DEPT | COUNT_AGGREGATION
+186,splunk,查询上午chenxb执行的所有高危提权操作,easy,TIME=上午 AND USER=chenxb AND ACTION=高危提权
+187,splunk,统计本季度各来源IP的数据导出频率,medium,TIME=本季度 AND ACTION=数据导出 | STATS_COUNT_BY_USER_IP
+188,sql,查询法务部中锁定且关联过T-5502工单的所有特权账号,hard,DEPT=法务部 AND (STATUS=锁定 OR STATUS=待审核) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+189,splunk,统计最近72小时各来源IP的网络扫描频率,medium,TIME=最近72小时 AND ACTION=网络扫描 | STATS_COUNT_BY_USER_IP
+190,splunk,关联堡垒机与4A工单记录，分析过去7天日志清理操作的合规性,hard,TIME=过去7天 AND (ACTION=日志清理 OR ACTION=敏感文件读取) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+191,sql,查看哪个部门的待审核账号最多,medium,STATUS=待审核 | GROUP_BY_DEPT | COUNT_AGGREGATION
+192,sql,查找工单号为T-6613对应的所有账号,easy,TICKET_NO=T-6613
+193,sql,检查财务部是否存在待审核状态的账号,easy,DEPT=财务部 AND STATUS=待审核
+194,sql,查询财务部中既待审核又执行过特定操作的所有账号,hard,DEPT=财务部 AND (STATUS=待审核 OR STATUS=禁用) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+195,splunk,分析上个月哪些IP频繁发起系统配置修改,medium,TIME=上个月 AND ACTION=系统配置修改 | STATS_COUNT_BY_USER_IP
+196,splunk,关联堡垒机与4A工单记录，分析过去7天权限变更操作的合规性,hard,TIME=过去7天 AND (ACTION=权限变更 OR ACTION=系统配置修改) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+197,splunk,排查dba_user在昨天是否有文件上传行为,easy,TIME=昨天 AND USER=dba_user AND ACTION=文件上传
+198,splunk,查询今天ops_mgr执行的所有数据库查询操作,easy,TIME=今天 AND USER=ops_mgr AND ACTION=数据库查询
+199,splunk,关联分析最近24小时先执行日志清理再执行数据库查询的可疑行为链路,hard,TIME=最近24小时 AND (ACTION=日志清理 OR ACTION=数据库查询) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+200,sql,生成各部门正常账号的对比报告,medium,STATUS=正常 | GROUP_BY_DEPT | COUNT_AGGREGATION
+201,sql,列出所有T-567工单关联的账号,easy,TICKET_NO=T-567
+202,sql,查找工单号为T-567对应的所有账号,easy,TICKET_NO=T-567
+203,sql,分析所有部门中锁定账号的占比,medium,STATUS=锁定 | GROUP_BY_DEPT | COUNT_AGGREGATION
+204,sql,统计研发部锁定账号关联的各类工单数量分布,hard,DEPT=研发部 AND (STATUS=锁定 OR STATUS=待审核) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+205,splunk,找出本月执行数据导出后短时间内又执行系统配置修改的高危行为序列,hard,TIME=本月 AND (ACTION=数据导出 OR ACTION=系统配置修改) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+206,sql,分析财务部过期账号与T-890类工单的关联模式,hard,DEPT=财务部 AND (STATUS=过期 OR STATUS=锁定) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+207,splunk,统计上周各来源IP的高危提权频率,medium,TIME=上周 AND ACTION=高危提权 | STATS_COUNT_BY_USER_IP
+208,splunk,统计今天上午outsorc_b的文件上传次数,easy,TIME=今天上午 AND USER=outsorc_b AND ACTION=文件上传
+209,splunk,检测最近一周账号hux11的数据库查询行为是否与日志清理存在因果关联,hard,TIME=最近一周 AND (ACTION=数据库查询 OR ACTION=日志清理) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+210,splunk,分析最近一周哪些IP频繁发起日志清理,medium,TIME=最近一周 AND ACTION=日志清理 | STATS_COUNT_BY_USER_IP
+211,sql,按部门分组统计锁定状态的账号数,medium,STATUS=锁定 | GROUP_BY_DEPT | COUNT_AGGREGATION
+212,sql,按部门分组统计锁定状态的账号数,medium,STATUS=锁定 | GROUP_BY_DEPT | COUNT_AGGREGATION
+213,sql,查询运维部中过期且关联过T-887工单的所有特权账号,hard,DEPT=运维部 AND (STATUS=过期 OR STATUS=待审核) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+214,sql,检查法务部是否存在锁定状态的账号,easy,DEPT=法务部 AND STATUS=锁定
+215,sql,查询法务部中既过期又执行过特定操作的所有账号,hard,DEPT=法务部 AND (STATUS=过期 OR STATUS=禁用) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+216,sql,统计各部门过期账号的数量分布,medium,STATUS=过期 | GROUP_BY_DEPT | COUNT_AGGREGATION
+217,splunk,检测过去7天账号chenxb的账号创建行为是否与高危提权存在因果关联,hard,TIME=过去7天 AND (ACTION=账号创建 OR ACTION=高危提权) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+218,sql,找出测试部中过期或锁定状态且有工单关联的账号,hard,DEPT=测试部 AND (STATUS=过期 OR STATUS=锁定) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+219,sql,查询外包组中既禁用又执行过特定操作的所有账号,hard,DEPT=外包组 AND (STATUS=禁用 OR STATUS=锁定) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+220,splunk,检查本周账号admin_01是否执行过网络扫描,easy,TIME=本周 AND USER=admin_01 AND ACTION=网络扫描
+221,splunk,分析过去7天在非工作时间执行文件上传且IP来源异常的用户,hard,TIME=过去7天 AND (ACTION=文件上传 OR ACTION=网络扫描) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+222,sql,找出法务部中过期或待审核状态且有工单关联的账号,hard,DEPT=法务部 AND (STATUS=过期 OR STATUS=待审核) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+223,splunk,分析过去30天文件上传操作的时间分布规律,medium,TIME=过去30天 AND ACTION=文件上传 | STATS_COUNT_BY_USER_IP
+224,sql,统计每个部门当前处于待审核状态的特权账号数,medium,STATUS=待审核 | GROUP_BY_DEPT | COUNT_AGGREGATION
+225,splunk,按用户分组统计本季度的敏感文件读取次数,medium,TIME=本季度 AND ACTION=敏感文件读取 | STATS_COUNT_BY_USER_IP
+226,sql,查询研发部中锁定且关联过T-456工单的所有特权账号,hard,DEPT=研发部 AND (STATUS=锁定 OR STATUS=禁用) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+227,splunk,拉取昨晚dba_user的数据库查询审计记录,easy,TIME=昨晚 AND USER=dba_user AND ACTION=数据库查询
+228,sql,查询工单T-3310涉及的账号清单,easy,TICKET_NO=T-3310
+229,splunk,统计本季度各用户执行账号创建的次数分布,medium,TIME=本季度 AND ACTION=账号创建 | STATS_COUNT_BY_USER_IP
+230,sql,查询外包组中既过期又执行过特定操作的所有账号,hard,DEPT=外包组 AND (STATUS=过期 OR STATUS=禁用) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+231,sql,找出法务部中禁用或锁定状态且有工单关联的账号,hard,DEPT=法务部 AND (STATUS=禁用 OR STATUS=锁定) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+232,sql,统计每个部门当前处于待审核状态的特权账号数,medium,STATUS=待审核 | GROUP_BY_DEPT | COUNT_AGGREGATION
+233,splunk,分析最近一周在非工作时间执行数据库查询且IP来源异常的用户,hard,TIME=最近一周 AND (ACTION=数据库查询 OR ACTION=系统配置修改) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+234,sql,查看哪个部门的正常账号最多,medium,STATUS=正常 | GROUP_BY_DEPT | COUNT_AGGREGATION
+235,splunk,统计过去7天各来源IP的数据库查询频率,medium,TIME=过去7天 AND ACTION=数据库查询 | STATS_COUNT_BY_USER_IP
+236,sql,按部门分组统计过期状态的账号数,medium,STATUS=过期 | GROUP_BY_DEPT | COUNT_AGGREGATION
+237,splunk,按用户分组统计最近24小时的账号创建次数,medium,TIME=最近24小时 AND ACTION=账号创建 | STATS_COUNT_BY_USER_IP
+238,sql,查询市场部中既过期又执行过特定操作的所有账号,hard,DEPT=市场部 AND (STATUS=过期 OR STATUS=禁用) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+239,splunk,统计本季度各用户执行数据库查询的次数分布,medium,TIME=本季度 AND ACTION=数据库查询 | STATS_COUNT_BY_USER_IP
+240,splunk,分析最近一周在非工作时间执行数据导出且IP来源异常的用户,hard,TIME=最近一周 AND (ACTION=数据导出 OR ACTION=敏感文件读取) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+241,sql,统计各部门锁定账号的数量分布,medium,STATUS=锁定 | GROUP_BY_DEPT | COUNT_AGGREGATION
+242,splunk,检查今天下午账号zhangtt是否执行过系统配置修改,easy,TIME=今天下午 AND USER=zhangtt AND ACTION=系统配置修改
+243,splunk,分析最近24小时哪些IP频繁发起文件上传,medium,TIME=最近24小时 AND ACTION=文件上传 | STATS_COUNT_BY_USER_IP
+244,splunk,结合工单表，查出昨天到今天无特批工单却在堡垒机执行权限变更的人员,hard,TIME=昨天到今天 AND (ACTION=权限变更 OR ACTION=系统配置修改) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+245,splunk,分析昨天到今天在非工作时间执行网络扫描且IP来源异常的用户,hard,TIME=昨天到今天 AND (ACTION=网络扫描 OR ACTION=账号创建) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+246,splunk,关联堡垒机与4A工单记录，分析过去7天文件上传操作的合规性,hard,TIME=过去7天 AND (ACTION=文件上传 OR ACTION=高危提权) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+247,splunk,查询最近一周lisiyuan执行的所有数据导出操作,easy,TIME=最近一周 AND USER=lisiyuan AND ACTION=数据导出
+248,sql,分析人力资源部过期账号与T-123类工单的关联模式,hard,DEPT=人力资源部 AND (STATUS=正常 OR STATUS=禁用) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+249,splunk,找出本月执行数据库查询超过5次的账号,medium,TIME=本月 AND ACTION=数据库查询 | STATS_COUNT_BY_USER_IP
+250,splunk,分析最近48小时系统配置修改操作的时间分布规律,medium,TIME=最近48小时 AND ACTION=系统配置修改 | STATS_COUNT_BY_USER_IP
+251,splunk,分析过去7天在非工作时间执行账号创建且IP来源异常的用户,hard,TIME=过去7天 AND (ACTION=账号创建 OR ACTION=文件上传) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+252,sql,统计每个部门当前处于待审核状态的特权账号数,medium,STATUS=待审核 | GROUP_BY_DEPT | COUNT_AGGREGATION
+253,sql,找出外包组中过期或锁定状态且有工单关联的账号,hard,DEPT=外包组 AND (STATUS=过期 OR STATUS=锁定) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+254,sql,找出运维部中待审核或锁定状态且有工单关联的账号,hard,DEPT=运维部 AND (STATUS=待审核 OR STATUS=锁定) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+255,sql,统计研发部禁用账号关联的各类工单数量分布,hard,DEPT=研发部 AND (STATUS=禁用 OR STATUS=正常) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+256,splunk,分析最近一周哪些IP频繁发起日志清理,medium,TIME=最近一周 AND ACTION=日志清理 | STATS_COUNT_BY_USER_IP
+257,sql,检查市场部是否存在过期状态的账号,easy,DEPT=市场部 AND STATUS=过期
+258,sql,找出财务部中待审核或过期状态且有工单关联的账号,hard,DEPT=财务部 AND (STATUS=待审核 OR STATUS=过期) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+259,splunk,分析本月哪些IP频繁发起数据库查询,medium,TIME=本月 AND ACTION=数据库查询 | STATS_COUNT_BY_USER_IP
+260,sql,查找工单号为T-6613对应的所有账号,easy,TICKET_NO=T-6613
+261,splunk,找出最近72小时执行敏感文件读取超过5次的账号,medium,TIME=最近72小时 AND ACTION=敏感文件读取 | STATS_COUNT_BY_USER_IP
+262,sql,统计各部门待审核账号的数量分布,medium,STATUS=待审核 | GROUP_BY_DEPT | COUNT_AGGREGATION
+263,splunk,查询最近24小时zhangtt执行的所有网络扫描操作,easy,TIME=最近24小时 AND USER=zhangtt AND ACTION=网络扫描
+264,sql,查找工单号为T-123对应的所有账号,easy,TICKET_NO=T-123
+265,splunk,查询最近一周zhangtt执行的所有高危提权操作,easy,TIME=最近一周 AND USER=zhangtt AND ACTION=高危提权
+266,sql,查看哪个部门的待审核账号最多,medium,STATUS=待审核 | GROUP_BY_DEPT | COUNT_AGGREGATION
+267,sql,找出测试部中过期或待审核状态且有工单关联的账号,hard,DEPT=测试部 AND (STATUS=过期 OR STATUS=待审核) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+268,sql,按部门分组统计待审核状态的账号数,medium,STATUS=待审核 | GROUP_BY_DEPT | COUNT_AGGREGATION
+269,sql,生成各部门过期账号的对比报告,medium,STATUS=过期 | GROUP_BY_DEPT | COUNT_AGGREGATION
+270,splunk,排查lisiyuan在今天上午是否有日志清理行为,easy,TIME=今天上午 AND USER=lisiyuan AND ACTION=日志清理
+271,splunk,统计最近72小时各来源IP的敏感文件读取频率,medium,TIME=最近72小时 AND ACTION=敏感文件读取 | STATS_COUNT_BY_USER_IP
+272,sql,查看哪个部门的禁用账号最多,medium,STATUS=禁用 | GROUP_BY_DEPT | COUNT_AGGREGATION
+273,splunk,分析过去7天文件上传操作的时间分布规律,medium,TIME=过去7天 AND ACTION=文件上传 | STATS_COUNT_BY_USER_IP
+274,sql,分析所有部门中锁定账号的占比,medium,STATUS=锁定 | GROUP_BY_DEPT | COUNT_AGGREGATION
+275,splunk,拉取今天hux11的日志清理审计记录,easy,TIME=今天 AND USER=hux11 AND ACTION=日志清理
+276,splunk,关联堡垒机与4A工单记录，分析最近48小时账号创建操作的合规性,hard,TIME=最近48小时 AND (ACTION=账号创建 OR ACTION=文件上传) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+277,sql,查找工单号为T-789对应的所有账号,easy,TICKET_NO=T-789
+278,splunk,关联分析过去7天先执行敏感文件读取再执行账号创建的可疑行为链路,hard,TIME=过去7天 AND (ACTION=敏感文件读取 OR ACTION=账号创建) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+279,sql,列出所有T-123工单关联的账号,easy,TICKET_NO=T-123
+280,sql,统计每个部门当前处于过期状态的特权账号数,medium,STATUS=过期 | GROUP_BY_DEPT | COUNT_AGGREGATION
+281,splunk,统计上个月各用户执行敏感文件读取的次数分布,medium,TIME=上个月 AND ACTION=敏感文件读取 | STATS_COUNT_BY_USER_IP
+282,splunk,统计上周各来源IP的高危提权频率,medium,TIME=上周 AND ACTION=高危提权 | STATS_COUNT_BY_USER_IP
+283,sql,列出所有T-887工单关联的账号,easy,TICKET_NO=T-887
+284,sql,生成各部门锁定账号的对比报告,medium,STATUS=锁定 | GROUP_BY_DEPT | COUNT_AGGREGATION
+285,sql,按部门分组统计禁用状态的账号数,medium,STATUS=禁用 | GROUP_BY_DEPT | COUNT_AGGREGATION
+286,sql,生成各部门锁定账号的对比报告,medium,STATUS=锁定 | GROUP_BY_DEPT | COUNT_AGGREGATION
+287,sql,分析所有部门中锁定账号的占比,medium,STATUS=锁定 | GROUP_BY_DEPT | COUNT_AGGREGATION
+288,splunk,分析过去30天数据导出操作的时间分布规律,medium,TIME=过去30天 AND ACTION=数据导出 | STATS_COUNT_BY_USER_IP
+289,sql,查看产品部有哪些账号处于禁用状态,easy,DEPT=产品部 AND STATUS=禁用
+290,splunk,关联分析昨天到今天先执行账号创建再执行高危提权的可疑行为链路,hard,TIME=昨天到今天 AND (ACTION=账号创建 OR ACTION=高危提权) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+291,splunk,统计今天下午chenxb的权限变更次数,easy,TIME=今天下午 AND USER=chenxb AND ACTION=权限变更
+292,splunk,检查本周账号temp_dev是否执行过数据库查询,easy,TIME=本周 AND USER=temp_dev AND ACTION=数据库查询
+293,sql,查找工单号为T-890对应的所有账号,easy,TICKET_NO=T-890
+294,sql,生成各部门过期账号的对比报告,medium,STATUS=过期 | GROUP_BY_DEPT | COUNT_AGGREGATION
+295,splunk,找出本月执行文件上传后短时间内又执行权限变更的高危行为序列,hard,TIME=本月 AND (ACTION=文件上传 OR ACTION=权限变更) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+296,splunk,排查chenxb在昨天是否有高危提权行为,easy,TIME=昨天 AND USER=chenxb AND ACTION=高危提权
+297,sql,统计各部门禁用账号的数量分布,medium,STATUS=禁用 | GROUP_BY_DEPT | COUNT_AGGREGATION
+298,sql,查看哪个部门的正常账号最多,medium,STATUS=正常 | GROUP_BY_DEPT | COUNT_AGGREGATION
+299,splunk,找出本月执行日志清理超过5次的账号,medium,TIME=本月 AND ACTION=日志清理 | STATS_COUNT_BY_USER_IP
+300,splunk,统计昨晚lisiyuan的数据库查询次数,easy,TIME=昨晚 AND USER=lisiyuan AND ACTION=数据库查询
+301,splunk,统计本月各用户执行权限变更的次数分布,medium,TIME=本月 AND ACTION=权限变更 | STATS_COUNT_BY_USER_IP
+302,splunk,统计过去30天各用户执行日志清理的次数分布,medium,TIME=过去30天 AND ACTION=日志清理 | STATS_COUNT_BY_USER_IP
+303,sql,生成各部门正常账号的对比报告,medium,STATUS=正常 | GROUP_BY_DEPT | COUNT_AGGREGATION
+304,sql,统计各部门禁用账号的数量分布,medium,STATUS=禁用 | GROUP_BY_DEPT | COUNT_AGGREGATION
+305,splunk,查询昨晚ops_mgr执行的所有高危提权操作,easy,TIME=昨晚 AND USER=ops_mgr AND ACTION=高危提权
+306,sql,列出市场部目前正常的所有账号,easy,DEPT=市场部 AND STATUS=正常
+307,splunk,找出最近一周执行高危提权超过5次的账号,medium,TIME=最近一周 AND ACTION=高危提权 | STATS_COUNT_BY_USER_IP
+308,sql,查询工单T-7724涉及的账号清单,easy,TICKET_NO=T-7724
+309,splunk,排查outsorc_a在今天上午是否有数据导出行为,easy,TIME=今天上午 AND USER=outsorc_a AND ACTION=数据导出
+310,sql,查找工单号为T-890对应的所有账号,easy,TICKET_NO=T-890
+311,sql,查看法务部有哪些账号处于待审核状态,easy,DEPT=法务部 AND STATUS=待审核
+312,splunk,统计上个月各用户执行权限变更的次数分布,medium,TIME=上个月 AND ACTION=权限变更 | STATS_COUNT_BY_USER_IP
+313,splunk,检测过去7天账号whzx的高危提权行为是否与账号创建存在因果关联,hard,TIME=过去7天 AND (ACTION=高危提权 OR ACTION=账号创建) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+314,sql,统计各部门禁用账号的数量分布,medium,STATUS=禁用 | GROUP_BY_DEPT | COUNT_AGGREGATION
+315,sql,查询安全部中既锁定又执行过特定操作的所有账号,hard,DEPT=安全部 AND (STATUS=锁定 OR STATUS=正常) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+316,sql,查看哪个部门的禁用账号最多,medium,STATUS=禁用 | GROUP_BY_DEPT | COUNT_AGGREGATION
+317,sql,列出运维部目前待审核的所有账号,easy,DEPT=运维部 AND STATUS=待审核
+318,splunk,统计过去30天各来源IP的文件上传频率,medium,TIME=过去30天 AND ACTION=文件上传 | STATS_COUNT_BY_USER_IP
+319,splunk,统计本周zhangtt的文件上传次数,easy,TIME=本周 AND USER=zhangtt AND ACTION=文件上传
+320,sql,查找工单号为T-992对应的所有账号,easy,TICKET_NO=T-992
+321,splunk,找出上周执行数据导出超过5次的账号,medium,TIME=上周 AND ACTION=数据导出 | STATS_COUNT_BY_USER_IP
+322,sql,查询工单T-1205涉及的账号清单,easy,TICKET_NO=T-1205
+323,sql,查询外包组中既待审核又执行过特定操作的所有账号,hard,DEPT=外包组 AND (STATUS=待审核 OR STATUS=禁用) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+324,splunk,查询本周temp_dev执行的所有敏感文件读取操作,easy,TIME=本周 AND USER=temp_dev AND ACTION=敏感文件读取
+325,sql,查询人力资源部中待审核且关联过T-1012工单的所有特权账号,hard,DEPT=人力资源部 AND (STATUS=待审核 OR STATUS=禁用) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+326,splunk,分析本季度哪些IP频繁发起高危提权,medium,TIME=本季度 AND ACTION=高危提权 | STATS_COUNT_BY_USER_IP
+327,splunk,关联堡垒机与4A工单记录，分析本月系统配置修改操作的合规性,hard,TIME=本月 AND (ACTION=系统配置修改 OR ACTION=数据导出) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+328,sql,统计测试部过期账号关联的各类工单数量分布,hard,DEPT=测试部 AND (STATUS=过期 OR STATUS=锁定) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+329,sql,查询财务部中既待审核又执行过特定操作的所有账号,hard,DEPT=财务部 AND (STATUS=待审核 OR STATUS=正常) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+330,sql,统计法务部过期账号关联的各类工单数量分布,hard,DEPT=法务部 AND (STATUS=过期 OR STATUS=禁用) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+331,sql,生成各部门待审核账号的对比报告,medium,STATUS=待审核 | GROUP_BY_DEPT | COUNT_AGGREGATION
+332,sql,按部门分组统计待审核状态的账号数,medium,STATUS=待审核 | GROUP_BY_DEPT | COUNT_AGGREGATION
+333,sql,找出安全部中过期或待审核状态且有工单关联的账号,hard,DEPT=安全部 AND (STATUS=过期 OR STATUS=待审核) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+334,splunk,检查上午账号temp_dev是否执行过敏感文件读取,easy,TIME=上午 AND USER=temp_dev AND ACTION=敏感文件读取
+335,splunk,检查上午账号whzx是否执行过数据库查询,easy,TIME=上午 AND USER=whzx AND ACTION=数据库查询
+336,sql,查看运维部有哪些账号处于禁用状态,easy,DEPT=运维部 AND STATUS=禁用
+337,splunk,统计上个月各用户执行数据库查询的次数分布,medium,TIME=上个月 AND ACTION=数据库查询 | STATS_COUNT_BY_USER_IP
+338,sql,统计人力资源部禁用账号的数量,easy,DEPT=人力资源部 AND STATUS=禁用
+339,splunk,结合工单表，查出上周无特批工单却在堡垒机执行敏感文件读取的人员,hard,TIME=上周 AND (ACTION=敏感文件读取 OR ACTION=系统配置修改) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+340,sql,分析所有部门中锁定账号的占比,medium,STATUS=锁定 | GROUP_BY_DEPT | COUNT_AGGREGATION
+341,splunk,检测最近一周账号chenxb的文件上传行为是否与数据库查询存在因果关联,hard,TIME=最近一周 AND (ACTION=文件上传 OR ACTION=数据库查询) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+342,splunk,关联堡垒机与4A工单记录，分析最近一周敏感文件读取操作的合规性,hard,TIME=最近一周 AND (ACTION=敏感文件读取 OR ACTION=系统配置修改) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+343,splunk,查询今天ops_mgr执行的所有文件上传操作,easy,TIME=今天 AND USER=ops_mgr AND ACTION=文件上传
+344,sql,统计市场部正常账号的数量,easy,DEPT=市场部 AND STATUS=正常
+345,sql,查询测试部中既过期又执行过特定操作的所有账号,hard,DEPT=测试部 AND (STATUS=过期 OR STATUS=锁定) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+346,sql,分析运维部过期账号与T-992类工单的关联模式,hard,DEPT=运维部 AND (STATUS=锁定 OR STATUS=正常) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+347,sql,查询测试部中既正常又执行过特定操作的所有账号,hard,DEPT=测试部 AND (STATUS=正常 OR STATUS=锁定) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+348,splunk,分析过去30天账号创建操作的时间分布规律,medium,TIME=过去30天 AND ACTION=账号创建 | STATS_COUNT_BY_USER_IP
+349,splunk,查询昨天hux11执行的所有日志清理操作,easy,TIME=昨天 AND USER=hux11 AND ACTION=日志清理
+350,splunk,检查今天上午账号zhaol是否执行过数据库查询,easy,TIME=今天上午 AND USER=zhaol AND ACTION=数据库查询
+351,splunk,检查最近一周账号outsorc_b是否执行过高危提权,easy,TIME=最近一周 AND USER=outsorc_b AND ACTION=高危提权
+352,sql,列出所有T-1012工单关联的账号,easy,TICKET_NO=T-1012
+353,sql,查看运维部有哪些账号处于正常状态,easy,DEPT=运维部 AND STATUS=正常
+354,splunk,拉取最近一周chenxb的数据库查询审计记录,easy,TIME=最近一周 AND USER=chenxb AND ACTION=数据库查询
+355,sql,查看哪个部门的正常账号最多,medium,STATUS=正常 | GROUP_BY_DEPT | COUNT_AGGREGATION
+356,sql,查询法务部中既禁用又执行过特定操作的所有账号,hard,DEPT=法务部 AND (STATUS=禁用 OR STATUS=过期) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+357,splunk,结合工单表，查出最近3天无特批工单却在堡垒机执行账号创建的人员,hard,TIME=最近3天 AND (ACTION=账号创建 OR ACTION=敏感文件读取) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+358,sql,检查人力资源部是否存在过期状态的账号,easy,DEPT=人力资源部 AND STATUS=过期
+359,splunk,找出本月执行数据库查询后短时间内又执行文件上传的高危行为序列,hard,TIME=本月 AND (ACTION=数据库查询 OR ACTION=文件上传) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+360,sql,查找工单号为T-890对应的所有账号,easy,TICKET_NO=T-890
+361,splunk,统计过去30天各用户执行系统配置修改的次数分布,medium,TIME=过去30天 AND ACTION=系统配置修改 | STATS_COUNT_BY_USER_IP
+362,sql,列出所有T-6613工单关联的账号,easy,TICKET_NO=T-6613
+363,sql,找出安全部中正常或锁定状态且有工单关联的账号,hard,DEPT=安全部 AND (STATUS=正常 OR STATUS=锁定) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+364,splunk,分析最近72小时哪些IP频繁发起数据库查询,medium,TIME=最近72小时 AND ACTION=数据库查询 | STATS_COUNT_BY_USER_IP
+365,sql,查询运维部中正常且关联过T-6613工单的所有特权账号,hard,DEPT=运维部 AND (STATUS=正常 OR STATUS=过期) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+366,sql,分析研发部过期账号与T-3310类工单的关联模式,hard,DEPT=研发部 AND (STATUS=禁用 OR STATUS=锁定) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+367,splunk,拉取今天zhaol的网络扫描审计记录,easy,TIME=今天 AND USER=zhaol AND ACTION=网络扫描
+368,splunk,关联堡垒机与4A工单记录，分析最近一周敏感文件读取操作的合规性,hard,TIME=最近一周 AND (ACTION=敏感文件读取 OR ACTION=数据库查询) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+369,sql,按部门分组统计正常状态的账号数,medium,STATUS=正常 | GROUP_BY_DEPT | COUNT_AGGREGATION
+370,splunk,分析最近3天在非工作时间执行高危提权且IP来源异常的用户,hard,TIME=最近3天 AND (ACTION=高危提权 OR ACTION=网络扫描) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+371,sql,查询工单T-789涉及的账号清单,easy,TICKET_NO=T-789
+372,sql,按部门分组统计正常状态的账号数,medium,STATUS=正常 | GROUP_BY_DEPT | COUNT_AGGREGATION
+373,sql,生成各部门禁用账号的对比报告,medium,STATUS=禁用 | GROUP_BY_DEPT | COUNT_AGGREGATION
+374,sql,查看哪个部门的锁定账号最多,medium,STATUS=锁定 | GROUP_BY_DEPT | COUNT_AGGREGATION
+375,sql,分析所有部门中禁用账号的占比,medium,STATUS=禁用 | GROUP_BY_DEPT | COUNT_AGGREGATION
+376,sql,查询工单T-123涉及的账号清单,easy,TICKET_NO=T-123
+377,splunk,统计最近48小时各用户执行系统配置修改的次数分布,medium,TIME=最近48小时 AND ACTION=系统配置修改 | STATS_COUNT_BY_USER_IP
+378,splunk,拉取今天lisiyuan的文件上传审计记录,easy,TIME=今天 AND USER=lisiyuan AND ACTION=文件上传
+379,splunk,统计过去30天各用户执行网络扫描的次数分布,medium,TIME=过去30天 AND ACTION=网络扫描 | STATS_COUNT_BY_USER_IP
+380,splunk,找出过去7天执行文件上传后短时间内又执行网络扫描的高危行为序列,hard,TIME=过去7天 AND (ACTION=文件上传 OR ACTION=网络扫描) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+381,splunk,找出过去30天执行高危提权超过5次的账号,medium,TIME=过去30天 AND ACTION=高危提权 | STATS_COUNT_BY_USER_IP
+382,sql,分析外包组过期账号与T-890类工单的关联模式,hard,DEPT=外包组 AND (STATUS=禁用 OR STATUS=锁定) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+383,splunk,按用户分组统计最近一周的系统配置修改次数,medium,TIME=最近一周 AND ACTION=系统配置修改 | STATS_COUNT_BY_USER_IP
+384,splunk,检查最近3天账号zhaol是否执行过权限变更,easy,TIME=最近3天 AND USER=zhaol AND ACTION=权限变更
+385,splunk,统计上个月各来源IP的敏感文件读取频率,medium,TIME=上个月 AND ACTION=敏感文件读取 | STATS_COUNT_BY_USER_IP
+386,sql,生成各部门待审核账号的对比报告,medium,STATUS=待审核 | GROUP_BY_DEPT | COUNT_AGGREGATION
+387,sql,查询测试部中既锁定又执行过特定操作的所有账号,hard,DEPT=测试部 AND (STATUS=锁定 OR STATUS=过期) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+388,sql,查询工单T-7724涉及的账号清单,easy,TICKET_NO=T-7724
+389,sql,按部门分组统计正常状态的账号数,medium,STATUS=正常 | GROUP_BY_DEPT | COUNT_AGGREGATION
+390,sql,找出人力资源部中禁用或待审核状态且有工单关联的账号,hard,DEPT=人力资源部 AND (STATUS=禁用 OR STATUS=待审核) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+391,splunk,分析最近48小时哪些IP频繁发起文件上传,medium,TIME=最近48小时 AND ACTION=文件上传 | STATS_COUNT_BY_USER_IP
+392,sql,查询人力资源部中既过期又执行过特定操作的所有账号,hard,DEPT=人力资源部 AND (STATUS=过期 OR STATUS=正常) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+393,splunk,分析昨天到今天在非工作时间执行系统配置修改且IP来源异常的用户,hard,TIME=昨天到今天 AND (ACTION=系统配置修改 OR ACTION=数据导出) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+394,sql,生成各部门禁用账号的对比报告,medium,STATUS=禁用 | GROUP_BY_DEPT | COUNT_AGGREGATION
+395,sql,查询市场部中既正常又执行过特定操作的所有账号,hard,DEPT=市场部 AND (STATUS=正常 OR STATUS=锁定) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+396,sql,查询安全部中既正常又执行过特定操作的所有账号,hard,DEPT=安全部 AND (STATUS=正常 OR STATUS=待审核) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+397,sql,查询财务部所有禁用状态的账号,easy,DEPT=财务部 AND STATUS=禁用
+398,splunk,分析过去7天哪些IP频繁发起系统配置修改,medium,TIME=过去7天 AND ACTION=系统配置修改 | STATS_COUNT_BY_USER_IP
+399,sql,按部门分组统计待审核状态的账号数,medium,STATUS=待审核 | GROUP_BY_DEPT | COUNT_AGGREGATION
+400,sql,统计市场部待审核账号的数量,easy,DEPT=市场部 AND STATUS=待审核
+401,splunk,排查ops_mgr在昨晚是否有高危提权行为,easy,TIME=昨晚 AND USER=ops_mgr AND ACTION=高危提权
+402,sql,查看哪个部门的禁用账号最多,medium,STATUS=禁用 | GROUP_BY_DEPT | COUNT_AGGREGATION
+403,sql,分析所有部门中正常账号的占比,medium,STATUS=正常 | GROUP_BY_DEPT | COUNT_AGGREGATION
+404,sql,分析研发部过期账号与T-992类工单的关联模式,hard,DEPT=研发部 AND (STATUS=锁定 OR STATUS=过期) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+405,splunk,找出过去7天执行日志清理超过5次的账号,medium,TIME=过去7天 AND ACTION=日志清理 | STATS_COUNT_BY_USER_IP
+406,sql,查看哪个部门的锁定账号最多,medium,STATUS=锁定 | GROUP_BY_DEPT | COUNT_AGGREGATION
+407,splunk,统计最近24小时各用户执行数据导出的次数分布,medium,TIME=最近24小时 AND ACTION=数据导出 | STATS_COUNT_BY_USER_IP
+408,splunk,关联堡垒机与4A工单记录，分析上周权限变更操作的合规性,hard,TIME=上周 AND (ACTION=权限变更 OR ACTION=文件上传) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+409,splunk,找出过去7天执行权限变更后短时间内又执行日志清理的高危行为序列,hard,TIME=过去7天 AND (ACTION=权限变更 OR ACTION=日志清理) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+410,splunk,分析过去30天数据库查询操作的时间分布规律,medium,TIME=过去30天 AND ACTION=数据库查询 | STATS_COUNT_BY_USER_IP
+411,splunk,结合工单表，查出最近48小时无特批工单却在堡垒机执行敏感文件读取的人员,hard,TIME=最近48小时 AND (ACTION=敏感文件读取 OR ACTION=账号创建) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+412,sql,查看哪个部门的正常账号最多,medium,STATUS=正常 | GROUP_BY_DEPT | COUNT_AGGREGATION
+413,splunk,检测最近48小时账号liuj的系统配置修改行为是否与数据导出存在因果关联,hard,TIME=最近48小时 AND (ACTION=系统配置修改 OR ACTION=数据导出) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+414,sql,查询市场部中既过期又执行过特定操作的所有账号,hard,DEPT=市场部 AND (STATUS=过期 OR STATUS=待审核) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+415,sql,统计市场部待审核账号关联的各类工单数量分布,hard,DEPT=市场部 AND (STATUS=待审核 OR STATUS=正常) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+416,splunk,检查昨晚账号lisiyuan是否执行过账号创建,easy,TIME=昨晚 AND USER=lisiyuan AND ACTION=账号创建
+417,sql,查询产品部中锁定且关联过T-1012工单的所有特权账号,hard,DEPT=产品部 AND (STATUS=锁定 OR STATUS=待审核) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+418,sql,查询运维部中既锁定又执行过特定操作的所有账号,hard,DEPT=运维部 AND (STATUS=锁定 OR STATUS=禁用) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+419,splunk,分析最近48小时敏感文件读取操作的时间分布规律,medium,TIME=最近48小时 AND ACTION=敏感文件读取 | STATS_COUNT_BY_USER_IP
+420,sql,统计各部门正常账号的数量分布,medium,STATUS=正常 | GROUP_BY_DEPT | COUNT_AGGREGATION
+421,splunk,分析本月哪些IP频繁发起权限变更,medium,TIME=本月 AND ACTION=权限变更 | STATS_COUNT_BY_USER_IP
+422,sql,查看哪个部门的待审核账号最多,medium,STATUS=待审核 | GROUP_BY_DEPT | COUNT_AGGREGATION
+423,splunk,拉取昨天sec_analyst的日志清理审计记录,easy,TIME=昨天 AND USER=sec_analyst AND ACTION=日志清理
+424,splunk,排查outsorc_a在今天上午是否有网络扫描行为,easy,TIME=今天上午 AND USER=outsorc_a AND ACTION=网络扫描
+425,sql,生成各部门过期账号的对比报告,medium,STATUS=过期 | GROUP_BY_DEPT | COUNT_AGGREGATION
+426,splunk,统计最近24小时各来源IP的文件上传频率,medium,TIME=最近24小时 AND ACTION=文件上传 | STATS_COUNT_BY_USER_IP
+427,sql,查询安全部所有过期状态的账号,easy,DEPT=安全部 AND STATUS=过期
+428,splunk,检测昨天到今天账号wangwei的数据导出行为是否与权限变更存在因果关联,hard,TIME=昨天到今天 AND (ACTION=数据导出 OR ACTION=权限变更) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+429,sql,检查外包组是否存在禁用状态的账号,easy,DEPT=外包组 AND STATUS=禁用
+430,sql,查询财务部所有待审核状态的账号,easy,DEPT=财务部 AND STATUS=待审核
+431,sql,分析所有部门中禁用账号的占比,medium,STATUS=禁用 | GROUP_BY_DEPT | COUNT_AGGREGATION
+432,splunk,按用户分组统计本季度的数据导出次数,medium,TIME=本季度 AND ACTION=数据导出 | STATS_COUNT_BY_USER_IP
+433,sql,查询工单T-123涉及的账号清单,easy,TICKET_NO=T-123
+434,splunk,排查liuj在本周是否有敏感文件读取行为,easy,TIME=本周 AND USER=liuj AND ACTION=敏感文件读取
+435,splunk,关联分析最近24小时先执行数据导出再执行数据库查询的可疑行为链路,hard,TIME=最近24小时 AND (ACTION=数据导出 OR ACTION=数据库查询) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+436,splunk,查询今天whzx执行的所有日志清理操作,easy,TIME=今天 AND USER=whzx AND ACTION=日志清理
+437,sql,查询工单T-789涉及的账号清单,easy,TICKET_NO=T-789
+438,splunk,找出最近一周执行敏感文件读取后短时间内又执行数据导出的高危行为序列,hard,TIME=最近一周 AND (ACTION=敏感文件读取 OR ACTION=数据导出) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+439,sql,分析所有部门中正常账号的占比,medium,STATUS=正常 | GROUP_BY_DEPT | COUNT_AGGREGATION
+440,splunk,统计昨晚outsorc_a的数据导出次数,easy,TIME=昨晚 AND USER=outsorc_a AND ACTION=数据导出
+441,sql,查看哪个部门的正常账号最多,medium,STATUS=正常 | GROUP_BY_DEPT | COUNT_AGGREGATION
+442,splunk,找出上周执行文件上传超过5次的账号,medium,TIME=上周 AND ACTION=文件上传 | STATS_COUNT_BY_USER_IP
+443,sql,查询研发部所有锁定状态的账号,easy,DEPT=研发部 AND STATUS=锁定
+444,splunk,检测上周账号hux11的系统配置修改行为是否与账号创建存在因果关联,hard,TIME=上周 AND (ACTION=系统配置修改 OR ACTION=账号创建) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+445,sql,统计财务部待审核账号关联的各类工单数量分布,hard,DEPT=财务部 AND (STATUS=待审核 OR STATUS=正常) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+446,splunk,找出最近3天执行系统配置修改后短时间内又执行权限变更的高危行为序列,hard,TIME=最近3天 AND (ACTION=系统配置修改 OR ACTION=权限变更) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+447,splunk,统计最近3天sec_analyst的权限变更次数,easy,TIME=最近3天 AND USER=sec_analyst AND ACTION=权限变更
+448,splunk,检测本月账号chenxb的数据库查询行为是否与敏感文件读取存在因果关联,hard,TIME=本月 AND (ACTION=数据库查询 OR ACTION=敏感文件读取) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+449,sql,找出人力资源部中过期或禁用状态且有工单关联的账号,hard,DEPT=人力资源部 AND (STATUS=过期 OR STATUS=禁用) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+450,sql,找出外包组中锁定或待审核状态且有工单关联的账号,hard,DEPT=外包组 AND (STATUS=锁定 OR STATUS=待审核) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+451,splunk,分析本季度权限变更操作的时间分布规律,medium,TIME=本季度 AND ACTION=权限变更 | STATS_COUNT_BY_USER_IP
+452,sql,查看哪个部门的锁定账号最多,medium,STATUS=锁定 | GROUP_BY_DEPT | COUNT_AGGREGATION
+453,splunk,统计最近24小时各来源IP的敏感文件读取频率,medium,TIME=最近24小时 AND ACTION=敏感文件读取 | STATS_COUNT_BY_USER_IP
+454,splunk,统计本季度各用户执行敏感文件读取的次数分布,medium,TIME=本季度 AND ACTION=敏感文件读取 | STATS_COUNT_BY_USER_IP
+455,sql,找出外包组中待审核或正常状态且有工单关联的账号,hard,DEPT=外包组 AND (STATUS=待审核 OR STATUS=正常) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+456,splunk,按用户分组统计最近72小时的账号创建次数,medium,TIME=最近72小时 AND ACTION=账号创建 | STATS_COUNT_BY_USER_IP
+457,sql,分析研发部过期账号与T-992类工单的关联模式,hard,DEPT=研发部 AND (STATUS=过期 OR STATUS=禁用) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+458,sql,统计各部门禁用账号的数量分布,medium,STATUS=禁用 | GROUP_BY_DEPT | COUNT_AGGREGATION
+459,splunk,统计上周各用户执行文件上传的次数分布,medium,TIME=上周 AND ACTION=文件上传 | STATS_COUNT_BY_USER_IP
+460,sql,查看哪个部门的锁定账号最多,medium,STATUS=锁定 | GROUP_BY_DEPT | COUNT_AGGREGATION
+461,sql,统计每个部门当前处于禁用状态的特权账号数,medium,STATUS=禁用 | GROUP_BY_DEPT | COUNT_AGGREGATION
+462,splunk,查询昨天lisiyuan执行的所有数据导出操作,easy,TIME=昨天 AND USER=lisiyuan AND ACTION=数据导出
+463,sql,分析人力资源部过期账号与T-887类工单的关联模式,hard,DEPT=人力资源部 AND (STATUS=待审核 OR STATUS=禁用) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+464,sql,生成各部门锁定账号的对比报告,medium,STATUS=锁定 | GROUP_BY_DEPT | COUNT_AGGREGATION
+465,splunk,统计最近48小时各来源IP的高危提权频率,medium,TIME=最近48小时 AND ACTION=高危提权 | STATS_COUNT_BY_USER_IP
+466,sql,查看市场部有哪些账号处于正常状态,easy,DEPT=市场部 AND STATUS=正常
+467,splunk,关联堡垒机与4A工单记录，分析过去7天高危提权操作的合规性,hard,TIME=过去7天 AND (ACTION=高危提权 OR ACTION=数据库查询) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+468,splunk,统计最近48小时各用户执行网络扫描的次数分布,medium,TIME=最近48小时 AND ACTION=网络扫描 | STATS_COUNT_BY_USER_IP
+469,splunk,检测上周账号zhaol的权限变更行为是否与数据库查询存在因果关联,hard,TIME=上周 AND (ACTION=权限变更 OR ACTION=数据库查询) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+470,sql,查询市场部中锁定且关联过T-5502工单的所有特权账号,hard,DEPT=市场部 AND (STATUS=锁定 OR STATUS=禁用) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+471,sql,生成各部门正常账号的对比报告,medium,STATUS=正常 | GROUP_BY_DEPT | COUNT_AGGREGATION
+472,sql,统计每个部门当前处于正常状态的特权账号数,medium,STATUS=正常 | GROUP_BY_DEPT | COUNT_AGGREGATION
+473,sql,统计每个部门当前处于过期状态的特权账号数,medium,STATUS=过期 | GROUP_BY_DEPT | COUNT_AGGREGATION
+474,splunk,按用户分组统计上周的敏感文件读取次数,medium,TIME=上周 AND ACTION=敏感文件读取 | STATS_COUNT_BY_USER_IP
+475,sql,查询工单T-3310涉及的账号清单,easy,TICKET_NO=T-3310
+476,splunk,排查zhangtt在最近24小时是否有文件上传行为,easy,TIME=最近24小时 AND USER=zhangtt AND ACTION=文件上传
+477,sql,查询安全部所有禁用状态的账号,easy,DEPT=安全部 AND STATUS=禁用
+478,sql,查看研发部有哪些账号处于待审核状态,easy,DEPT=研发部 AND STATUS=待审核
+479,splunk,按用户分组统计上个月的高危提权次数,medium,TIME=上个月 AND ACTION=高危提权 | STATS_COUNT_BY_USER_IP
+480,splunk,统计最近72小时各来源IP的网络扫描频率,medium,TIME=最近72小时 AND ACTION=网络扫描 | STATS_COUNT_BY_USER_IP
+481,splunk,拉取今天下午ops_mgr的敏感文件读取审计记录,easy,TIME=今天下午 AND USER=ops_mgr AND ACTION=敏感文件读取
+482,splunk,查询本周outsorc_a执行的所有系统配置修改操作,easy,TIME=本周 AND USER=outsorc_a AND ACTION=系统配置修改
+483,splunk,拉取本周sec_analyst的高危提权审计记录,easy,TIME=本周 AND USER=sec_analyst AND ACTION=高危提权
+484,splunk,检测最近48小时账号wangwei的网络扫描行为是否与日志清理存在因果关联,hard,TIME=最近48小时 AND (ACTION=网络扫描 OR ACTION=日志清理) | JOIN_WITH_TICKETS | COMPLEX_CORRELATION
+485,sql,查找工单号为T-6613对应的所有账号,easy,TICKET_NO=T-6613
+486,splunk,查询最近24小时dba_user执行的所有数据库查询操作,easy,TIME=最近24小时 AND USER=dba_user AND ACTION=数据库查询
+487,sql,列出研发部目前正常的所有账号,easy,DEPT=研发部 AND STATUS=正常
+488,sql,分析研发部过期账号与T-456类工单的关联模式,hard,DEPT=研发部 AND (STATUS=正常 OR STATUS=待审核) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+489,sql,找出外包组中过期或待审核状态且有工单关联的账号,hard,DEPT=外包组 AND (STATUS=过期 OR STATUS=待审核) | JOIN_WITH_ACTIONS | COMPLEX_FILTERS
+490,sql,分析所有部门中锁定账号的占比,medium,STATUS=锁定 | GROUP_BY_DEPT | COUNT_AGGREGATION
+491,splunk,统计今天上午chenxb的数据库查询次数,easy,TIME=今天上午 AND USER=chenxb AND ACTION=数据库查询
+492,sql,按部门分组统计禁用状态的账号数,medium,STATUS=禁用 | GROUP_BY_DEPT | COUNT_AGGREGATION
+493,splunk,拉取昨天dba_user的敏感文件读取审计记录,easy,TIME=昨天 AND USER=dba_user AND ACTION=敏感文件读取
+494,splunk,统计本月各用户执行网络扫描的次数分布,medium,TIME=本月 AND ACTION=网络扫描 | STATS_COUNT_BY_USER_IP
+495,splunk,统计上周各用户执行权限变更的次数分布,medium,TIME=上周 AND ACTION=权限变更 | STATS_COUNT_BY_USER_IP
+496,splunk,分析最近48小时数据导出操作的时间分布规律,medium,TIME=最近48小时 AND ACTION=数据导出 | STATS_COUNT_BY_USER_IP
+497,sql,统计各部门锁定账号的数量分布,medium,STATUS=锁定 | GROUP_BY_DEPT | COUNT_AGGREGATION
+498,splunk,查询今天上午zhangtt执行的所有权限变更操作,easy,TIME=今天上午 AND USER=zhangtt AND ACTION=权限变更
+499,splunk,拉取本周zhangtt的系统配置修改审计记录,easy,TIME=本周 AND USER=zhangtt AND ACTION=系统配置修改
+500,sql,查看哪个部门的待审核账号最多,medium,STATUS=待审核 | GROUP_BY_DEPT | COUNT_AGGREGATION

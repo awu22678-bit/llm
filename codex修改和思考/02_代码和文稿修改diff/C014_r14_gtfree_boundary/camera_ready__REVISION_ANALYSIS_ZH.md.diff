@@ -1,0 +1,26 @@
+--- a/camera_ready/REVISION_ANALYSIS_ZH.md
++++ b/camera_ready/REVISION_ANALYSIS_ZH.md
+@@ -54,7 +54,7 @@
+ 
+ 判断：成立，而且代码审计发现问题比评论更严重。检索实际是 keyword Top-1 加 character-bigram cosine fallback；45 个 hard SQL 样本的成功依赖 GT 触发修复。
+ 
+-措施：主表改报无后续 GT 修复的 t=0 通过率 91.0%，hard 70.0%；schema-only 对应为 78.8% overall，压力集为 85.3%。严格审计另报 final repair-assisted 79.4%/100%，并发现 Full 首轮有 63 个 overall-valid 但 SQLite-oracle-false；500/500 只作为被排除的历史值解释，不再是贡献。压力集使用同两类 schema，不构成公开或 schema-disjoint benchmark。
++措施：主表改报无后续 GT 修复的 t=0 通过率 91.0%，hard 70.0%；schema-only 对应为 78.8% overall，压力集为 85.3%。严格审计另报 final repair-assisted 79.4%/100%，并发现 Full 首轮有 63 个 overall-valid 但 SQLite-oracle-false；500/500 只作为被排除的历史值解释，不再是贡献。进一步加入无 GT、无 API 的规则重放边界检查：schema-only 为 350/496（70.6%），Full 为 353/455（77.6%），压力集为 46/64（71.9%）；这不是新生成或独立 benchmark，但明确表明历史 100% 不能解释为无真值 RAG 结果。压力集使用同两类 schema，不构成公开或 schema-disjoint benchmark。
+ 
+ 后续必要实验：按 schema 隔离训练/开发/测试；冻结测试集后再开发 prompt；生成与修复阶段禁止读取 GT；分别报告 syntax、execution 和 denotation accuracy；发布全部输入输出。
+ 
+@@ -74,11 +74,11 @@
+ 
+ ## 四、工程自验证结果
+ 
+-- 完整测试：42/42 通过（2026-09-09 复核；新增候选范围接口、冻结路径回放和严格 Text-to-SPL 指标测试）。
++- 完整测试：44/44 通过（2026-09-09 复核；新增候选范围接口、冻结路径回放、严格 Text-to-SPL 指标、无 GT 重放边界和文稿绑定测试）。
+ - 主 canonical run：manifest 和所有 payload SHA-256 通过。
+ - 候选范围因子 run：`r13-factorial-full-20260909T1300`，完整闭包分数表 2,905/2,905 覆盖，manifest 通过。
+-- Text-to-SPL 严格审计 run：`r14-strict-audit-20260909T1330`，manifest 通过，重复 run ID 被拒绝且原 manifest 不变。
+-- LaTeX：16 页，编译成功，无 overfull、fatal、undefined-control 或 unresolved-reference 命中。
++- Text-to-SPL 严格审计 run：`r14-strict-audit-20260909T1330`，manifest 通过，重复 run ID 被拒绝且原 manifest 不变；无 GT/无 API 重放 run：`r14-strict-audit-gtfree-20260909T1430`，manifest 通过。
++- LaTeX：历史 C009 PDF 为 16 页且通过既有视觉审计；当前 R13/R14 集成源在本机达到 17 页 XDV，但离线 TeX 缓存缺少 `cmmi5.pfb`，尚未产生可替换 PDF，不能把当前源称为已完成最终编译。
+ - PDF 文本核对：不存在 0.96、未解析 ?? 或 DARPA schema 表。
+ - 视觉核对：主结果、置换、试点、复现映射、逐 campaign 和 Text-to-SPL 表均在页面边界内。
+ - 遗留完整性：基线文件中只有两份已批准的 4.4 源代码和主论文源文件发生变化；测试产生的 pycache 已按基线字节恢复。

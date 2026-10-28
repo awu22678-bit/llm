@@ -1,0 +1,2 @@
+﻿System,Precision,Recall,F1,TP,FP,FN,Time_ms,Note
+Captain-SinglePath,0.92,0.92,0.92,92,8,8,101.28,"I_causal + hub-penalty shortest path, no LLM"

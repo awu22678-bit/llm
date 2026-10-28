@@ -1,0 +1,11 @@
+Campaign_ID,Mode,FP,FN,TP,H_sem_throat,Path_Retained,Recall,Precision,F1
+C_21,w/ RAG,0,0,5,0.88,True,1.0,1.0,1.0
+C_22,w/ RAG,0,0,5,1.0,True,1.0,1.0,1.0
+C_23,w/ RAG,0,0,5,1.0,True,1.0,1.0,1.0
+C_24,w/ RAG,0,0,5,0.88,True,1.0,1.0,1.0
+C_25,w/ RAG,0,0,5,0.88,True,1.0,1.0,1.0
+C_21,w/o RAG,2,2,3,0.12,False,0.6,0.6,0.6
+C_22,w/o RAG,2,2,3,1.0,False,0.6,0.6,0.6
+C_23,w/o RAG,2,2,3,0.0,False,0.6,0.6,0.6
+C_24,w/o RAG,2,2,3,1.0,False,0.6,0.6,0.6
+C_25,w/o RAG,2,2,3,0.12,False,0.6,0.6,0.6

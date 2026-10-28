@@ -1,0 +1,2 @@
+﻿Oracle_Type,Precision,Recall,F1,TP,FP,FN,Campaigns,Note
+Heuristic_Leaf_Full_API,0.78,0.78,0.78,78,22,22,20,chain_start=heuristic; semantic scores from 4.3/llm_trace_cache.json (real API)

@@ -1,0 +1,17 @@
+--- a/camera_ready/tests/test_label_free_prediction.py
++++ b/camera_ready/tests/test_label_free_prediction.py
+@@ -114,7 +114,13 @@
+ 
+     def test_offline_score_miss_fails_without_network_fallback(self) -> None:
+         graph, candidates, scores = _fixture()
+-        scores.pop(next(iter(scores)))
++        # Remove a score for an edge that survives the alert-relative window.
++        # Popping an arbitrary set element made this regression test flaky when
++        # the hash seed selected the already-filtered ``old -> t`` edge.
++        missing_fingerprint = semantic_fingerprint_key(
++            graph.nodes["s"], graph.nodes["good"], x_comp_hash(True)
++        )
++        scores.pop(missing_fingerprint)
+         with self.assertRaises(MissingSemanticScoresError):
+             predict_single_path(
+                 graph,

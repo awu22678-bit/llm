@@ -1,0 +1,2 @@
+﻿System,Oracle,Precision,Recall,F1,TP,FP,FN,Time_ms,Note
+Captain-SinglePath-UEBA-1hop,UEBA_1hop,1.0,0.2,0.3333,20,0,80,93.57,same oracle as results_oracle_ueba_1hop_api.csv; no LLM

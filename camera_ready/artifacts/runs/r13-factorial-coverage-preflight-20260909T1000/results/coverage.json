@@ -1,0 +1,712 @@
+{
+  "cache_sizes": {
+    "current_score_table_entries": 2506,
+    "legacy_entries": 19379,
+    "legacy_fp_entries": 19379
+  },
+  "campaigns": [
+    {
+      "alert_node": "c00_v6",
+      "campaign_id": 0,
+      "causal_drop": 0,
+      "scopes": {
+        "C_E": {
+          "edges": 169,
+          "fingerprints": 149,
+          "missing_current": 18,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        },
+        "C_I": {
+          "edges": 150,
+          "fingerprints": 131,
+          "missing_current": 0,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        },
+        "C_W": {
+          "edges": 150,
+          "fingerprints": 131,
+          "missing_current": 0,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        }
+      },
+      "truth_edges": 5,
+      "window_drop": 19
+    },
+    {
+      "alert_node": "c01_v6",
+      "campaign_id": 1,
+      "causal_drop": 0,
+      "scopes": {
+        "C_E": {
+          "edges": 169,
+          "fingerprints": 150,
+          "missing_current": 10,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        },
+        "C_I": {
+          "edges": 157,
+          "fingerprints": 140,
+          "missing_current": 0,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        },
+        "C_W": {
+          "edges": 157,
+          "fingerprints": 140,
+          "missing_current": 0,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        }
+      },
+      "truth_edges": 5,
+      "window_drop": 12
+    },
+    {
+      "alert_node": "c02_v6",
+      "campaign_id": 2,
+      "causal_drop": 0,
+      "scopes": {
+        "C_E": {
+          "edges": 169,
+          "fingerprints": 157,
+          "missing_current": 16,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        },
+        "C_I": {
+          "edges": 153,
+          "fingerprints": 141,
+          "missing_current": 0,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        },
+        "C_W": {
+          "edges": 153,
+          "fingerprints": 141,
+          "missing_current": 0,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        }
+      },
+      "truth_edges": 5,
+      "window_drop": 16
+    },
+    {
+      "alert_node": "c03_v6",
+      "campaign_id": 3,
+      "causal_drop": 0,
+      "scopes": {
+        "C_E": {
+          "edges": 169,
+          "fingerprints": 147,
+          "missing_current": 20,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        },
+        "C_I": {
+          "edges": 148,
+          "fingerprints": 127,
+          "missing_current": 0,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        },
+        "C_W": {
+          "edges": 148,
+          "fingerprints": 127,
+          "missing_current": 0,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        }
+      },
+      "truth_edges": 5,
+      "window_drop": 21
+    },
+    {
+      "alert_node": "c04_v6",
+      "campaign_id": 4,
+      "causal_drop": 0,
+      "scopes": {
+        "C_E": {
+          "edges": 169,
+          "fingerprints": 152,
+          "missing_current": 24,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        },
+        "C_I": {
+          "edges": 141,
+          "fingerprints": 128,
+          "missing_current": 0,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        },
+        "C_W": {
+          "edges": 141,
+          "fingerprints": 128,
+          "missing_current": 0,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        }
+      },
+      "truth_edges": 5,
+      "window_drop": 28
+    },
+    {
+      "alert_node": "c05_v6",
+      "campaign_id": 5,
+      "causal_drop": 0,
+      "scopes": {
+        "C_E": {
+          "edges": 169,
+          "fingerprints": 152,
+          "missing_current": 19,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        },
+        "C_I": {
+          "edges": 148,
+          "fingerprints": 133,
+          "missing_current": 0,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        },
+        "C_W": {
+          "edges": 148,
+          "fingerprints": 133,
+          "missing_current": 0,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        }
+      },
+      "truth_edges": 5,
+      "window_drop": 21
+    },
+    {
+      "alert_node": "c06_v6",
+      "campaign_id": 6,
+      "causal_drop": 0,
+      "scopes": {
+        "C_E": {
+          "edges": 161,
+          "fingerprints": 145,
+          "missing_current": 21,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        },
+        "C_I": {
+          "edges": 137,
+          "fingerprints": 124,
+          "missing_current": 0,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        },
+        "C_W": {
+          "edges": 137,
+          "fingerprints": 124,
+          "missing_current": 0,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        }
+      },
+      "truth_edges": 5,
+      "window_drop": 24
+    },
+    {
+      "alert_node": "c07_v6",
+      "campaign_id": 7,
+      "causal_drop": 0,
+      "scopes": {
+        "C_E": {
+          "edges": 161,
+          "fingerprints": 141,
+          "missing_current": 23,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        },
+        "C_I": {
+          "edges": 134,
+          "fingerprints": 118,
+          "missing_current": 0,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        },
+        "C_W": {
+          "edges": 134,
+          "fingerprints": 118,
+          "missing_current": 0,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        }
+      },
+      "truth_edges": 5,
+      "window_drop": 27
+    },
+    {
+      "alert_node": "c08_v6",
+      "campaign_id": 8,
+      "causal_drop": 0,
+      "scopes": {
+        "C_E": {
+          "edges": 161,
+          "fingerprints": 139,
+          "missing_current": 22,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        },
+        "C_I": {
+          "edges": 133,
+          "fingerprints": 117,
+          "missing_current": 0,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        },
+        "C_W": {
+          "edges": 133,
+          "fingerprints": 117,
+          "missing_current": 0,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        }
+      },
+      "truth_edges": 5,
+      "window_drop": 28
+    },
+    {
+      "alert_node": "c09_v6",
+      "campaign_id": 9,
+      "causal_drop": 0,
+      "scopes": {
+        "C_E": {
+          "edges": 161,
+          "fingerprints": 143,
+          "missing_current": 26,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        },
+        "C_I": {
+          "edges": 132,
+          "fingerprints": 117,
+          "missing_current": 0,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        },
+        "C_W": {
+          "edges": 132,
+          "fingerprints": 117,
+          "missing_current": 0,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        }
+      },
+      "truth_edges": 5,
+      "window_drop": 29
+    },
+    {
+      "alert_node": "c10_v6",
+      "campaign_id": 10,
+      "causal_drop": 0,
+      "scopes": {
+        "C_E": {
+          "edges": 161,
+          "fingerprints": 141,
+          "missing_current": 13,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        },
+        "C_I": {
+          "edges": 148,
+          "fingerprints": 128,
+          "missing_current": 0,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        },
+        "C_W": {
+          "edges": 148,
+          "fingerprints": 128,
+          "missing_current": 0,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        }
+      },
+      "truth_edges": 5,
+      "window_drop": 13
+    },
+    {
+      "alert_node": "c11_v6",
+      "campaign_id": 11,
+      "causal_drop": 0,
+      "scopes": {
+        "C_E": {
+          "edges": 161,
+          "fingerprints": 144,
+          "missing_current": 18,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        },
+        "C_I": {
+          "edges": 140,
+          "fingerprints": 126,
+          "missing_current": 0,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        },
+        "C_W": {
+          "edges": 140,
+          "fingerprints": 126,
+          "missing_current": 0,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        }
+      },
+      "truth_edges": 5,
+      "window_drop": 21
+    },
+    {
+      "alert_node": "c12_v6",
+      "campaign_id": 12,
+      "causal_drop": 0,
+      "scopes": {
+        "C_E": {
+          "edges": 161,
+          "fingerprints": 147,
+          "missing_current": 17,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        },
+        "C_I": {
+          "edges": 143,
+          "fingerprints": 130,
+          "missing_current": 0,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        },
+        "C_W": {
+          "edges": 143,
+          "fingerprints": 130,
+          "missing_current": 0,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        }
+      },
+      "truth_edges": 5,
+      "window_drop": 18
+    },
+    {
+      "alert_node": "c13_v6",
+      "campaign_id": 13,
+      "causal_drop": 0,
+      "scopes": {
+        "C_E": {
+          "edges": 161,
+          "fingerprints": 141,
+          "missing_current": 24,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        },
+        "C_I": {
+          "edges": 133,
+          "fingerprints": 117,
+          "missing_current": 0,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        },
+        "C_W": {
+          "edges": 133,
+          "fingerprints": 117,
+          "missing_current": 0,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        }
+      },
+      "truth_edges": 5,
+      "window_drop": 28
+    },
+    {
+      "alert_node": "c14_v6",
+      "campaign_id": 14,
+      "causal_drop": 0,
+      "scopes": {
+        "C_E": {
+          "edges": 161,
+          "fingerprints": 140,
+          "missing_current": 19,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        },
+        "C_I": {
+          "edges": 138,
+          "fingerprints": 121,
+          "missing_current": 0,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        },
+        "C_W": {
+          "edges": 138,
+          "fingerprints": 121,
+          "missing_current": 0,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        }
+      },
+      "truth_edges": 5,
+      "window_drop": 23
+    },
+    {
+      "alert_node": "c15_v6",
+      "campaign_id": 15,
+      "causal_drop": 0,
+      "scopes": {
+        "C_E": {
+          "edges": 161,
+          "fingerprints": 143,
+          "missing_current": 19,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        },
+        "C_I": {
+          "edges": 140,
+          "fingerprints": 124,
+          "missing_current": 0,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        },
+        "C_W": {
+          "edges": 140,
+          "fingerprints": 124,
+          "missing_current": 0,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        }
+      },
+      "truth_edges": 5,
+      "window_drop": 21
+    },
+    {
+      "alert_node": "c16_v6",
+      "campaign_id": 16,
+      "causal_drop": 0,
+      "scopes": {
+        "C_E": {
+          "edges": 161,
+          "fingerprints": 139,
+          "missing_current": 13,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        },
+        "C_I": {
+          "edges": 141,
+          "fingerprints": 126,
+          "missing_current": 0,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        },
+        "C_W": {
+          "edges": 141,
+          "fingerprints": 126,
+          "missing_current": 0,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        }
+      },
+      "truth_edges": 5,
+      "window_drop": 20
+    },
+    {
+      "alert_node": "c17_v6",
+      "campaign_id": 17,
+      "causal_drop": 0,
+      "scopes": {
+        "C_E": {
+          "edges": 161,
+          "fingerprints": 141,
+          "missing_current": 21,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        },
+        "C_I": {
+          "edges": 139,
+          "fingerprints": 120,
+          "missing_current": 0,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        },
+        "C_W": {
+          "edges": 139,
+          "fingerprints": 120,
+          "missing_current": 0,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        }
+      },
+      "truth_edges": 5,
+      "window_drop": 22
+    },
+    {
+      "alert_node": "c18_v6",
+      "campaign_id": 18,
+      "causal_drop": 0,
+      "scopes": {
+        "C_E": {
+          "edges": 161,
+          "fingerprints": 151,
+          "missing_current": 23,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        },
+        "C_I": {
+          "edges": 138,
+          "fingerprints": 128,
+          "missing_current": 0,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        },
+        "C_W": {
+          "edges": 138,
+          "fingerprints": 128,
+          "missing_current": 0,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        }
+      },
+      "truth_edges": 5,
+      "window_drop": 23
+    },
+    {
+      "alert_node": "c19_v6",
+      "campaign_id": 19,
+      "causal_drop": 0,
+      "scopes": {
+        "C_E": {
+          "edges": 161,
+          "fingerprints": 143,
+          "missing_current": 33,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        },
+        "C_I": {
+          "edges": 125,
+          "fingerprints": 110,
+          "missing_current": 0,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        },
+        "C_W": {
+          "edges": 125,
+          "fingerprints": 110,
+          "missing_current": 0,
+          "missing_legacy": 0,
+          "truth_edges_retained": 5,
+          "truth_recall": 1.0
+        }
+      },
+      "truth_edges": 5,
+      "window_drop": 36
+    }
+  ],
+  "configuration": {
+    "candidate_scope_definitions": {
+      "C_E": "full reverse closure from each alert",
+      "C_I": "deployed label-free filter (time window plus entity anchor)",
+      "C_W": "C_E restricted only by alert-relative time window"
+    },
+    "lookback_seconds": 3600.0,
+    "noise_ratio": 3000,
+    "semantic_context": "X_COMP"
+  },
+  "gate": {
+    "causal_drop_total": 0,
+    "full_closure_current_table_coverage_100pct": false,
+    "full_closure_legacy_coverage_100pct": true,
+    "window_drop_total": 450
+  },
+  "graph": {
+    "edges": 3270,
+    "nodes": 3268
+  },
+  "totals": {
+    "C_E": {
+      "edges_sum_across_campaigns": 3268,
+      "missing_current_union": 399,
+      "missing_legacy_union": 0,
+      "truth_edge_recall_micro": 1.0,
+      "unique_fingerprints_union": 2905
+    },
+    "C_I": {
+      "edges_sum_across_campaigns": 2818,
+      "missing_current_union": 0,
+      "missing_legacy_union": 0,
+      "truth_edge_recall_micro": 1.0,
+      "unique_fingerprints_union": 2506
+    },
+    "C_W": {
+      "edges_sum_across_campaigns": 2818,
+      "missing_current_union": 0,
+      "missing_legacy_union": 0,
+      "truth_edge_recall_micro": 1.0,
+      "unique_fingerprints_union": 2506
+    }
+  }
+}

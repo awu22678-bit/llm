@@ -1,0 +1,90 @@
+\relax 
+\@writefile{toc}{\contentsline {title}{LLM-Trace: Single-Path Semantic Attribution on Application-Layer Provenance Graphs for Zero-Trust Tier-2/3 Compliance Auditing}{1}{}\protected@file@percent }
+\@writefile{toc}{\authcount {2}}
+\@writefile{toc}{\contentsline {author}{Anda Wu \and Yonggang Gong\unskip {}}{1}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Method}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Threat model and problem definition}{3}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces LLM-Trace architecture (intent capture and retrieval $\rightarrow $ Text-to-SPL $\rightarrow $ reverse closure $\rightarrow $ semantic single-path extraction). The evaluated path-ranking experiment starts from a preconstructed graph.}}{4}{}\protected@file@percent }
+\newlabel{fig:auto1}{{1}{4}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Intent Capture and RAG Compliance Injection}{4}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Text-to-SPL compilation and execution}{4}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Provenance graph construction and reverse closure}{4}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5}Label-free filtering and maximum-product single path}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Experimental settings}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}LLM and Reproducibility Configuration}{6}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Evaluation Protocol and Track Map}{6}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Experimental results and analysis}{7}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Repository-Local Retrieval Front-End Diagnostic}{7}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces First-attempt repository-validator pass rate on the self-generated Text-to-SPL set}}{7}{}\protected@file@percent }
+\newlabel{tab:auto1}{{1}{7}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Candidate-set scale and single-path cardinality}{7}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Candidate-set and output cardinality ($\rho $=3000, 20-campaign aggregate)}}{8}{}\protected@file@percent }
+\newlabel{tab:auto2}{{2}{8}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Single-path fair comparison and conditional gain}{8}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Matched single-path comparison ($\rho $=3000; oracle-start upper bound)}}{8}{}\protected@file@percent }
+\newlabel{tab:auto3}{{3}{8}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Candidate-scope factorial for the attribution claim}{8}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Candidate-scope factorial (20 campaigns; oracle start; 1,000 score permutations per scope)}}{9}{}\protected@file@percent }
+\newlabel{tab:auto23}{{4}{9}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Conditional gain boundary (oracle start, $\rho $=3000)}}{9}{}\protected@file@percent }
+\newlabel{tab:auto4}{{5}{9}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Primary-track soft spots and saturated examples (oracle start; full values in Table\nobreakspace  {}A2\hbox {})}}{9}{}\protected@file@percent }
+\newlabel{tab:auto5}{{6}{9}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Three-level ablation and topology pruning}{9}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Candidate filtering, single-path cardinality, and semantic-score ablation}}{10}{}\protected@file@percent }
+\newlabel{tab:auto6}{{7}{10}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.6}Why the current counterfactual is conditional}{10}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.7}Semantic-score counterfactual}{10}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Semantic-score counterfactual ($\rho $=3000; 1,000 within-campaign permutations)}}{10}{}\protected@file@percent }
+\newlabel{tab:auto8}{{8}{10}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.8}Operational evidence boundary}{11}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.9}Unvalidated chain-start component}{11}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.10}Excluded historical tracks}{11}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.11}Exploratory mini-range diagnostic}{11}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Exploratory mini-range scenarios over two reused capture windows}}{12}{}\protected@file@percent }
+\newlabel{tab:auto17}{{9}{12}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.12}Backend and latency evidence}{12}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion and limitations}{12}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7}Conclusion}{13}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {A}Evaluation Protocol and Reproducibility Map}{13}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {A1}{\ignorespaces Canonical evidence map. Paths are relative to each immutable run's \texttt  {results/} directory.}}{14}{}\protected@file@percent }
+\newlabel{tab:auto21}{{A1}{14}}
+\@writefile{lot}{\contentsline {table}{\numberline {A2}{\ignorespaces Per-campaign matched F1 from the canonical run ($\rho $=3000; oracle start)}}{14}{}\protected@file@percent }
+\newlabel{tab:auto22}{{A2}{14}}
+\@writefile{toc}{\contentsline {section}{\numberline {B}Text-to-SPL Auxiliary Diagnostic}{15}{}\protected@file@percent }
+\bibcite{ref1}{1}
+\bibcite{ref2}{2}
+\bibcite{ref3}{3}
+\bibcite{ref4}{4}
+\bibcite{ref5}{5}
+\bibcite{ref6}{6}
+\bibcite{ref7}{7}
+\bibcite{ref8}{8}
+\bibcite{ref9}{9}
+\bibcite{ref10}{10}
+\bibcite{ref11}{11}
+\bibcite{ref12}{12}
+\bibcite{ref13}{13}
+\bibcite{ref14}{14}
+\bibcite{ref15}{15}
+\bibcite{ref16}{16}
+\bibcite{ref17}{17}
+\bibcite{ref18}{18}
+\bibcite{ref19}{19}
+\bibcite{ref20}{20}
+\bibcite{ref21}{21}
+\bibcite{ref22}{22}
+\bibcite{ref23}{23}
+\bibcite{ref24}{24}
+\bibcite{ref25}{25}
+\bibcite{ref26}{26}
+\bibcite{ref27}{27}
+\bibcite{ref28}{28}
+\bibcite{ref29}{29}
+\bibcite{ref30}{30}
+\bibcite{ref31}{31}
+\bibcite{ref32}{32}
+\bibcite{ref33}{33}
+\gdef \@abspage@last{18}

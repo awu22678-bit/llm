@@ -1,0 +1,86 @@
+--- a/camera_ready/strict_text_to_spl_audit.py
++++ b/camera_ready/strict_text_to_spl_audit.py
+@@ -15,6 +15,7 @@
+ import io
+ import json
+ import re
++import sys
+ from collections import Counter, defaultdict
+ from pathlib import Path
+ from typing import Iterable
+@@ -23,6 +24,11 @@
+ 
+ 
+ REPO_ROOT = Path(__file__).resolve().parents[1]
++VALIDATOR_DIR = REPO_ROOT / "4.2"
++if str(VALIDATOR_DIR) not in sys.path:
++    sys.path.insert(0, str(VALIDATOR_DIR))
++from semantic_validator import SemanticValidator  # noqa: E402
++
+ DEFAULT_MAIN = REPO_ROOT / "4.2" / "experiment_results_v2.csv"
+ DEFAULT_STRESS = REPO_ROOT / "4.2" / "experiment_results_stress.csv"
+ 
+@@ -172,6 +178,47 @@
+     }
+ 
+ 
++def gt_free_t0_replay(rows: list[dict[str, str]]) -> dict:
++    """Replay archived t=0 code through the rule validator without GT.
++
++    This is an evaluator-boundary check, not a new model generation run. The
++    archived natural-language intent and generated code are the only inputs;
++    ``ground_truth_logic`` and all stored GT/oracle fields are deliberately
++    ignored. Back-translation has no client in this mode, so no API call is
++    possible and the rule validator is the sole decision signal.
++    """
++    t0_rows = [row for row in rows if _iteration(row) == 0]
++    validator = SemanticValidator(client=None)
++    valid = 0
++    rule_true = 0
++    failures = 0
++    error_categories: Counter[str] = Counter()
++    for row in t0_rows:
++        try:
++            is_valid, _issues, info = validator.validate(
++                str(row.get("intent", "")),
++                _code_from_t0(row.get("generated_code_t0", "")),
++                str(row.get("target_type", "")),
++                ground_truth_logic="",
++            )
++            valid += bool(is_valid)
++            rule_true += info.get("rule_valid") is True
++            error_categories[str(info.get("error_category", "unknown"))] += 1
++        except Exception as exc:  # pragma: no cover - defensive audit path
++            failures += 1
++            error_categories[type(exc).__name__] += 1
++    return {
++        "rows": len(t0_rows),
++        "rule_only_successes": valid,
++        "rule_only_rate": valid / len(t0_rows) if t0_rows else None,
++        "rule_valid_true": rule_true,
++        "exceptions": failures,
++        "error_categories": dict(sorted(error_categories.items())),
++        "uses_ground_truth_logic": False,
++        "api_calls": 0,
++    }
++
++
+ def _dataset_report(rows: list[dict[str, str]], *, name: str) -> dict:
+     baselines: dict[str, list[dict[str, str]]] = defaultdict(list)
+     for row in rows:
+@@ -184,6 +231,7 @@
+             "all": summarize_group(grouped),
+             "target_type_counts": dict(sorted(Counter(str(row.get("target_type", "")) for row in grouped).items())),
+             "template_report": _template_report(grouped),
++            "gt_free_t0_replay": gt_free_t0_replay(grouped),
+         }
+     schema_signature = sorted({str(row.get("target_type", "")).strip().lower() for row in rows})
+     return {
+@@ -203,6 +251,7 @@
+             "primary_metric": "overall_valid at markov_iters=0 divided by all cases",
+             "repair_metric": "final overall_valid reported separately",
+             "ground_truth_logic_used_for_generation": "not re-run here; archived provenance is not an independent regeneration",
++            "gt_free_replay": "archived generated_code_t0 replayed through rule-only validator with ground_truth_logic='' and no client",
+             "validator_note": "gt_valid, rule_valid, and oracle_valid are audit fields, not interchangeable labels",
+         },
+         "datasets": {

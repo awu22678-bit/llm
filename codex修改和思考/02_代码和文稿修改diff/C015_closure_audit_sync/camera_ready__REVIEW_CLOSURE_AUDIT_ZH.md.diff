@@ -1,0 +1,50 @@
+--- a/camera_ready/REVIEW_CLOSURE_AUDIT_ZH.md
++++ b/camera_ready/REVIEW_CLOSURE_AUDIT_ZH.md
+@@ -18,8 +18,8 @@
+ |---|---|---|---|---|---|
+ | R1.1 缺少真实企业日志 | 将 n=5 mini-range 描述为 real-capture protocol transfer | 摘要、实验映射、mini-range、局限和结论均降级为“两段 capture 上的失败模式诊断”；披露建图使用标注 | `main.tex` 32, 51, 153, 360--362, 399, 406--408 | 回应完成，实证未解决 | 独立企业 SOC provenance captures、独立标注与预注册评估 |
+ | R1.2 F1=0 崩溃与鲁棒性 | 小样本中完整崩溃，但原稿仍有恢复/迁移措辞 | 保留 P2 unpruned F1=0 与 P4 rule-pruned F1=0；不估计失败频率、不报告鲁棒性 | `main.tex` 360--381 | 回应完成，鲁棒性未证明 | 更多独立 capture、失效频率/置信区间、按攻击类型分层 |
+-| R1.3 分数反事实未解耦上游过滤 | constant/shuffle 被表述为隔离 LLM 总贡献 | 改为 conditional downstream ranking；固定候选图、起点、实现、分数多重集和输出长度，做 1,000 次 campaign 内置换 | `main.tex` 284--316, 319--333, 395--397 | 部分实证解决 | graph builder × filter × scorer 全因子实验；逐层 candidate recall |
+-| R1.4 100% ESR/RAG 不可复现 | 500/500 中 45 条依赖读取 GT 的 JOIN 修复；检索实现与文稿不一致 | 删除 100% 主张；仅报 t=0：455/500=91.0%，hard=70.0%；stress 64/75=85.3%；披露 keyword Top-1 + char-bigram fallback 和自建验证器 | `main.tex` 148, 163--181, 485--491；不可变 run `text-to-spl-label-isolation-20260908T2250` | 错误结果已纠正，泛化未解决 | schema-disjoint 公共/冻结测试集、禁止 GT 的 repair、denotation accuracy、公开输入输出 |
++| R1.3 分数反事实未解耦上游过滤 | constant/shuffle 被表述为隔离 LLM 总贡献 | 改为 conditional downstream ranking；新增完整闭包 $C_E$、时间窗 $C_W$、部署过滤 $C_I$ 三范围因子，显式传入预选边，报告 candidate recall、paired delta 和 difference-in-differences；三范围均 Rule=.88、LLM=.92，candidate recall=1.0，差分中的差分=0 | `main.tex` 候选范围表；`camera_ready/artifacts/runs/r13-factorial-full-20260909T1300/` | 部分实证解决 | graph builder × filter × scorer 全因子实验；当前生成器 causal_drop=0，所以 $C_W=C_I$，逐层 candidate recall 仍需独立数据 |
++| R1.4 100% ESR/RAG 不可复现 | 500/500 中 45 条依赖读取 GT 的 JOIN 修复；检索实现与文稿不一致 | 删除 100% 主张；仅报 t=0：455/500=91.0%，hard=70.0%；stress 64/75=85.3%；披露 keyword Top-1 + char-bigram fallback 和自建验证器；新增无 GT/无 API 规则重放：schema-only 350/496=70.6%，Full 353/455=77.6%，stress 46/64=71.9% | `main.tex` Text-to-SPL 段落；严格审计 run `r14-strict-audit-20260909T1330`；重放 run `r14-strict-audit-gtfree-20260909T1430` | 错误结果已纠正，泛化未解决 | schema-disjoint 公共/冻结测试集、禁止 GT 的新生成与 repair、denotation accuracy、公开输入输出 |
+ | R1.5 分析员负担未验证 | 用候选边压缩和 30--45 分钟背景暗示用户收益 | 删除时间/认知负担/决策质量结论；只保留 140.9→5 边的输出基数事实，并明确不是用户效益证据 | `main.tex` 340, 399, 408 | 主张撤回，回应完成 | 受控用户研究：时间、正确率、置信校准、漏报、NASA-TLX/主观负担 |
+ | R2 路径代价方向错误 | `-log(1-p)` 在最短路中偏好低 p | 改为 `-log(clip(p))`，eps=1e-5；越界/NaN/Inf fail closed；全部主表重跑 | `engine_llm_trace_44.py` 649--663；`main.tex` 101--110；7 个公式/路径测试 | 完全解决 | 无；提交时须保留“旧式错误、当前已修复”的透明说明 |
+ 
+@@ -40,22 +40,24 @@
+ 
+ 因此 +0.04 是 benchmark-local、conditional effect estimate；在 alpha=0.05 下不显著。绝大部分候选边压缩来自“只输出一条路径”，而不是 LLM 分数本身。
+ 
++候选范围因子进一步表明：在当前固定图和 oracle start 中，恢复完整闭包或仅恢复时间窗外边都不改变 +0.04；但该结果不能外推到独立建图、entity-anchor 真正删边或非 oracle 起点。
++
+ ## 4. 工程与证据自验证
+ 
+-- 2026-09-09 从仓库根目录实跑：35/35 tests passed。
++- 2026-09-09 从仓库根目录实跑：44/44 tests passed；包含候选范围精确接口、冻结路径回放、严格 Text-to-SPL 指标、无 GT 重放和文稿数字绑定测试。
+ - 概率代价：覆盖方向、严格单调、0/1 边界、越界、NaN/Inf、Dijkstra 选择和负对数乘积等价性。
+ - 标签隔离：预测 API 不接收 ground truth；监督字段、缺失端点和离线分数缺失均 fail closed；lookback 为 alert-relative 3,600 秒。
+ - 确定性：测试插入顺序、节点重命名和不同 `PYTHONHASHSEED`。
+-- 三个核心不可变产物重新校验通过：canonical path run、Text-to-SPL diagnostic run、frozen score table。
+-- C009 清单逐条复算：37/37 payload hash 匹配；清单本身 SHA-256 为 `CCF5E1B6727302886A959135DE04235A4B90AACCFADEA51B6B1AF2485331B1BF`。
+-- 当前 `main.tex` 与 C009 存档字节一致；SHA-256 为 `E0741F4F35648C0B52F24F3060568F73786C4AC9E51EFD278C4A4AB7E6EAD85B`。
++- 四个核心不可变运行目录重新校验通过：canonical path run、R13 candidate-scope factorial、R14 strict Text-to-SPL audit、R14 no-GT replay；C014 归档副本也通过校验。
++- R13 factorial manifest SHA-256 为 `162E7EB73D606CD3B15696BC910CC99F873706D2DA7B2A1336690501E249C11E`；R14 strict manifest SHA-256 为 `E37B4CEE0A9B6FE453FCA9DA48B17CA015A0633EC870A0C08ED89FE06809FB1D`；R14 no-GT manifest SHA-256 为 `CC26567A3F13CCB26248690DF8AD050B05A4690D1807D26DA52F6A8531E5AA04`。
++- C009 PDF 仍保持不可变；当前 `main.tex` 已含 R13/R14/C014 增量，不能再声称与 C009 源字节一致。
+ - 当前 draft PDF 与 C009 存档字节一致；16 页，未加密，SHA-256 为 `B78BEC5893108BA340659351CF81CE9ABA1D8124C31768C3C19375794643E34D`。
+ - C009 编译日志扫描无 overfull、fatal、undefined control sequence、未解析引用/文献命中；16 页已全部渲染并留档。
+-- 本轮测试生成的两份 legacy `4.4/__pycache__` 已从 prechange 快照逐字节恢复。旧目录相对基线仍只有获准的 `engine_llm_trace_44.py`、`generate_dataset.py` 和 `llncs_submit/main.tex` 三处内容变化。
++- 当前 Tectonic 源级复核达到 `main.xdv` 17 页并无 source-level fatal/unresolved 命中；PDF 输出仍因离线环境缺少 `cmmi5.pfb` 失败，C009 PDF 未被替换。旧 PDF 的视觉审计不代表当前源已通过最终版面审计。
+ 
+ ## 5. 新发现的记录偏差
+ 
+-`RESPONSE_TO_REVIEWERS_DRAFT.md` 和 `REVISION_ANALYSIS_ZH.md` 曾保留 C008 阶段的 34/34 数字，而 C009 最终验证和本轮实跑均为 35/35。该偏差只影响汇总文本，不影响论文、代码或实验结果；现已同步为 35/35，并作为本次审计增量存档。C009 历史目录保持不可变。
++`RESPONSE_TO_REVIEWERS_DRAFT.md`、`REVISION_ANALYSIS_ZH.md` 和本审计文件曾保留早期 34/35/42 的测试数字；当前根目录实跑为 44/44，且已由 C014 归档。C009/C010/C011/C012 历史目录保持不可变；当前源的最终 PDF/页数仍需独立构建门禁。
+ 
+ ## 6. 提交前优先级
+ 
+@@ -88,4 +90,4 @@
+ 
+ ## 8. 当前进度定位
+ 
+-研究内容已达到“可提交的诚实 camera-ready 内容候选”，不是“所有科学缺口均已完成”。当前主要风险已从算法错误和证据混用，转为可控的行政与范围风险。下一步应优先完成作者/会务/引用/发布信息，而不是在截止前重新扩大论文主张。
++研究内容已达到“可提交的诚实 camera-ready 内容候选”，不是“所有科学缺口均已完成”。当前主要风险已从算法错误和证据混用，转为可控的行政、构建和范围风险。下一步应优先完成作者/会务/引用/发布信息，并让 5.6-sol 复核 R1.3 的实体删边因子、R1.4 的 schema-disjoint 充分性和最终版面，而不是在截止前重新扩大论文主张。

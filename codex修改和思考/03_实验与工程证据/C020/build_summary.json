@@ -1,0 +1,11 @@
+{
+  "command": ".\\bin\\tectonic.exe -C -k --keep-logs --outfmt xdv -o ..\\camera_ready\\builds\\C020_sol_r13_r14 main.tex",
+  "duplicate_labels": 0,
+  "fatal_or_undefined_hits": 0,
+  "final_pdf_claimed": false,
+  "outfmt": "xdv",
+  "overfull_hits": 0,
+  "pages": 17,
+  "result": "source-level XDV build passed",
+  "underfull_warnings_present": true
+}

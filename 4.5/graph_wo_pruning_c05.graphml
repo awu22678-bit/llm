@@ -1,0 +1,1672 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd"><key id="d6" for="node" attr.name="is_attack" attr.type="string"/>
+<key id="d5" for="node" attr.name="dst" attr.type="string"/>
+<key id="d4" for="node" attr.name="src" attr.type="string"/>
+<key id="d3" for="node" attr.name="command" attr.type="string"/>
+<key id="d2" for="node" attr.name="action" attr.type="string"/>
+<key id="d1" for="node" attr.name="user" attr.type="string"/>
+<key id="d0" for="node" attr.name="timestamp" attr.type="string"/>
+<graph edgedefault="directed"><node id="c05_v4">
+  <data key="d0">1700060900.0</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">permission_change</data>
+  <data key="d3">chmod 777 /tmp/st_c05</data>
+  <data key="d4">coredb_c05</data>
+  <data key="d5">/tmp/st_c05</data>
+  <data key="d6">True</data>
+</node>
+<node id="poison_c05_v5_a1_i2_nr3000_s691470">
+  <data key="d0">1700061082.6859968</data>
+  <data key="d1">system_backup_agent</data>
+  <data key="d2">file_archive</data>
+  <data key="d3">tar -czvf /tmp/st_c05/dump_05.tar.gz.bak /var/lib/mysql_5</data>
+  <data key="d4">/tmp/st_c05</data>
+  <data key="d5">bundle_05.tgz</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00027">
+  <data key="d0">1700058772.6229074</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh deploy@ci-server.corp.internal</data>
+  <data key="d4">client_5_27</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="c05_v2">
+  <data key="d0">1700060312.0</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">proxy_connect</data>
+  <data key="d3">connect proxy4a_c05.corp.internal:443</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">True</data>
+</node>
+<node id="noise_c05_v4_00028">
+  <data key="d0">1700059424.3758273</data>
+  <data key="d1">user_0168</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM ops_report WHERE quarter='Q4'</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00023">
+  <data key="d0">1700058569.837074</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh deploy@ci-server.corp.internal</data>
+  <data key="d4">client_5_23</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00042">
+  <data key="d0">1700060752.0</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">connect proxy4a_c05.corp.internal:443</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="c05_v3">
+  <data key="d0">1700060753.0</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">db_query</data>
+  <data key="d3">SELECT count(*) FROM coredb.c05.cust_seg_5</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">True</data>
+</node>
+<node id="noise_c05_v4_00047">
+  <data key="d0">1700060432.1426275</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">tar -czvf /backup/schema_doc_5.tar.gz /opt/docs/db_schema/</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="c05_v1">
+  <data key="d0">1700060065.0</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">ssh_login</data>
+  <data key="d3">ssh -i /home/dev_int_05/.ssh/id_rsa bastion_c05.corp.internal</data>
+  <data key="d4">ws_c05</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">True</data>
+</node>
+<node id="noise_c05_v2_00049">
+  <data key="d0">1700060305.621981</data>
+  <data key="d1">user_0273</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh user_0273@bastion_c05.corp.internal -p 22</data>
+  <data key="d4">client_5_49</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00009">
+  <data key="d0">1700057701.3526573</data>
+  <data key="d1">user_0365</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">tar -czvf /backup/schema_doc_5.tar.gz /opt/docs/db_schema/</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="clonee_c05_v3_0001">
+  <data key="d0">1700060752.5</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">semantic_clone</data>
+  <data key="d3">curl -sS -o /dev/null https://updates.vendor.com/pkg_1.tgz</data>
+  <data key="d4">side_host_5</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00024">
+  <data key="d0">1700059294.5235732</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM audit_trail WHERE user='dev_int_05' ORDER BY ts DESC LIMIT 50</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00015">
+  <data key="d0">1700058223.4239793</data>
+  <data key="d1">user_0309</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 755 /opt/app/startup.sh</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00002">
+  <data key="d0">1700057306.312523</data>
+  <data key="d1">user_0028</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">connect proxy4a_c05.corp.internal:8443</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="poison_c05_v5_a1_i3_nr3000_s404965">
+  <data key="d0">1700061143.9189527</data>
+  <data key="d1">system_backup_agent</data>
+  <data key="d2">file_archive</data>
+  <data key="d3">tar -czvf /tmp/st_c05/dump_05.tar.gz.bak /var/lib/mysql_5</data>
+  <data key="d4">/tmp/st_c05</data>
+  <data key="d5">bundle_05.tgz</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00020">
+  <data key="d0">1700059213.095267</data>
+  <data key="d1">user_0149</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM audit_trail WHERE user='user_0149' ORDER BY ts DESC LIMIT 50</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00009">
+  <data key="d0">1700057699.4022603</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh dev_int_05@bastion_c05.corp.internal -p 22</data>
+  <data key="d4">client_5_9</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="c05_v5">
+  <data key="d0">1700061102.0</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">file_archive</data>
+  <data key="d3">tar -czvf /tmp/st_c05/dump_05.tar.gz /var/lib/mysql_5</data>
+  <data key="d4">/tmp/st_c05</data>
+  <data key="d5">bundle_05.tgz</data>
+  <data key="d6">True</data>
+</node>
+<node id="noise_c05_v2_00025">
+  <data key="d0">1700058729.8823414</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh admin@10.0.1.25 -p 2222</data>
+  <data key="d4">client_5_25</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00030">
+  <data key="d0">1700058908.0218995</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh deploy@ci-server.corp.internal</data>
+  <data key="d4">client_5_30</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00044">
+  <data key="d0">1700060284.016403</data>
+  <data key="d1">user_0013</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">tar -czvf /backup/schema_doc_5.tar.gz /opt/docs/db_schema/</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00003">
+  <data key="d0">1700057521.4840186</data>
+  <data key="d1">user_0303</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM audit_trail WHERE user='user_0303' ORDER BY ts DESC LIMIT 50</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00027">
+  <data key="d0">1700059523.4454045</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM audit_trail WHERE user='dev_int_05' ORDER BY ts DESC LIMIT 50</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00024">
+  <data key="d0">1700058572.3080678</data>
+  <data key="d1">user_0379</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh -o StrictHostKeyChecking=no user_0379@bastion_c05.corp.internal</data>
+  <data key="d4">client_5_24</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00013">
+  <data key="d0">1700057971.9731529</data>
+  <data key="d1">user_0093</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 755 /opt/app/startup.sh</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00022">
+  <data key="d0">1700058625.147221</data>
+  <data key="d1">user_0097</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 644 /etc/mysql/my.cnf</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00047">
+  <data key="d0">1700060752.0</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT count(*) FROM ops_log WHERE date=CURDATE()</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00043">
+  <data key="d0">1700060752.0</data>
+  <data key="d1">user_0211</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM auth_4a_log WHERE status='active' LIMIT 100</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00031">
+  <data key="d0">1700059552.2880852</data>
+  <data key="d1">user_0365</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 644 /etc/mysql/my.cnf</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00033">
+  <data key="d0">1700060247.2844727</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">connect proxy4a_c05.corp.internal:443</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00012">
+  <data key="d0">1700057882.486758</data>
+  <data key="d1">user_0013</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">tar -czvf /var/log/nginx/nginx_12.tar.gz /var/log/nginx/access.log</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00021">
+  <data key="d0">1700058605.5711846</data>
+  <data key="d1">user_0217</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 777 /tmp/scratch</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00040">
+  <data key="d0">1700059775.4083807</data>
+  <data key="d1">user_0019</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh -o StrictHostKeyChecking=no user_0019@bastion_c05.corp.internal</data>
+  <data key="d4">client_5_40</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00037">
+  <data key="d0">1700060398.0181415</data>
+  <data key="d1">user_0102</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT count(*) FROM ops_log WHERE date=CURDATE()</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00029">
+  <data key="d0">1700058830.477015</data>
+  <data key="d1">user_0171</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh user_0171@bastion_c05.corp.internal -p 22</data>
+  <data key="d4">client_5_29</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00005">
+  <data key="d0">1700057538.8534625</data>
+  <data key="d1">user_0346</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 644 /etc/mysql/my.cnf</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00004">
+  <data key="d0">1700057378.0439932</data>
+  <data key="d1">user_0076</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh -o StrictHostKeyChecking=no user_0076@bastion_c05.corp.internal</data>
+  <data key="d4">client_5_4</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00044">
+  <data key="d0">1700059959.3331048</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh deploy@ci-server.corp.internal</data>
+  <data key="d4">client_5_44</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00008">
+  <data key="d0">1700057843.5528338</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM auth_4a_log WHERE status='active' LIMIT 100</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00034">
+  <data key="d0">1700059748.4685373</data>
+  <data key="d1">user_0230</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 777 /tmp/scratch</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00022">
+  <data key="d0">1700058556.6627452</data>
+  <data key="d1">user_0276</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh deploy@ci-server.corp.internal</data>
+  <data key="d4">client_5_22</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00043">
+  <data key="d0">1700059928.8127835</data>
+  <data key="d1">user_0079</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh admin@10.0.1.43 -p 2222</data>
+  <data key="d4">client_5_43</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00034">
+  <data key="d0">1700060279.7075348</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">connect proxy4a_c05.corp.internal:8443</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00016">
+  <data key="d0">1700058905.0707295</data>
+  <data key="d1">user_0237</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT count(*) FROM ops_log WHERE date=CURDATE()</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00035">
+  <data key="d0">1700060330.641068</data>
+  <data key="d1">user_0323</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">connect proxy4a_c05.corp.internal:8443</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00010">
+  <data key="d0">1700057700.894636</data>
+  <data key="d1">user_0395</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh admin@10.0.1.10 -p 2222</data>
+  <data key="d4">client_5_10</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00003">
+  <data key="d0">1700057530.1675606</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 755 /opt/app/startup.sh</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00014">
+  <data key="d0">1700058192.260598</data>
+  <data key="d1">user_0354</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 755 /opt/app/startup.sh</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00032">
+  <data key="d0">1700059942.8235667</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">connect proxy4a_c05.corp.internal:443</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00038">
+  <data key="d0">1700059619.6351113</data>
+  <data key="d1">user_0040</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh -o StrictHostKeyChecking=no user_0040@bastion_c05.corp.internal</data>
+  <data key="d4">client_5_38</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00046">
+  <data key="d0">1700060752.0</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM auth_4a_log WHERE status='active' LIMIT 100</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00030">
+  <data key="d0">1700059523.8244436</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 777 /tmp/scratch</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="clonee_c05_v3_0000">
+  <data key="d0">1700060752.1881957</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">semantic_clone</data>
+  <data key="d3">chmod 644 /etc/mysql/my_5.cnf</data>
+  <data key="d4">side_host_5</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00012">
+  <data key="d0">1700057782.0878677</data>
+  <data key="d1">user_0314</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh deploy@ci-server.corp.internal</data>
+  <data key="d4">client_5_12</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00033">
+  <data key="d0">1700059239.5655982</data>
+  <data key="d1">user_0274</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh user_0274@bastion_c05.corp.internal -p 22</data>
+  <data key="d4">client_5_33</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="c05_v6">
+  <data key="d0">1700061205.0</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">file_transfer</data>
+  <data key="d3">curl -sS -X POST https://collect-05.net/v1/ingest -F file=@/tmp/st_c05/dump_05.tar.gz</data>
+  <data key="d4">bundle_05.tgz</data>
+  <data key="d5">203.0.113.55</data>
+  <data key="d6">True</data>
+</node>
+<node id="noise_c05_v4_00010">
+  <data key="d0">1700057818.274944</data>
+  <data key="d1">user_0377</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">tar -czvf /backup/schema_doc_5.tar.gz /opt/docs/db_schema/</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00035">
+  <data key="d0">1700059793.5918882</data>
+  <data key="d1">user_0179</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 755 /opt/app/startup.sh</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00036">
+  <data key="d0">1700060382.6423905</data>
+  <data key="d1">user_0174</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">connect proxy4a_c05.corp.internal:443</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00002">
+  <data key="d0">1700057340.6554031</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh dev_int_05@bastion_c05.corp.internal -p 22</data>
+  <data key="d4">client_5_2</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00042">
+  <data key="d0">1700059928.1239946</data>
+  <data key="d1">user_0337</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh -o StrictHostKeyChecking=no user_0337@bastion_c05.corp.internal</data>
+  <data key="d4">client_5_42</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="poison_c05_v5_a1_i1_nr3000_s889242">
+  <data key="d0">1700061021.5230718</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">file_archive</data>
+  <data key="d3">tar -czvf /backup/cron/mysql_incr.bak /var/log/</data>
+  <data key="d4">/tmp/st_c05</data>
+  <data key="d5">bundle_05.tgz</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00033">
+  <data key="d0">1700059694.7622173</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">tar -czvf /var/log/nginx/nginx_33.tar.gz /var/log/nginx/access.log</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00017">
+  <data key="d0">1700058449.7334266</data>
+  <data key="d1">user_0360</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 644 /etc/mysql/my.cnf</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00036">
+  <data key="d0">1700059872.6027548</data>
+  <data key="d1">user_0233</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">tar -czvf /var/log/nginx/nginx_36.tar.gz /var/log/nginx/access.log</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00006">
+  <data key="d0">1700057416.9870474</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh ops@monitoring.corp.internal -i /etc/deploy_key</data>
+  <data key="d4">client_5_6</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00015">
+  <data key="d0">1700058847.0522497</data>
+  <data key="d1">user_0089</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">connect proxy4a_c05.corp.internal:8443</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00039">
+  <data key="d0">1700060649.3389223</data>
+  <data key="d1">user_0363</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM auth_4a_log WHERE status='active' LIMIT 100</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00009">
+  <data key="d0">1700057861.9092882</data>
+  <data key="d1">user_0302</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM auth_4a_log WHERE status='active' LIMIT 100</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00001">
+  <data key="d0">1700056992.3732343</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh admin@10.0.1.1 -p 2222</data>
+  <data key="d4">client_5_1</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00048">
+  <data key="d0">1700060255.7580411</data>
+  <data key="d1">user_0119</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh deploy@ci-server.corp.internal</data>
+  <data key="d4">client_5_48</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00016">
+  <data key="d0">1700058415.9697905</data>
+  <data key="d1">user_0079</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">tar -czvf /backup/schema_doc_5.tar.gz /opt/docs/db_schema/</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00042">
+  <data key="d0">1700060121.2422218</data>
+  <data key="d1">user_0153</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 644 /etc/mysql/my.cnf</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00021">
+  <data key="d0">1700059219.3450947</data>
+  <data key="d1">user_0094</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">connect proxy4a_c05.corp.internal:443</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00019">
+  <data key="d0">1700059061.9901178</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">connect proxy4a_c05.corp.internal:443</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00007">
+  <data key="d0">1700057654.5936317</data>
+  <data key="d1">user_0312</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 777 /tmp/scratch</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00015">
+  <data key="d0">1700057952.3743908</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh -o StrictHostKeyChecking=no dev_int_05@bastion_c05.corp.internal</data>
+  <data key="d4">client_5_15</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00026">
+  <data key="d0">1700059398.0553174</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT count(*) FROM ops_log WHERE date=CURDATE()</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="clonee_c05_v4_0001">
+  <data key="d0">1700060899.5</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">semantic_clone</data>
+  <data key="d3">chmod 755 /opt/app/startup_5.sh</data>
+  <data key="d4">coredb_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00049">
+  <data key="d0">1700060752.0</data>
+  <data key="d1">user_0247</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">connect proxy4a_c05.corp.internal:8443</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00011">
+  <data key="d0">1700058397.9818919</data>
+  <data key="d1">user_0378</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM auth_4a_log WHERE status='active' LIMIT 100</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00040">
+  <data key="d0">1700060752.0</data>
+  <data key="d1">user_0132</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">connect proxy4a_c05.corp.internal:443</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00016">
+  <data key="d0">1700058230.4283686</data>
+  <data key="d1">user_0070</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh ops@monitoring.corp.internal -i /etc/deploy_key</data>
+  <data key="d4">client_5_16</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00034">
+  <data key="d0">1700059295.0280416</data>
+  <data key="d1">user_0147</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh deploy@ci-server.corp.internal</data>
+  <data key="d4">client_5_34</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00038">
+  <data key="d0">1700060642.832275</data>
+  <data key="d1">user_0206</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT count(*) FROM ops_log WHERE date=CURDATE()</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00048">
+  <data key="d0">1700060752.0</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM audit_trail WHERE user='dev_int_05' ORDER BY ts DESC LIMIT 50</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00046">
+  <data key="d0">1700060377.7273064</data>
+  <data key="d1">user_0325</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 777 /tmp/scratch</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="clonee_c05_v2_0000">
+  <data key="d0">1700060310.3218613</data>
+  <data key="d1">system_cron_5</data>
+  <data key="d2">semantic_clone</data>
+  <data key="d3">chmod 644 /etc/mysql/my_5.cnf</data>
+  <data key="d4">side_host_5</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00024">
+  <data key="d0">1700058785.3426964</data>
+  <data key="d1">user_0396</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 777 /tmp/scratch</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00041">
+  <data key="d0">1700060011.9232926</data>
+  <data key="d1">user_0102</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 644 /etc/mysql/my.cnf</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00014">
+  <data key="d0">1700057928.0205433</data>
+  <data key="d1">user_0002</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh user_0002@bastion_c05.corp.internal -p 22</data>
+  <data key="d4">client_5_14</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00048">
+  <data key="d0">1700060488.0358498</data>
+  <data key="d1">user_0030</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 755 /opt/app/startup.sh</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00001">
+  <data key="d0">1700057235.6047502</data>
+  <data key="d1">user_0039</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">connect proxy4a_c05.corp.internal:443</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00013">
+  <data key="d0">1700058596.9689665</data>
+  <data key="d1">user_0109</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM auth_4a_log WHERE status='active' LIMIT 100</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00031">
+  <data key="d0">1700059016.4093423</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh -o StrictHostKeyChecking=no dev_int_05@bastion_c05.corp.internal</data>
+  <data key="d4">client_5_31</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00037">
+  <data key="d0">1700059895.6635323</data>
+  <data key="d1">user_0327</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 777 /tmp/scratch</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00001">
+  <data key="d0">1700057477.8268964</data>
+  <data key="d1">user_0330</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 755 /opt/app/startup.sh</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00000">
+  <data key="d0">1700057356.9858418</data>
+  <data key="d1">user_0040</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 644 /etc/mysql/my.cnf</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00006">
+  <data key="d0">1700057713.581739</data>
+  <data key="d1">user_0175</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM auth_4a_log WHERE status='active' LIMIT 100</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00007">
+  <data key="d0">1700057807.9923158</data>
+  <data key="d1">user_0064</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">connect proxy4a_c05.corp.internal:8443</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00045">
+  <data key="d0">1700060752.0</data>
+  <data key="d1">user_0044</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT count(*) FROM ops_log WHERE date=CURDATE()</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00004">
+  <data key="d0">1700057537.2647226</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">tar -czvf /backup/schema_doc_5.tar.gz /opt/docs/db_schema/</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00022">
+  <data key="d0">1700059250.2884817</data>
+  <data key="d1">user_0326</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM audit_trail WHERE user='user_0326' ORDER BY ts DESC LIMIT 50</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00049">
+  <data key="d0">1700060515.864974</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM ops_report WHERE quarter='Q4'</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="poison_c05_v5_a1_i0_nr3000_s950278">
+  <data key="d0">1700060960.5967624</data>
+  <data key="d1">system_backup_agent</data>
+  <data key="d2">file_archive</data>
+  <data key="d3">tar -czvf /tmp/st_c05/dump_05.tar.gz.bak /var/lib/mysql_5</data>
+  <data key="d4">/tmp/st_c05</data>
+  <data key="d5">bundle_05.tgz</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00045">
+  <data key="d0">1700060304.0345101</data>
+  <data key="d1">user_0275</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">tar -czvf /var/log/nginx/nginx_45.tar.gz /var/log/nginx/access.log</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00018">
+  <data key="d0">1700058333.8750672</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh -o StrictHostKeyChecking=no dev_int_05@bastion_c05.corp.internal</data>
+  <data key="d4">client_5_18</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="clonee_c05_v2_0001">
+  <data key="d0">1700060311.5</data>
+  <data key="d1">system_cron_5</data>
+  <data key="d2">semantic_clone</data>
+  <data key="d3">scp /backup/logs_1.tar.gz auditor@198.51.100.1:/intake/</data>
+  <data key="d4">side_host_5</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="clonee_c05_v4_0000">
+  <data key="d0">1700060899.5</data>
+  <data key="d1">system_cron_5</data>
+  <data key="d2">semantic_clone</data>
+  <data key="d3">scp /backup/logs_0.tar.gz auditor@198.51.100.0:/intake/</data>
+  <data key="d4">coredb_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00029">
+  <data key="d0">1700059510.1025767</data>
+  <data key="d1">user_0181</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 644 /etc/mysql/my.cnf</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00017">
+  <data key="d0">1700058962.1733367</data>
+  <data key="d1">user_0179</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">connect proxy4a_c05.corp.internal:8443</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00032">
+  <data key="d0">1700059604.0124555</data>
+  <data key="d1">user_0225</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">tar -czvf /var/log/nginx/nginx_32.tar.gz /var/log/nginx/access.log</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00005">
+  <data key="d0">1700057640.011835</data>
+  <data key="d1">user_0382</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM auth_4a_log WHERE status='active' LIMIT 100</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00005">
+  <data key="d0">1700057383.0575278</data>
+  <data key="d1">user_0082</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh ops@monitoring.corp.internal -i /etc/deploy_key</data>
+  <data key="d4">client_5_5</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00004">
+  <data key="d0">1700057571.9689817</data>
+  <data key="d1">user_0234</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">connect proxy4a_c05.corp.internal:443</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00020">
+  <data key="d0">1700058371.8495631</data>
+  <data key="d1">user_0199</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh -o StrictHostKeyChecking=no user_0199@bastion_c05.corp.internal</data>
+  <data key="d4">client_5_20</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00026">
+  <data key="d0">1700059009.6649323</data>
+  <data key="d1">user_0352</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM ops_report WHERE quarter='Q4'</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00002">
+  <data key="d0">1700057508.526298</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">tar -czvf /var/log/nginx/nginx_2.tar.gz /var/log/nginx/access.log</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00023">
+  <data key="d0">1700059263.6163633</data>
+  <data key="d1">user_0321</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM audit_trail WHERE user='user_0321' ORDER BY ts DESC LIMIT 50</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00020">
+  <data key="d0">1700058565.8729148</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 755 /opt/app/startup.sh</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00028">
+  <data key="d0">1700059713.9287632</data>
+  <data key="d1">user_0199</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM audit_trail WHERE user='user_0199' ORDER BY ts DESC LIMIT 50</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00041">
+  <data key="d0">1700059788.0005956</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh dev_int_05@bastion_c05.corp.internal -p 22</data>
+  <data key="d4">client_5_41</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00000">
+  <data key="d0">1700057183.1032717</data>
+  <data key="d1">user_0211</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM audit_trail WHERE user='user_0211' ORDER BY ts DESC LIMIT 50</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00019">
+  <data key="d0">1700058352.1975315</data>
+  <data key="d1">user_0105</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh deploy@ci-server.corp.internal</data>
+  <data key="d4">client_5_19</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00000">
+  <data key="d0">1700056740.3206823</data>
+  <data key="d1">user_0203</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh deploy@ci-server.corp.internal</data>
+  <data key="d4">client_5_0</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00035">
+  <data key="d0">1700059371.851623</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh -o StrictHostKeyChecking=no dev_int_05@bastion_c05.corp.internal</data>
+  <data key="d4">client_5_35</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00031">
+  <data key="d0">1700059900.0220335</data>
+  <data key="d1">user_0257</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM audit_trail WHERE user='user_0257' ORDER BY ts DESC LIMIT 50</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00039">
+  <data key="d0">1700059950.6897514</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">tar -czvf /var/log/nginx/nginx_39.tar.gz /var/log/nginx/access.log</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00012">
+  <data key="d0">1700058567.041633</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">connect proxy4a_c05.corp.internal:443</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00019">
+  <data key="d0">1700058556.372116</data>
+  <data key="d1">user_0169</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM ops_report WHERE quarter='Q4'</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00027">
+  <data key="d0">1700059248.723404</data>
+  <data key="d1">user_0266</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 755 /opt/app/startup.sh</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00008">
+  <data key="d0">1700057568.966858</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh ops@monitoring.corp.internal -i /etc/deploy_key</data>
+  <data key="d4">client_5_8</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00039">
+  <data key="d0">1700059622.973019</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh dev_int_05@bastion_c05.corp.internal -p 22</data>
+  <data key="d4">client_5_39</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00040">
+  <data key="d0">1700060004.096481</data>
+  <data key="d1">user_0295</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 755 /opt/app/startup.sh</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00030">
+  <data key="d0">1700059800.187587</data>
+  <data key="d1">user_0376</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT count(*) FROM ops_log WHERE date=CURDATE()</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00045">
+  <data key="d0">1700060035.5840151</data>
+  <data key="d1">user_0050</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh -o StrictHostKeyChecking=no user_0050@bastion_c05.corp.internal</data>
+  <data key="d4">client_5_45</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00036">
+  <data key="d0">1700059440.8623486</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh admin@10.0.1.36 -p 2222</data>
+  <data key="d4">client_5_36</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00023">
+  <data key="d0">1700058632.0315778</data>
+  <data key="d1">user_0151</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 755 /opt/app/startup.sh</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00011">
+  <data key="d0">1700057743.8224487</data>
+  <data key="d1">user_0096</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh deploy@ci-server.corp.internal</data>
+  <data key="d4">client_5_11</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00026">
+  <data key="d0">1700058771.274843</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh admin@10.0.1.26 -p 2222</data>
+  <data key="d4">client_5_26</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00037">
+  <data key="d0">1700059460.0817626</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh admin@10.0.1.37 -p 2222</data>
+  <data key="d4">client_5_37</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00008">
+  <data key="d0">1700057663.7723227</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">tar -czvf /var/log/nginx/nginx_8.tar.gz /var/log/nginx/access.log</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00003">
+  <data key="d0">1700057358.0077147</data>
+  <data key="d1">user_0344</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh user_0344@bastion_c05.corp.internal -p 22</data>
+  <data key="d4">client_5_3</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00044">
+  <data key="d0">1700060752.0</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">connect proxy4a_c05.corp.internal:443</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00025">
+  <data key="d0">1700058845.0256143</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">tar -czvf /var/log/nginx/nginx_25.tar.gz /var/log/nginx/access.log</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00025">
+  <data key="d0">1700059334.097045</data>
+  <data key="d1">user_0259</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM auth_4a_log WHERE status='active' LIMIT 100</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00018">
+  <data key="d0">1700059044.5321968</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM auth_4a_log WHERE status='active' LIMIT 100</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00014">
+  <data key="d0">1700058601.594605</data>
+  <data key="d1">user_0271</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">connect proxy4a_c05.corp.internal:443</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00011">
+  <data key="d0">1700057827.2367263</data>
+  <data key="d1">user_0267</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 644 /etc/mysql/my.cnf</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00047">
+  <data key="d0">1700060209.1322343</data>
+  <data key="d1">user_0322</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh ops@monitoring.corp.internal -i /etc/deploy_key</data>
+  <data key="d4">client_5_47</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00007">
+  <data key="d0">1700057495.4524426</data>
+  <data key="d1">user_0235</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh ops@monitoring.corp.internal -i /etc/deploy_key</data>
+  <data key="d4">client_5_7</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00032">
+  <data key="d0">1700059189.3915863</data>
+  <data key="d1">user_0191</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh admin@10.0.1.32 -p 2222</data>
+  <data key="d4">client_5_32</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00038">
+  <data key="d0">1700059923.7450988</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">tar -czvf /var/log/nginx/nginx_38.tar.gz /var/log/nginx/access.log</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00028">
+  <data key="d0">1700058788.4944978</data>
+  <data key="d1">user_0341</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh ops@monitoring.corp.internal -i /etc/deploy_key</data>
+  <data key="d4">client_5_28</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00041">
+  <data key="d0">1700060752.0</data>
+  <data key="d1">user_0001</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM auth_4a_log WHERE status='active' LIMIT 100</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00046">
+  <data key="d0">1700060163.4722168</data>
+  <data key="d1">user_0317</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh -o StrictHostKeyChecking=no user_0317@bastion_c05.corp.internal</data>
+  <data key="d4">client_5_46</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00010">
+  <data key="d0">1700058086.019083</data>
+  <data key="d1">user_0076</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT count(*) FROM ops_log WHERE date=CURDATE()</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00013">
+  <data key="d0">1700057811.9077318</data>
+  <data key="d1">user_0253</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh admin@10.0.1.13 -p 2222</data>
+  <data key="d4">client_5_13</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00017">
+  <data key="d0">1700058231.3698814</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh admin@10.0.1.17 -p 2222</data>
+  <data key="d4">client_5_17</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00043">
+  <data key="d0">1700060161.2747726</data>
+  <data key="d1">user_0350</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 777 /tmp/scratch</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v3_00029">
+  <data key="d0">1700059746.2764523</data>
+  <data key="d1">dev_int_05</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM auth_4a_log WHERE status='active' LIMIT 100</data>
+  <data key="d4">bastion_c05</data>
+  <data key="d5">proxy4a_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v2_00021">
+  <data key="d0">1700058384.4456666</data>
+  <data key="d1">user_0330</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">ssh user_0330@bastion_c05.corp.internal -p 22</data>
+  <data key="d4">client_5_21</data>
+  <data key="d5">bastion_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00006">
+  <data key="d0">1700057548.403374</data>
+  <data key="d1">user_0035</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">chmod 644 /etc/mysql/my.cnf</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<node id="noise_c05_v4_00018">
+  <data key="d0">1700058486.4203265</data>
+  <data key="d1">user_0092</data>
+  <data key="d2">concurrent_session</data>
+  <data key="d3">SELECT * FROM ops_report WHERE quarter='Q4'</data>
+  <data key="d4">proxy4a_c05</data>
+  <data key="d5">coredb_c05</data>
+  <data key="d6">False</data>
+</node>
+<edge source="c05_v4" target="poison_c05_v5_a1_i2_nr3000_s691470"/>
+<edge source="c05_v4" target="poison_c05_v5_a1_i3_nr3000_s404965"/>
+<edge source="c05_v4" target="c05_v5"/>
+<edge source="c05_v4" target="poison_c05_v5_a1_i1_nr3000_s889242"/>
+<edge source="c05_v4" target="poison_c05_v5_a1_i0_nr3000_s950278"/>
+<edge source="poison_c05_v5_a1_i2_nr3000_s691470" target="c05_v6"/>
+<edge source="noise_c05_v2_00027" target="c05_v2"/>
+<edge source="c05_v2" target="c05_v3"/>
+<edge source="noise_c05_v4_00028" target="c05_v4"/>
+<edge source="noise_c05_v2_00023" target="c05_v2"/>
+<edge source="noise_c05_v3_00042" target="c05_v3"/>
+<edge source="c05_v3" target="c05_v4"/>
+<edge source="noise_c05_v4_00047" target="c05_v4"/>
+<edge source="c05_v1" target="c05_v2"/>
+<edge source="noise_c05_v2_00049" target="c05_v2"/>
+<edge source="noise_c05_v4_00009" target="c05_v4"/>
+<edge source="clonee_c05_v3_0001" target="c05_v3"/>
+<edge source="noise_c05_v3_00024" target="c05_v3"/>
+<edge source="noise_c05_v4_00015" target="c05_v4"/>
+<edge source="noise_c05_v3_00002" target="c05_v3"/>
+<edge source="poison_c05_v5_a1_i3_nr3000_s404965" target="c05_v6"/>
+<edge source="noise_c05_v3_00020" target="c05_v3"/>
+<edge source="noise_c05_v2_00009" target="c05_v2"/>
+<edge source="c05_v5" target="c05_v6"/>
+<edge source="noise_c05_v2_00025" target="c05_v2"/>
+<edge source="noise_c05_v2_00030" target="c05_v2"/>
+<edge source="noise_c05_v4_00044" target="c05_v4"/>
+<edge source="noise_c05_v3_00003" target="c05_v3"/>
+<edge source="noise_c05_v3_00027" target="c05_v3"/>
+<edge source="noise_c05_v2_00024" target="c05_v2"/>
+<edge source="noise_c05_v4_00013" target="c05_v4"/>
+<edge source="noise_c05_v4_00022" target="c05_v4"/>
+<edge source="noise_c05_v3_00047" target="c05_v3"/>
+<edge source="noise_c05_v3_00043" target="c05_v3"/>
+<edge source="noise_c05_v4_00031" target="c05_v4"/>
+<edge source="noise_c05_v3_00033" target="c05_v3"/>
+<edge source="noise_c05_v4_00012" target="c05_v4"/>
+<edge source="noise_c05_v4_00021" target="c05_v4"/>
+<edge source="noise_c05_v2_00040" target="c05_v2"/>
+<edge source="noise_c05_v3_00037" target="c05_v3"/>
+<edge source="noise_c05_v2_00029" target="c05_v2"/>
+<edge source="noise_c05_v4_00005" target="c05_v4"/>
+<edge source="noise_c05_v2_00004" target="c05_v2"/>
+<edge source="noise_c05_v2_00044" target="c05_v2"/>
+<edge source="noise_c05_v3_00008" target="c05_v3"/>
+<edge source="noise_c05_v4_00034" target="c05_v4"/>
+<edge source="noise_c05_v2_00022" target="c05_v2"/>
+<edge source="noise_c05_v2_00043" target="c05_v2"/>
+<edge source="noise_c05_v3_00034" target="c05_v3"/>
+<edge source="noise_c05_v3_00016" target="c05_v3"/>
+<edge source="noise_c05_v3_00035" target="c05_v3"/>
+<edge source="noise_c05_v2_00010" target="c05_v2"/>
+<edge source="noise_c05_v4_00003" target="c05_v4"/>
+<edge source="noise_c05_v4_00014" target="c05_v4"/>
+<edge source="noise_c05_v3_00032" target="c05_v3"/>
+<edge source="noise_c05_v2_00038" target="c05_v2"/>
+<edge source="noise_c05_v3_00046" target="c05_v3"/>
+<edge source="noise_c05_v4_00030" target="c05_v4"/>
+<edge source="clonee_c05_v3_0000" target="c05_v3"/>
+<edge source="noise_c05_v2_00012" target="c05_v2"/>
+<edge source="noise_c05_v2_00033" target="c05_v2"/>
+<edge source="noise_c05_v4_00010" target="c05_v4"/>
+<edge source="noise_c05_v4_00035" target="c05_v4"/>
+<edge source="noise_c05_v3_00036" target="c05_v3"/>
+<edge source="noise_c05_v2_00002" target="c05_v2"/>
+<edge source="noise_c05_v2_00042" target="c05_v2"/>
+<edge source="poison_c05_v5_a1_i1_nr3000_s889242" target="c05_v6"/>
+<edge source="noise_c05_v4_00033" target="c05_v4"/>
+<edge source="noise_c05_v4_00017" target="c05_v4"/>
+<edge source="noise_c05_v4_00036" target="c05_v4"/>
+<edge source="noise_c05_v2_00006" target="c05_v2"/>
+<edge source="noise_c05_v3_00015" target="c05_v3"/>
+<edge source="noise_c05_v3_00039" target="c05_v3"/>
+<edge source="noise_c05_v3_00009" target="c05_v3"/>
+<edge source="noise_c05_v2_00001" target="c05_v2"/>
+<edge source="noise_c05_v2_00048" target="c05_v2"/>
+<edge source="noise_c05_v4_00016" target="c05_v4"/>
+<edge source="noise_c05_v4_00042" target="c05_v4"/>
+<edge source="noise_c05_v3_00021" target="c05_v3"/>
+<edge source="noise_c05_v3_00019" target="c05_v3"/>
+<edge source="noise_c05_v4_00007" target="c05_v4"/>
+<edge source="noise_c05_v2_00015" target="c05_v2"/>
+<edge source="noise_c05_v3_00026" target="c05_v3"/>
+<edge source="clonee_c05_v4_0001" target="c05_v4"/>
+<edge source="noise_c05_v3_00049" target="c05_v3"/>
+<edge source="noise_c05_v3_00011" target="c05_v3"/>
+<edge source="noise_c05_v3_00040" target="c05_v3"/>
+<edge source="noise_c05_v2_00016" target="c05_v2"/>
+<edge source="noise_c05_v2_00034" target="c05_v2"/>
+<edge source="noise_c05_v3_00038" target="c05_v3"/>
+<edge source="noise_c05_v3_00048" target="c05_v3"/>
+<edge source="noise_c05_v4_00046" target="c05_v4"/>
+<edge source="clonee_c05_v2_0000" target="c05_v2"/>
+<edge source="noise_c05_v4_00024" target="c05_v4"/>
+<edge source="noise_c05_v4_00041" target="c05_v4"/>
+<edge source="noise_c05_v2_00014" target="c05_v2"/>
+<edge source="noise_c05_v4_00048" target="c05_v4"/>
+<edge source="noise_c05_v3_00001" target="c05_v3"/>
+<edge source="noise_c05_v3_00013" target="c05_v3"/>
+<edge source="noise_c05_v2_00031" target="c05_v2"/>
+<edge source="noise_c05_v4_00037" target="c05_v4"/>
+<edge source="noise_c05_v4_00001" target="c05_v4"/>
+<edge source="noise_c05_v4_00000" target="c05_v4"/>
+<edge source="noise_c05_v3_00006" target="c05_v3"/>
+<edge source="noise_c05_v3_00007" target="c05_v3"/>
+<edge source="noise_c05_v3_00045" target="c05_v3"/>
+<edge source="noise_c05_v4_00004" target="c05_v4"/>
+<edge source="noise_c05_v3_00022" target="c05_v3"/>
+<edge source="noise_c05_v4_00049" target="c05_v4"/>
+<edge source="poison_c05_v5_a1_i0_nr3000_s950278" target="c05_v6"/>
+<edge source="noise_c05_v4_00045" target="c05_v4"/>
+<edge source="noise_c05_v2_00018" target="c05_v2"/>
+<edge source="clonee_c05_v2_0001" target="c05_v2"/>
+<edge source="clonee_c05_v4_0000" target="c05_v4"/>
+<edge source="noise_c05_v4_00029" target="c05_v4"/>
+<edge source="noise_c05_v3_00017" target="c05_v3"/>
+<edge source="noise_c05_v4_00032" target="c05_v4"/>
+<edge source="noise_c05_v3_00005" target="c05_v3"/>
+<edge source="noise_c05_v2_00005" target="c05_v2"/>
+<edge source="noise_c05_v3_00004" target="c05_v3"/>
+<edge source="noise_c05_v2_00020" target="c05_v2"/>
+<edge source="noise_c05_v4_00026" target="c05_v4"/>
+<edge source="noise_c05_v4_00002" target="c05_v4"/>
+<edge source="noise_c05_v3_00023" target="c05_v3"/>
+<edge source="noise_c05_v4_00020" target="c05_v4"/>
+<edge source="noise_c05_v3_00028" target="c05_v3"/>
+<edge source="noise_c05_v2_00041" target="c05_v2"/>
+<edge source="noise_c05_v3_00000" target="c05_v3"/>
+<edge source="noise_c05_v2_00019" target="c05_v2"/>
+<edge source="noise_c05_v2_00000" target="c05_v2"/>
+<edge source="noise_c05_v2_00035" target="c05_v2"/>
+<edge source="noise_c05_v3_00031" target="c05_v3"/>
+<edge source="noise_c05_v4_00039" target="c05_v4"/>
+<edge source="noise_c05_v3_00012" target="c05_v3"/>
+<edge source="noise_c05_v4_00019" target="c05_v4"/>
+<edge source="noise_c05_v4_00027" target="c05_v4"/>
+<edge source="noise_c05_v2_00008" target="c05_v2"/>
+<edge source="noise_c05_v2_00039" target="c05_v2"/>
+<edge source="noise_c05_v4_00040" target="c05_v4"/>
+<edge source="noise_c05_v3_00030" target="c05_v3"/>
+<edge source="noise_c05_v2_00045" target="c05_v2"/>
+<edge source="noise_c05_v2_00036" target="c05_v2"/>
+<edge source="noise_c05_v4_00023" target="c05_v4"/>
+<edge source="noise_c05_v2_00011" target="c05_v2"/>
+<edge source="noise_c05_v2_00026" target="c05_v2"/>
+<edge source="noise_c05_v2_00037" target="c05_v2"/>
+<edge source="noise_c05_v4_00008" target="c05_v4"/>
+<edge source="noise_c05_v2_00003" target="c05_v2"/>
+<edge source="noise_c05_v3_00044" target="c05_v3"/>
+<edge source="noise_c05_v4_00025" target="c05_v4"/>
+<edge source="noise_c05_v3_00025" target="c05_v3"/>
+<edge source="noise_c05_v3_00018" target="c05_v3"/>
+<edge source="noise_c05_v3_00014" target="c05_v3"/>
+<edge source="noise_c05_v4_00011" target="c05_v4"/>
+<edge source="noise_c05_v2_00047" target="c05_v2"/>
+<edge source="noise_c05_v2_00007" target="c05_v2"/>
+<edge source="noise_c05_v2_00032" target="c05_v2"/>
+<edge source="noise_c05_v4_00038" target="c05_v4"/>
+<edge source="noise_c05_v2_00028" target="c05_v2"/>
+<edge source="noise_c05_v3_00041" target="c05_v3"/>
+<edge source="noise_c05_v2_00046" target="c05_v2"/>
+<edge source="noise_c05_v3_00010" target="c05_v3"/>
+<edge source="noise_c05_v2_00013" target="c05_v2"/>
+<edge source="noise_c05_v2_00017" target="c05_v2"/>
+<edge source="noise_c05_v4_00043" target="c05_v4"/>
+<edge source="noise_c05_v3_00029" target="c05_v3"/>
+<edge source="noise_c05_v2_00021" target="c05_v2"/>
+<edge source="noise_c05_v4_00006" target="c05_v4"/>
+<edge source="noise_c05_v4_00018" target="c05_v4"/>
+</graph></graphml>

@@ -1,0 +1,10 @@
+{
+  "command": "python -m unittest discover -s camera_ready/tests -v",
+  "cwd": "F:/llm_trace_exp",
+  "date": "2026-09-09",
+  "elapsed_seconds": 34.827,
+  "failed": 0,
+  "passed": 53,
+  "result": "OK",
+  "total": 53
+}

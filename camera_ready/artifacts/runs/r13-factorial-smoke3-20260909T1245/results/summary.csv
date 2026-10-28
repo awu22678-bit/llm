@@ -1,0 +1,13 @@
+scope,method,precision_micro,recall_micro,f1_micro,f1_campaign_mean,f1_campaign_ci95_lower,f1_campaign_ci95_upper,candidate_recall_micro,path_exists_count,tp,fp,fn,exact_match_count,campaign_count
+C_E,Uniform,0.88,0.88,0.88,0.88,0.8,0.96,1.0,20,88,12,12,14,20
+C_E,Topology-HubPenalty,0.88,0.88,0.88,0.88,0.8,0.96,1.0,20,88,12,12,14,20
+C_E,EventTypeIP-Rule,0.88,0.88,0.88,0.88,0.8,0.96,1.0,20,88,12,12,14,20
+C_E,LLM-FrozenScores,0.92,0.92,0.92,0.92,0.84,0.98,1.0,20,92,8,8,16,20
+C_W,Uniform,0.88,0.88,0.88,0.88,0.8,0.96,1.0,20,88,12,12,14,20
+C_W,Topology-HubPenalty,0.88,0.88,0.88,0.88,0.8,0.96,1.0,20,88,12,12,14,20
+C_W,EventTypeIP-Rule,0.88,0.88,0.88,0.88,0.8,0.96,1.0,20,88,12,12,14,20
+C_W,LLM-FrozenScores,0.92,0.92,0.92,0.92,0.84,0.98,1.0,20,92,8,8,16,20
+C_I,Uniform,0.88,0.88,0.88,0.88,0.8,0.96,1.0,20,88,12,12,14,20
+C_I,Topology-HubPenalty,0.88,0.88,0.88,0.88,0.8,0.96,1.0,20,88,12,12,14,20
+C_I,EventTypeIP-Rule,0.88,0.88,0.88,0.88,0.8,0.96,1.0,20,88,12,12,14,20
+C_I,LLM-FrozenScores,0.92,0.92,0.92,0.92,0.84,0.98,1.0,20,92,8,8,16,20

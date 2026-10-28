@@ -1,0 +1,6 @@
+﻿Setting,Inject_Hops,Gamma,Hit,Campaigns,Recovery_Rate,Note
+baseline_topo_hub_no_suffix,0,0.2,20,20,1.0,T1b infer_chain_start; use_suffix_hub=False; deep benign→alert
+deep_benign_hops8_gamma0.2,8,0.2,0,20,0.0,T1b infer_chain_start; use_suffix_hub=False; deep benign→alert
+deep_benign_hops12_gamma0.2,12,0.2,0,20,0.0,T1b infer_chain_start; use_suffix_hub=False; deep benign→alert
+deep_benign_hops8_gamma0_no_prior,8,0.0,0,20,0.0,T1b infer_chain_start; use_suffix_hub=False; deep benign→alert
+deep_benign_hops8_gamma1_prior_only,8,1.0,20,20,1.0,T1b infer_chain_start; use_suffix_hub=False; deep benign→alert

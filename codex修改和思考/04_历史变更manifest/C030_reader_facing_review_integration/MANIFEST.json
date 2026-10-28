@@ -1,0 +1,35 @@
+{
+  "revision": "C030",
+  "date": "2026-09-10",
+  "scope": "reader-facing integration of Review 1.1-1.5 and Review 2 without new experiments",
+  "new_experiments": false,
+  "new_model_calls": false,
+  "frozen_results_modified": false,
+  "tests": {
+    "passed": 56,
+    "failed": 0
+  },
+  "pdf": {
+    "pages": 18,
+    "overfull": 0,
+    "undefined_references": 0,
+    "undefined_citations": 0,
+    "fonts_embedded": true
+  },
+  "review_status": {
+    "R1.1": "PARTIAL",
+    "R1.2": "PARTIAL",
+    "R1.3": "PARTIAL",
+    "R1.4": "PARTIAL",
+    "R1.5": "PARTIAL",
+    "R2": "PASS"
+  },
+  "sha256": {
+    "llncs_submit/main.tex": "D39D11AB9C87E857585735598FC77DFDFFF03129443709CAF041E8F9021A0B9A",
+    "camera_ready/tests/test_manuscript_claims.py": "18F46CC938FFDA2339E846EDD2218AFC9E2A28D87F6C07B42D0F787E806BC938",
+    "llncs_submit/figures/image1.pdf": "8A73DAA3DAF34D9B7F203B32C7D4CC94F1F299BD5A12CAC547E68118E8A1A2FB",
+    "ISPEC2026_LLM_Trace_Camera_Ready.pdf": "269540261E29FD4AE74FEB5FBCD9F583128D2FBE11A87B0A119A1495A07C9F5B",
+    "ISPEC2026_LLM_Trace_LaTeX_Submission.zip": "1B392A8DF05B5BAC4670F62C48A420A2F6C86A209154C235E63E0305AC37EC9D"
+  },
+  "pre_revision_archive": "camera_ready/archive/C029_pre_C030_reader_facing_review_integration/"
+}

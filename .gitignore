@@ -1,0 +1,25 @@
+# Local or generated state
+.codex_tmp/
+node_modules/
+__pycache__/
+*.pyc
+*.tmp
+~$*
+
+# Credentials and private captures
+deepseek_api.txt
+**/keys/
+**/id_rsa*
+**/*.pem
+**/*.key
+**/pilot/raw/collector/unified.jsonl
+
+# Packaging outputs
+cloud_export/
+codex_cloud_ready_20261028/
+
+# Unrelated personal application materials found in the source tree
+outputs/
+report/
+resume_preview*.png
+scripts/build_zhongshan_resume.js

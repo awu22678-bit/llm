@@ -1,0 +1,11 @@
+--- a/camera_ready/REVIEW_CLOSURE_AUDIT_ZH.md
++++ b/camera_ready/REVIEW_CLOSURE_AUDIT_ZH.md
+@@ -58,7 +58,7 @@
+ 
+ ## 5. 新发现的记录偏差
+ 
+-`RESPONSE_TO_REVIEWERS_DRAFT.md`、`REVISION_ANALYSIS_ZH.md` 和本审计文件曾保留早期 34/35/42 的测试数字；当前根目录实跑为 44/44，且已由 C014 归档。C009/C010/C011/C012 历史目录保持不可变；当前源的最终 PDF/页数仍需独立构建门禁。
++`RESPONSE_TO_REVIEWERS_DRAFT.md`、`REVISION_ANALYSIS_ZH.md` 和本审计文件曾保留早期 34/35/42/44 的测试数字；当前根目录实跑为 46/46，且已由 C016 归档。C009/C010/C011/C012 历史目录保持不可变；当前源的最终 PDF/页数仍需独立构建门禁。
+ 
+ ## 6. 提交前优先级
+ 

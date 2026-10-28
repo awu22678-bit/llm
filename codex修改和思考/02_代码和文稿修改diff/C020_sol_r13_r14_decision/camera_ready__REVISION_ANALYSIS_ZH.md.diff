@@ -1,0 +1,46 @@
+diff --git a/.codex_backups/llm_trace_camera_ready/20260908T083917_P0/changes/C020_sol_r13_r14_decision/prechange/camera_ready/REVISION_ANALYSIS_ZH.md b/.codex_backups/llm_trace_camera_ready/20260908T083917_P0/changes/C020_sol_r13_r14_decision/postchange/camera_ready/REVISION_ANALYSIS_ZH.md
+index 3ef1c6c..68a26b1 100644
+--- a/.codex_backups/llm_trace_camera_ready/20260908T083917_P0/changes/C020_sol_r13_r14_decision/prechange/camera_ready/REVISION_ANALYSIS_ZH.md
++++ b/.codex_backups/llm_trace_camera_ready/20260908T083917_P0/changes/C020_sol_r13_r14_decision/postchange/camera_ready/REVISION_ANALYSIS_ZH.md
+@@ -4,7 +4,7 @@
+ 
+ 这篇论文现在最需要保住的不是旧稿中的 0.96、100% 或“降低分析员负担”等强结论，而是一个可被代码、不可变结果和反事实实验共同支持的窄结论：
+ 
+-在预先构造的合成事件依赖图、固定告警、oracle chain start 和相同标签隔离过滤结果上，冻结的二元 LLM 判断把单路径 micro-F1 从三个确定性控制的 0.88 提高到 0.92。新增的候选范围因子实验在完整反向闭包 $C_E$、仅时间窗 $C_W$ 和部署过滤 $C_I$ 上都得到 0.88/0.92，差分中的差分为 0；但当前生成器没有任何 entity-anchor 过滤删除，因此这只是固定图上的条件隔离。改进只发生在 2 个 campaign，其余 18 个持平；1,000 次置换的 $p_{C_E}=0.0759$、$p_{C_I}=0.0539$，不能称为统计显著结果。
++在预先构造的合成事件依赖图、固定告警、oracle chain start 和相同标签隔离过滤结果上，冻结的二元 LLM 判断把单路径 micro-F1 从三个确定性控制的 0.88 提高到 0.92。新增的候选范围因子实验在完整反向闭包 $C_E$、仅时间窗 $C_W$ 和部署过滤 $C_I$ 上都得到 0.88/0.92，差分中的差分为 0；但当前生成器没有任何 entity-anchor 过滤删除，故实际只有 $C_E$ 与 $C_W$ 两种不同范围。它只回答固定图上的时间窗恢复，不能写成实体过滤已解耦。改进只发生在 2 个 campaign，其余 18 个持平；1,000 次置换的 $p_{C_E}=0.0759$、$p_{C_I}=0.0539$，不能称为统计显著结果。
+ 
+ 这个结论仍有研究价值，因为它把“单路径约束带来的巨大压缩”和“语义分数内容带来的额外 4 个百分点”分开了。但它不能被扩写为端到端检测、企业泛化、真实 SOC 有效性、Text-to-SPL 跨 schema 100% 成功或分析员时间下降。
+ 
+@@ -48,15 +48,15 @@
+ 
+ 措施：把贡献名称改为 conditional downstream ranking；新增完整闭包/时间窗/部署过滤三范围因子，预测接口显式接受预选边并对缺失指纹 fail-closed。三范围 F1 都是 Rule=.88、LLM=.92，candidate recall=1.0，$C_E$ 的 p=.0759，$C_W/C_I$ 的 p=.0539；不能称统计显著。
+ 
+-残余风险：当前合成生成器的 causal_drop=0，$C_W=C_I$，所以仍没有验证 entity-anchor 过滤在真实图中的交互。机械审计还确认：prompt 暴露了 $time_u/time_v$，但修改任一端点时间不会改变当前 semantic fingerprint；这不是本轮擅自修改的内容，因为会使历史 score cache 失效。下一步仍需由 5.6-sol 决定是否在独立 graph builder、candidate filter 和 semantic scorer 上做 2×2×2 因子设计，并报告每层 recall 和边数。边界审计产物为 `r16-boundary-audit-20260909T1600`。
++残余风险与 5.6-sol 决策：当前合成生成器的 causal_drop=0，$C_W=C_I$，所以仍没有验证 entity-anchor 过滤与 LLM 排名的交互。`r21-sol-sufficiency-20260909T1720` 的 observable-only 断联 fixture 只验证过滤机制会执行，并且事后 candidate recall 为 98/100；它不使用 LLM 分数，也不是数据集级实证。时间迁移门禁显示 hypothetical v2 的 3,258 个 keys 在 legacy cache 中命中 0 个，因此决定为 `NO_GO_WITHOUT_RESCORING`，不得复制旧分数冒充新实验。真正闭环仍需预先声明的自然 entity-disjoint 候选、冻结 prompt/key 后重新评分，并报告逐层 recall 与排名结果。
+ 
+ ### Review 1.4：RAG 100% 不可复现
+ 
+ 判断：成立，而且代码审计发现问题比评论更严重。检索实际是 keyword Top-1 加 character-bigram cosine fallback；45 个 hard SQL 样本的成功依赖 GT 触发修复。
+ 
+-措施：主表改报无后续 GT 修复的 t=0 通过率 91.0%，hard 70.0%；schema-only 对应为 78.8% overall，压力集为 85.3%。严格审计另报 final repair-assisted 79.4%/100%，并发现 Full 首轮有 63 个 overall-valid 但 SQLite-oracle-false；500/500 只作为被排除的历史值解释，不再是贡献。进一步加入无 GT、无 API 的规则重放边界检查：schema-only 为 350/496（70.6%），Full 为 353/455（77.6%），压力集为 46/64（71.9%）；这不是新生成或独立 benchmark，但明确表明历史 100% 不能解释为无真值 RAG 结果。压力集使用同两类 schema，不构成公开或 schema-disjoint benchmark。
++措施：主表改报无后续 GT 修复的 t=0 通过率 91.0%，hard 70.0%；schema-only 对应为 78.8% overall，压力集为 85.3%。严格审计曾汇总 Full 首轮 63 个 overall-valid 但 SQLite-oracle-false；5.6-sol 复核将其拆分为 45 个 seeded-empty 与 18 个缺表 harness failure，因此该旧汇总不能解释为 63 个语义错误。500/500 只作为被排除的历史值解释，不再是贡献。进一步加入无 GT、无 API 的规则重放边界检查：schema-only 为 350/496（70.6%），Full 为 353/455（77.6%），压力集为 46/64（71.9%）；这不是新生成或独立 benchmark，但明确表明历史 100% 不能解释为无真值 RAG 结果。压力集使用同两类 schema，不构成公开或 schema-disjoint benchmark。
+ 
+-后续必要实验：按 schema 隔离训练/开发/测试；冻结测试集后再开发 prompt；生成与修复阶段禁止读取 GT；分别报告 syntax、execution 和 denotation accuracy；发布全部输入输出。代码审计确认 `4.2/run_hetero_exp.py` 有 19 处 `ground_truth_logic` 使用，其中包含 Full prototype 的 JOIN repair 与语义/oracle 评估；当前无 GT replay 只是在历史生成结果上重放，不能替代独立生成。
++5.6-sol 的 SQLite 复核进一步把 main Full 的 205 个首轮 SQL 行分成 130 个 weak-witness pass、45 个 seeded-empty、18 个因 simple harness 未创建 `bastion_log` 导致的缺表失败，以及 12 个 complex skip；stress Full 的 26 个首轮 SQL 行全部 skip。空结果不自动等于语义错误，缺表是 evaluator failure，skip 没有被评分，故这些字段不能称 denotation accuracy。仓库没有冻结的未见 schema、可执行数据库实例或 expected result sets；本轮决定不在同一数据上消耗 API token 重跑，也不把现有数据重命名为 schema-disjoint。后续必要实验仍是按 schema 隔离训练/开发/测试、冻结测试集后再开发 prompt、生成与修复阶段禁止读取 GT，并分别报告 syntax、execution 和 denotation accuracy。
+ 
+ ### Review 1.5：分析员负担没有用户研究
+ 
+@@ -74,11 +74,11 @@
+ 
+ ## 四、工程自验证结果
+ 
+-- 完整测试：46/46 通过（2026-09-09 复核；新增候选范围接口、冻结路径回放、严格 Text-to-SPL 指标、无 GT 重放边界、指纹时间审计和文稿绑定测试）。
++- 完整测试：53/53 通过（2026-09-09 复核；新增候选范围接口、冻结路径回放、严格 Text-to-SPL 指标、无 GT 重放边界、指纹时间迁移门禁、实体断联机制 fixture、SQLite oracle 范围和文稿绑定测试）。
+ - 主 canonical run：manifest 和所有 payload SHA-256 通过。
+ - 候选范围因子 run：`r13-factorial-full-20260909T1300`，完整闭包分数表 2,905/2,905 覆盖，manifest 通过。
+ - Text-to-SPL 严格审计 run：`r14-strict-audit-20260909T1330`，manifest 通过，重复 run ID 被拒绝且原 manifest 不变；无 GT/无 API 重放 run：`r14-strict-audit-gtfree-20260909T1430`，manifest 通过。
+-- R1.3/R1.4 机械边界审计 run：`r16-boundary-audit-20260909T1600`，manifest 通过；确认时间字段未进入 fingerprint、当前 causal_drop=0、预测接口无监督参数，以及历史 Text-to-SPL 的 19 处 GT 使用点。
++- R1.3/R1.4 机械边界审计 run：`r16-boundary-audit-20260909T1600`，manifest 通过；5.6-sol 高判断 run：`r21-sol-sufficiency-20260909T1720`，manifest SHA-256 `463794CBBD0C9EC43C8F2CC5A3753CB1D47DE4FFA90298F46CD5F83A7D0C378A`，API calls=0。前一个 `r20` 诊断因 C_W 定义漂移保留但已明确 superseded，论文不得引用。
+ - LaTeX：历史 C009 PDF 为 16 页且通过既有视觉审计；当前 R13/R14 集成源在本机达到 17 页 XDV，但离线 TeX 缓存缺少 `cmmi5.pfb`，尚未产生可替换 PDF，不能把当前源称为已完成最终编译。
+ - PDF 文本核对：不存在 0.96、未解析 ?? 或 DARPA schema 表。
+ - 视觉核对：主结果、置换、试点、复现映射、逐 campaign 和 Text-to-SPL 表均在页面边界内。

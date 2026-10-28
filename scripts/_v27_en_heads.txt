@@ -1,0 +1,80 @@
+[3] summary
+[5] Keywords: zero trust; compliance audit; Text-to-SPL; provenance map; large language model
+[6] 1 Introduction
+[14] 2 Related work
+[18] 3 methods
+[22] 3.1 Threat model and problem definition
+[27] 3.2  意图捕获与 RAG 合规注入
+[29] 3.3 Text-to-SPL compilation and execution
+[31] 3.4 Provenance graph construction and Reverse-closure foil
+[33] 3.5 Spatiotemporal filtering and MLE single path
+[39] 4 Experimental settings
+[51] 4.1 LLM and recurring configuration
+[56] 4.2 Experimental caliber
+[58] 5 Experimental results and analysis
+[60] 5.1 Search front-end (brief description)
+[70] 150
+[71] 88.0%
+[72] 100%
+[74] 200
+[75] 93.5%
+[76] 100%
+[78] 150
+[79] 52.0%
+[80] 100%
+[87] 5.2 End-to-end comparison: False positive compression and path reviewability
+[98] 0.000
+[99] 0.000
+[100] 0.000
+[101] 2
+[102] 100
+[104] 0.002
+[105] 1.000
+[106] 0.004
+[107] 50000
+[108] 0
+[110] 0.031
+[111] 1.000
+[112] 0.059
+[113] 3168
+[114] 0
+[116] 0.960
+[117] 0.960
+[118] 0.960
+[119] 4
+[120] 4
+[128] 5.3 Single-path fair comparison and conditional gain
+[132] Table 3 Single-path fairness comparison (ρ=3000)
+[142] 0.9000
+[143] 0.9000
+[144] 0.9000
+[145] 10
+[146] 10
+[149] 0.9200
+[150] 0.9200
+[151] 0.9200
+[152] 8
+[153] 8
+[156] 0.9600
+[157] 0.9600
+[158] 0.9600
+[159] 4
+[160] 4
+[163] Table 4 Conditional gain boundary (GT chain head, ρ=3000)
+[170] 20
+[171] 0.92
+[172] 0.98
+[175] 4
+[176] 0.60
+[177] 1.00
+[180] 20
+[181] 0.92
+[182] 0.98
+[185] 4
+[186] 0.60
+[187] 1.00
+[200] 0.6
+[201] 1.0
+[202] 0.4
+[203] 1
+[205] 0.6

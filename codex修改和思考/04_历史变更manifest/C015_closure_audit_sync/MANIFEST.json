@@ -1,0 +1,36 @@
+{
+  "change": "C015_closure_audit_sync",
+  "diffs": [
+    {
+      "changed_lines": 20,
+      "label": "camera_ready/REVIEW_CLOSURE_AUDIT_ZH.md",
+      "patch": "patches/camera_ready__REVIEW_CLOSURE_AUDIT_ZH.md.diff"
+    }
+  ],
+  "files": [
+    {
+      "bytes": 15836,
+      "path": "build/C014_gtfree/main.log",
+      "sha256": "8E9A84E5776BA321CAC94AB44FADCEAC753968A7584744F35D56547BA9A98010"
+    },
+    {
+      "bytes": 8260,
+      "path": "patches/camera_ready__REVIEW_CLOSURE_AUDIT_ZH.md.diff",
+      "sha256": "3EB6D22B60327B7C857126DD44FDA8CF3CD0B7152BB7ACB20E74A038C8033FC6"
+    },
+    {
+      "bytes": 9500,
+      "path": "postchange/camera_ready/REVIEW_CLOSURE_AUDIT_ZH.md",
+      "sha256": "5891E8FBF0FFFCB195FEC0ECFB21DB877A7AE68E686C3B2975D72124F21ED578"
+    },
+    {
+      "bytes": 8395,
+      "path": "prechange/camera_ready/REVIEW_CLOSURE_AUDIT_ZH.md",
+      "sha256": "9FAEBCAA63E2A92121DBC6FF9757418389ECC3C40E8DD40BB10BC7D227814C43"
+    }
+  ],
+  "prechange_snapshots_present": true,
+  "revision_id": "20260908T083917_P0",
+  "schema_version": 1,
+  "summary": "Synchronized reviewer-closure audit with R13/R14/C014 evidence, current 44-test status, and latest source-level build boundary."
+}

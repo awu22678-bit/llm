@@ -1,0 +1,5 @@
+Battle,T_compile_ms,T_retrieval_ms,T_LLM_prune_ms,T_total_s,note
+C_01,0.12,66.61,17776.11,17.84,measured;single_shot;n=1;rho=3000;cache=fresh_campaign;clear_each_rep=True;dry_run=False;api_http
+C_05,0.11,78.48,18257.32,18.34,measured;single_shot;n=1;rho=3000;cache=fresh_campaign;clear_each_rep=True;dry_run=False;api_http
+C_08,0.11,78.16,14967.96,15.05,measured;single_shot;n=1;rho=3000;cache=fresh_campaign;clear_each_rep=True;dry_run=False;api_http
+Human_Tier3_MTTR_s,-,-,-,2700,illustrative_reference_only

@@ -1,0 +1,2 @@
+Selftest only validates ingest parses class events without GT.
+Attack campaigns not run yet.

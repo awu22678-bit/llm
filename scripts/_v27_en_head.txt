@@ -1,0 +1,159 @@
+[0] LLM-Trace: Security semantic compilation and provenance graph pruning for zero-trust terminal compliance auditing
+
+[1] ——Semantic counterfactuals, chain head perturbations and lower bounds of true mining at the same level
+
+[2] (Internal Chinese working draft; please use anonymous English draft LLM_Trace_ISPEC2026_Paper_v22_EN.docx for official submission to ISPEC 2026)
+
+[3] summary
+
+[4] After zero trust was implemented, Tier-2/3 audits often resulted in excessively large provenance subgraphs: many false positives and difficult to review. This paper focuses on extracting interpretable attack edge paths from throat noise (account/session granularity, excluding natural person mapping), and proposes LLM-Trace: RAG-assisted cross-source retrieval, semantically scoring candidate edges on reverse closure and extracting single paths with MLE. The main experiment achieved F1=0.96 under the synthetic application layer benchmark and fair single-path settings (+4pp relative to the simplified single-path baseline in the warehouse; unofficial Session-window foil/Captain reproduction). In the offline semantic score counterfactual, F1 dropped to 0.90/0.88 after fractional constantization/shuffle; under the same protocol, "I_causal+topological single path" has reached approximately 0.90–0.92, indicating that semantic score provides incremental rather than replacement single-path constraints. The automatic inference of the chain head can be completely disabled under ultra-deep benign noise; the system call slicing demarcates the inapplicable domain; the e2e F1 of the same-layer true acquisition pilot (n=3) without bypass pruning is about 0–0.5, which rises to 1.0 after pruning, and the main conclusion is still anchored to the synthetic benchmark. Positioned as Practice and Experience: Delivers reproducible evaluation protocols and deployment-sensitive evidence, not SOTA claims.
+
+[5] Keywords: zero trust; compliance audit; Text-to-SPL; provenance map; large language model
+
+[6] 1 Introduction
+
+[7] This article discusses the application layer logs relied upon for Tier-2/3 compliance auditing in a zero-trust environment, including bastion machine sessions, 4A privileged operations, and database audits; nodes contain business semantics such as accounts, approval policies, and data classification, which are not at the same abstraction level as system call-level traceability such as DARPA Transparent Computing [10]. §5.9 uses DARPA slices as a negative comparison of the semantic level.
+
+[8] Zero Trust Architecture (ZTA) requires continuous verification of endpoints and identities [1]. Analysts need to write SPL/SQL/DSL among heterogeneous sources such as bastion machines, 4A, and database review, which requires high manual costs. Living-off-the-Land (LotL) attack [9] weakens the recall and interpretability of rule-based Alert-only foil [8]; after the log size is expanded, a single cross-source correlation often takes 30–45 minutes in a SOC work order.
+
+[9] The existing provenance graph route is still difficult to satisfy three points at the same time: Session-window foil-like wide window abstraction [2] introduces a large number of benign edges at throat nodes; Captain-like reverse closure [3] has thousands of false positives under high background density, and high recall but cannot be audited; pure LLM generated queries lack executable verification [4][5]. Compilable retrieval, false positive compression and attack edge path attribution have not yet been fully understood. The evaluation granularity of this article is the attack edge on account/session/command events, and does not include the mapping of natural persons such as work numbers/names (downstream of enterprise 4A/IdP).
+
+[10] Therefore, this article proposes LLM-Trace: inject compliance constraints with RAG [7], compile the query through Text-to-SPL, batch semantic scoring on the reverse subgraph and extract the MLE single path (chain head → alarm; parallel forks are not covered). Large models only process approximately 100 edge-level candidates after closure to control overhead.
+
+[11] (1) Mechanism contribution: Under the same candidate closure and single-path output, semantic weighting is used to compress throat misconnections; the main table fair comparison F1=0.96 (+4pp); the offline counterfactual shows that scrambling/constantizing the semantic score will reduce the recurrence track F1 from 0.98 to 0.88/0.90 (this recurrence track is different from the main table pipeline and must not be mixed).
+
+[12] (2) Deployment contribution: Provide an alarm-driven chain head setting pedigree (last hop anchoring/automatic inference/longest path comparison), and report that automatic inference under ultra-deep benign chains can be invalid; avoid mistaking the GT chain head evaluation upper bound as a production default.
+
+[13] (3) Boundary contribution: use system call comparison to mark inapplicable areas; use semantic counterfactuals to separate LLM and single-path constraints; use ultra-deep benign chains to quantify the vulnerability of the chain head formula; use the same layer true mining to report no pruning lower bound and pruning engineering settings.
+
+[14] 2 Related work
+
+[15] Provenance graphs and attack detection. CamFlow organizes system calls and file/network events into a system-wide traceability graph [11]; HOLMES and POIROT detect APT through information flow correlation and attack pattern alignment [12][13]; Kairos, ProvDetector, and MORSE further study anomaly detection and alarm triage on the traceability graph [14][15][16]. Most of the above works use kernel-level causal dependencies to define node and edge semantics, and the output is mostly suspicious subgraphs or anomaly scores, which usually do not correspond to the analyst's natural language query intention, and are difficult to compress into a single reviewable attack blame chain. The application layer compliance logs (bastion machine sessions, 4A privileged operations, database audits, etc.) dealt with in this article are not at the same abstraction layer: nodes have business attributes such as accounts, approval policies, and data classifications. False positives are more likely to come from highly similar operations that are the same shape as compliance entries, rather than from syscall dependency expansion. Session-window foil uses session-level abstraction to reduce noise [2], and StreamSpot detects system-level anomalies on streaming heterogeneous graphs [17]. Both of them are still at system or session granularity, and the evaluation target is not to determine the attack side. §5.9 will illustrate applicable boundaries on semantic-free graphs in conjunction with DARPA syscall slicing.
+
+[16] Real-time detection and post-event tracing. Captain combines gradient rules with traceability graph GNN to achieve adaptive detection [3]; ThreaTrace and ShadeWatcher carry out threat tracking based on GNN and recommendation models respectively [18][19]; ​​NoDoze and RapSheet focus on traceability alarm triage and correlation mining [20][21]. This article does not reuse its dedicated model training route, but uses Captain's reverse BFS closure to generate candidate edge sets for FP comparison, uses LLM zero-sample semantic soft scoring to replace GNN training, and completes the throat attack edge discrimination on the hundred-edge magnitude candidate set after closure. The Alert-only foil rules engine serves as a rule lower bound baseline for LotL scenarios [8].
+
+[17] LLM and security analysis. The review work summarizes the main application directions of LLM in network security [4]; LogGPT and prompt log parsing research test the feasibility of LLM in understanding log semantics [22][23]. In recent years, ISPEC has also implemented practical work using GPT for anomaly detection and intrusion detection [28][30]. Complex attack traffic detection also emphasizes interpretability and liability [29]. Text-to-SQL provides the basis for natural language query compilation [5][6], and SAQL is oriented to streaming security analysis queries [24]. This article uses RAG to inject compliant field mapping to make cross-source join executable [7]; the SPL generated by Text-to-SPL and verified by ESR completes the retrieval. The pruning stage only scores candidate edge batches within the closure, which is distinguished from the full-graph generative query and end-to-end closure output.
+
+[18] 3 methods
+
+[20] Figure 1 LLM-Trace overall architecture and four-stage pipeline (intent capture and RAG → Text-to-SPL → Reverse-closure foil → MLE single path pruning)
+
+[22] 3.1 Threat model and problem definition
+
+[23] 攻击者能力：可在已授权终端执行 LotL 操作，经堡垒机横向移动并访问敏感数据库；并可制造与合规操作同形的并发会话/代理旁路，抬高出处图咽喉度数。[9]
+
+[24] Defender capabilities: Has heterogeneous log collection and centralized storage and UEBA/DLP alerts [25], but no unified query language; analysts can provide natural language audit intent; production deployment allows declarative session/agent alignment rules to suppress known bypasses (e2e with/without this rule is reported separately in the real mining pilot, §5.10).
+
+[25] 目标：日志编译后得到实体集 V 与事件序列，构成出处图 G=(V,E)，|V|≈10^3/战役。实体为账号、主机、会话与命令事件；不建模工号/姓名等自然人身份。告警节点 a∈V 由规则或 UEBA 触发。给定 a，在 G 上恢复攻击边子集 E_attack ⊆ E，使 v_start→a 路径可解释且 FP 最小。
+
+[26] Chain head v_start deployment pedigree (see §5.7 for experimental control): (T1a) UEBA alarm 1-hop - take the direct predecessor of a in the closure; (T1b) automatic inference - score argmax_s[0.5·norm_depth(s)+0.3·norm_hub(s)+0.2·rule_prior(s)] on the closure-induced subgraph source point set S, the depth is s→a is the shortest path hop count, hub penalty is based on in-degree hub_raw=1/(1+indeg(s)) (§5.8 Blind test: the recovery rate of the chain head remains unchanged after removing the _v2/_v3/_v4 suffix hard coding), rule_prior contains three weak priors of ssh_login/proxy_connect/permission_change; α=0.5, β=0.3, γ=0.2 Fixed; (T2) longest-path - the maximum source point of depth in S; (T3) manually specified by the analyst. The upper limit of the evaluation is GT chain head v1.
+
+[27] 3.2  意图捕获与 RAG 合规注入
+
+[28] Analysts enter natural language questions. The system retrieves Top-k policy fragments from the compliance knowledge base and splices them into LLM prompts to reduce field mismapping. The search uses BM25+vector hybrid Top-5. [7]
+
+[29] 3.3 Text-to-SPL compilation and execution
+
+[30] LLM maps intentions to SPL templates (including time windows, entity filters, and join keys), and the executability is verified through syntax verification and test runs. [5][6][24]
+
+[31] 3.4 Provenance graph construction and Reverse-closure foil
+
+[32] The retrieval results are aligned with host, session, and file events to construct a directed provenance graph G. Taking the alarm node a as the sink, reverse BFS along the dependency edge to obtain the candidate closure C_E. This is consistent with reverse tracing paradigms such as Captain, UNICORN, PrioTracker [3][26][27].
+
+[33] 3.5 Spatiotemporal filtering and MLE single path
+
+[34] Apply a weak intersection constraint of Δt ≤ 3600s and the entity to the inner edges (u,v) of the closure to obtain the filtered edge set C_I. Subsequently, for e ∈ C_I batch request LLM outputs the semantic consistency score p(e) ∈ [0,1], defining the semantic cost c(e) = 1 - p(e). The edge weights are set to w(e) = -log(max(c(e), ε)).
+
+[35] LLM pruning batch processing: Group the closure edges according to (src_entity, dst_entity, event_type), and construct a short prompt for each group: "Does this edge belong to the same attack narrative?" Output YES/NO probability p. Edges in the same group share context and reduce Token. The fingerprint class count is the number of prompt templates after deduplication.
+
+[36] Use Dijkstra's algorithm to solve the minimum weight path P* = argmin_{P: v_start→a} Σ_{e∈P} w(e) of v_start → a, and output a single attack chain E_out = E(P*).
+
+[37] Fair single-path baseline: (i) L2-SP extracts the shortest path single chain on the I_causal subgraph with a hub penalty of w=1+0.1·indeg(v) (results_captain_singlepath.csv); (ii) L2-SP-Rule reduces weight by event type prior (ssh_login, file_transfer, etc., concurrent_session) on the same subgraph weighted) weighted shortest path, representing a stronger LLM-free heuristic (results_captain_singlepath_rule.csv).
+
+[38] Complexity: BFS O(|V|+|E|); I_causal O(|C_E|); LLM batch O(|C_I|/batch); Dijkstra O(|C_I|log|C_I|). The leading item is the LLM API wall clock.
+
+[39] 4 Experimental settings
+
+[40] Campaign design: Main set C_00–C_19 is a synthetic zero-trust campaign, covering office network, privileged operation and maintenance, and database exfiltration; each campaign has 5 GT attack edges, and chain_start is the first malicious execution on the initial compromised host. Stress subset C_21–C_25 constructs cloning behavior that is the same as the compliance entry, but falls outside the time window. SEED=42.
+
+[41] ρ scan: ρ controls the background benign density, with values ​​{100,500,1000,3000,5000,10000}; main experiment ρ=3000, about 3268 logs/battle.
+
+[42] Baseline setup: Each method is run on the same source graph G.
+
+[43] - Alert-only foil-2Rule: 2 LotL rules, 300s time window. [8][9]
+
+[44] - Session-window foil-simplified: 600s entity window behavior clustering to test the spatiotemporal correlation at the throat. [2]
+
+[45] - Captain-simplified: Reverse fully closed edge set for FP comparison. [3]
+
+[46] - L2-SP: I_causal subgraph hub penalizes the shortest path, no LLM.
+
+[47] - L2-SP-Rule: I_causal subgraph event prior weighted shortest path, no LLM.
+
+[48] - LLM-Trace (this article): MLE single path.
+
+[49] Comparing the two levels: Table 2 shows the expansion of fully closed FP (unfair F1); Table 3 compares with F1 in the single-path setting.
+
+[50] Evaluation indicators: Attack side P/R/F1 (20 campaign TP/FP/FN aggregation); FP/FN, single campaign wall clock, Token and graph compression rate are also reported.
+
+[51] 4.1 LLM and recurring configuration
+
+[52] LLM 后端（主实验）：DeepSeek API，模型 deepseek-v4-flash（非思考模式，temperature=0.0 贪婪解码）。deepseek-chat 为兼容别名，路由至 V4-Flash。剪枝语义阈值 τ=0.85；批处理 batch≤20；I_causal 时间窗 Δt≤3600 s。主实验语义分写入 4.3/llm_trace_cache.json（真实 API 调用）；DRY_RUN=false 为论文数字来源；DRY_RUN=true 仅用于断网调试。
+
+[53] Local deployment supplementary experiment (§5.11): Under the same pipeline and 20 campaign settings, Qwen2.5-7B-Instruct (vLLM, RTX 4090 24GB) is used as an open weight replacement backend; the results are only used for deployment boundary analysis and do not replace Table 3.
+
+[54] Text-to-SPL evaluation set: self-built compliance query set llm_trace_benchmark_v1.csv (500 questions, SEED=42, generated by 4.2/generate_benchmark.py); GT executability is verified by rule templates, non-public Text-to-SQL benchmark.
+
+[55] Baseline description: Alert-only foil/Session-window foil/Captain are all simplified reimplementations in the warehouse (see docs/BASELINE_DECLARATION.md). Only the core graph paradigm is captured for comparison with the same graph, and the unofficial open source/original system is reproduced; the values ​​in Table 2/Table 3 should not be interpreted as a direct surpass of the original system such as NDSS, nor should they be rewritten as "defeating Captain". The relative gain is only true within the "same source image and the same output granularity".
+
+[56] 4.2 Experimental caliber
+
+[57] In order to avoid mixed reading of numbers caused by multiple sets of engine paths and cache strategies, the only main conclusion numbers in the full text are Table 3 (GT chain head fair single path F1=0.96) and Table 10 (T1b deployment track F1=0.96). The 0.98 in Table 4/Table 18 only represents the campaign-by-campaign/offline cache reproduction track, which is used for gain subset and counterfactual analysis and must not replace the main conclusion. See Appendix A for complete mapping.
+
+[58] 5 Experimental results and analysis
+
+[59] This section presents the evidence by question: (A) Whether closure is auditable (§5.2); (B) Fair single path and conditional gain (§5.3–5.5); (C) Whether semantic points are necessary—counterfactual ablation (§5.5b); (D) Chain head deployment and topology perturbation (§5.7–5.8); (E) External boundaries—system call comparison, same-layer true mining with/without pruning, local model (§5.9–5.11). The main conclusion is based on the synthetic fair single path.
+
+[60] 5.1 Search front-end (brief description)
+
+[61] The system front-end uses RAG to compile natural language audit intentions into executable SPL to overcome the fields and join barriers of heterogeneous logs such as Bastion/4A/Library Audit; this module ensures that candidate events can be retrieved, but does not constitute the main contribution of this article. Details of hierarchical compilation success rate (ESR) and question benchmark are shown in Appendix B, and the text will not be expanded further.
+
+[65] difficulty
+
+[66] Number of questions
+
+[67] ESR(+Schema)
+
+[68] ESR(+Schema+RAG)
+
+[69] easy (L1)
+
+[70] 150
+
+[71] 88.0%
+
+[72] 100%
+
+[73] medium (L2)
+
+[74] 200
+
+[75] 93.5%
+
+[76] 100%
+
+[77] hard (L3)
+
+[78] 150
+
+[79] 52.0%
+
+[80] 100%
+
+[87] 5.2 End-to-end comparison: False positive compression and path reviewability
+
+[88] As shown in Table 2, Alert-only foil targets LotL attack F1=0[8][9]. Session-window foil's FP peaked at 50,000[2]. Captain-simplified total closure FP is as high as 3168[3].
+
+[89] LLM-Trace outputs a single MLE path, FN=4 (parallel attack branch is not covered), FP is reduced from 3168 to 4, and F1 is 0.96.
+
+[90] Table 2 Total closure FP explosion comparison (ρ=3000, 20 campaign aggregation; unfair F1 comparison)

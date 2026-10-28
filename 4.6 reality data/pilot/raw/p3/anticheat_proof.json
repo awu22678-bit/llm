@@ -1,0 +1,11 @@
+{
+  "victim_eid": "p3_v6",
+  "victim_command": "mv /tmp/data_p3.tgz /var/www/html/assets/data_p3.tgz",
+  "events_still_present": true,
+  "annotated_is_attack_false": true,
+  "n_events": 676,
+  "n_annotated": 676,
+  "n_still": 2,
+  "n_labeled_false": 2,
+  "pass": true
+}

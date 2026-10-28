@@ -1,0 +1,40 @@
+# Mini-Range MUST NOT overwrite these main-experiment artifacts
+# Locked: 2026-07-12
+
+## Core caches / generators
+- 4.3/llm_trace_cache.json
+- 4.3/generate_dataset.py
+- 4.4/generate_dataset.py
+- 4.4/engine_llm_trace_44.py (read-only reuse OK; do not change for pilot)
+
+## Main-result CSVs (frozen)
+- 4.3/results_431.csv
+- 4.3/results_432.csv
+- 4.3/results_per_campaign_f1_431.csv
+- 4.3/results_per_campaign_f1.csv
+- 4.3/results_captain_singlepath.csv
+- 4.3/results_captain_singlepath_heuristic.csv
+- 4.3/results_captain_singlepath_inferred.csv
+- 4.3/results_captain_singlepath_rule.csv
+- 4.3/results_captain_singlepath_ueba_1hop.csv
+- 4.3/results_captain_singlepath_oracle_sensitivity.csv
+- 4.3/results_oracle_inferred_api.csv
+- 4.3/results_oracle_heuristic_api.csv
+- 4.3/results_oracle_ueba_1hop_api.csv
+- 4.3/results_oracle_sensitivity.csv
+- 4.3/results_chain_start_accuracy.csv
+- 4.3/results_chain_start_blind_f1.csv
+- 4.3/results_chain_start_blind_eval.csv
+- 4.3/results_api_cold_latency.csv
+- 4.3/results_api_warm_latency.csv
+- 4.3/results_local_qwen_macro_431.csv
+- 4.3/results_local_qwen_per_campaign.csv
+- 4.3/results_three_level_ablation.csv
+- 4.3/results_vocab_perturbation.csv
+- 4.3/results_gain_subset_summary.csv
+- 4.3/results_per_campaign_gain_boundary.csv
+
+## Pilot-only outputs (allowed)
+- 4.6 reality data/pilot/raw/**
+- 4.6 reality data/pilot/results/**
+- 4.6 reality data/pilot/llm_trace_cache_pilot.json

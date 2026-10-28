@@ -1,0 +1,4 @@
+﻿campaign,T_total,T_LLM_pct,nodes_before,edges_before,nodes_after,edges_after,node_reduction_pct,tokens_in,tokens_out,tokens_total,api_fingerprint_classes,note
+C_01,12.71,93.55,,,,,,18767,747,19514,150,measured;p95;n=10;rho=3000;cache=fresh_campaign;clear_each_rep=True;dry_run=False;api_http;topology=topology_unavailable;cache_fp_count=150;tokens_not_logged;tokens_p95=19514
+C_05,12.07,92.16,166,169,6,5,96.39,18451,757,19208,152,measured;p95;n=10;rho=3000;cache=fresh_campaign;clear_each_rep=True;dry_run=False;api_http;topology=graphml_4.4;cache_fp_count=152;tokens_not_logged;tokens_p95=19208
+C_08,10.51,95.35,162,161,6,5,96.3,16955,693,17648,139,measured;p95;n=10;rho=3000;cache=fresh_campaign;clear_each_rep=True;dry_run=False;api_http;topology=table_4_5_1_C08.csv;cache_fp_count=139;tokens_not_logged;tokens_p95=17648

@@ -1,0 +1,1 @@
+{"api_calls":0,"missing_fingerprints_by_scope":{"C_E":0,"C_I":0,"C_W":0},"negative_score":0.12,"positive_score":0.88,"required_fingerprints_by_scope":{"C_E":2905,"C_I":2506,"C_W":2506},"scope":"C_E full reverse closure","source":"4.3/llm_trace_cache.json","threshold":0.5}

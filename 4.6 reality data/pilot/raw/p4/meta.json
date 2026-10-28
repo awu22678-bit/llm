@@ -1,0 +1,10 @@
+﻿{
+  "campaign_id": "p4",
+  "playbook": "p4",
+  "W_ingest_start_utc": "2026-07-20T15:13:36Z",
+  "T_attack_start_utc": "2026-07-21T00:37:52Z",
+  "T_attack_end_utc": "2026-07-21T00:37:55Z",
+  "benign_job_id": "ops_backup_loop",
+  "hub_id": "appgw",
+  "notes": "p4 insider LotL stage_to_public_web"
+}

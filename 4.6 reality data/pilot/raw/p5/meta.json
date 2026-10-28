@@ -1,0 +1,10 @@
+﻿{
+  "campaign_id": "p5",
+  "playbook": "p5",
+  "W_ingest_start_utc": "2026-07-20T15:13:36Z",
+  "T_attack_start_utc": "2026-07-21T00:36:59Z",
+  "T_attack_end_utc": "2026-07-21T00:37:06Z",
+  "benign_job_id": "ops_backup_loop",
+  "hub_id": "appgw",
+  "notes": "p5 near-path poison cp stage_to_public_web"
+}

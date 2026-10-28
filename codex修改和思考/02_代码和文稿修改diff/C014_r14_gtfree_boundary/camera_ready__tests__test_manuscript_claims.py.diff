@@ -1,0 +1,68 @@
+--- a/camera_ready/tests/test_manuscript_claims.py
++++ b/camera_ready/tests/test_manuscript_claims.py
+@@ -25,6 +25,13 @@
+     / "runs"
+     / "text-to-spl-label-isolation-20260908T2250"
+ )
++GT_FREE_TEXT_TO_SPL_RUN_ROOT = (
++    REPO_ROOT
++    / "camera_ready"
++    / "artifacts"
++    / "runs"
++    / "r14-strict-audit-gtfree-20260909T1430"
++)
+ 
+ 
+ class ManuscriptClaimTests(unittest.TestCase):
+@@ -43,6 +50,13 @@
+                 TEXT_TO_SPL_RUN_ROOT
+                 / "results"
+                 / "text_to_spl_diagnostic.json"
++            ).read_text(encoding="utf-8")
++        )
++        cls.gt_free_text_to_spl = json.loads(
++            (
++                GT_FREE_TEXT_TO_SPL_RUN_ROOT
++                / "results"
++                / "strict_text_to_spl_audit.json"
+             ).read_text(encoding="utf-8")
+         )
+ 
+@@ -125,8 +139,35 @@
+             "455/500 rows (91.0\\%)",
+             "105/150 (70.0\\%)",
+             "64/75 (85.3\\%)",
+-            "hard (L3) & 150 & 52.0\\% & 70.0\\%",
+-            "All & 500 & 79.4\\% & 91.0\\%",
++            "hard (L3) & 150 & 50.0\\% & 70.0\\%",
++            "All & 500 & 78.8\\% & 91.0\\%",
++            "r14-strict-audit-20260909T1330",
++        ):
++            self.assertIn(required, self.tex)
++
++    def test_gt_free_replay_is_bound_to_immutable_artifact(self) -> None:
++        main = self.gt_free_text_to_spl["datasets"]["main"]["baselines"]
++        stress = self.gt_free_text_to_spl["datasets"]["stress"]["baselines"]["2"]
++        self.assertEqual(main["1"]["gt_free_t0_replay"]["rule_only_successes"], 350)
++        self.assertEqual(main["1"]["gt_free_t0_replay"]["rows"], 496)
++        self.assertEqual(main["2"]["gt_free_t0_replay"]["rule_only_successes"], 353)
++        self.assertEqual(main["2"]["gt_free_t0_replay"]["rows"], 455)
++        self.assertEqual(stress["gt_free_t0_replay"]["rule_only_successes"], 46)
++        self.assertEqual(stress["gt_free_t0_replay"]["rows"], 64)
++        for required in (
++            "350/496 (70.6\\%)",
++            "353/455 (77.6\\%)",
++            "46/64 (71.9\\%)",
++            "r14-strict-audit-gtfree-20260909T1430",
++        ):
++            self.assertIn(required, self.tex)
++
++    def test_candidate_scope_factorial_claims_are_present(self) -> None:
++        for required in (
++            r"$C_E$ & 3,268 & 2,905 & 1.000 & 0.880 & 0.920 & +0.040 & 0.88896 & 0.0759",
++            r"$C_W$ & 2,818 & 2,506 & 1.000 & 0.880 & 0.920 & +0.040 & 0.88818 & 0.0539",
++            "difference-in-differences",
++            "C_W=C_I",
+         ):
+             self.assertIn(required, self.tex)
+ 

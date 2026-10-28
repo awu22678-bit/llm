@@ -1,0 +1,37 @@
+--- camera_ready/tests/test_label_free_prediction.py/prechange
++++ camera_ready/tests/test_label_free_prediction.py/postchange
+@@ -125,6 +125,34 @@
+                 lookback_seconds=100.0,
+             )
+ 
++    def test_preselected_scope_bypasses_filter_and_preserves_exact_edges(self) -> None:
++        graph, candidates, scores = _fixture()
++        result = predict_single_path(
++            graph,
++            "t",
++            "s",
++            candidates,
++            scores,
++            lookback_seconds=100.0,
++            preselected_edges=candidates,
++        )
++        self.assertEqual(set(result.filtered_edges), candidates)
++        self.assertEqual(result.candidate_count, len(candidates))
++        self.assertEqual(result.window_drop, 0)
++        self.assertEqual(result.causal_drop, 0)
++
++    def test_preselected_scope_must_be_a_graph_edge_subset(self) -> None:
++        graph, candidates, scores = _fixture()
++        with self.assertRaises(ValueError):
++            predict_single_path(
++                graph,
++                "t",
++                "s",
++                candidates,
++                scores,
++                preselected_edges={("s", "missing")},
++            )
++
+ 
+ if __name__ == "__main__":
+     unittest.main(verbosity=2)

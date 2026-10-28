@@ -1,0 +1,11 @@
+{
+  "victim_eid": "p5_v6",
+  "victim_command": "cp /tmp/bundle_p5.tgz /var/www/html/assets/bundle_p5.tgz",
+  "events_still_present": true,
+  "annotated_is_attack_false": true,
+  "n_events": 676,
+  "n_annotated": 676,
+  "n_still": 1,
+  "n_labeled_false": 1,
+  "pass": true
+}

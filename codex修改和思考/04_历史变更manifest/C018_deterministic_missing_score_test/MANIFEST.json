@@ -1,0 +1,51 @@
+{
+  "change": "C018_deterministic_missing_score_test",
+  "diffs": [
+    {
+      "changed_lines": 8,
+      "label": "camera_ready/tests/test_label_free_prediction.py",
+      "patch": "patches/camera_ready__tests__test_label_free_prediction.py.diff"
+    }
+  ],
+  "files": [
+    {
+      "bytes": 849,
+      "path": "patches/camera_ready__tests__test_label_free_prediction.py.diff",
+      "sha256": "EA221B311362A08C88B2464E9494878ED3BDA5B86527CD1AD5F530A77E3BA8B5"
+    },
+    {
+      "bytes": 5719,
+      "path": "postchange/camera_ready/tests/test_label_free_prediction.py",
+      "sha256": "BB9A665599D2E59F659C470398ABF0E8A5C2BE30095B9E2D24CD39A063146E35"
+    },
+    {
+      "bytes": 5352,
+      "path": "prechange/camera_ready/tests/test_label_free_prediction.py",
+      "sha256": "58DD451AF1790DDE7E10A0A630820ABF065EB8E2949DE447D642E72C142B4E4D"
+    },
+    {
+      "bytes": 151,
+      "path": "results/test_seed_1.log",
+      "sha256": "1008303EFA5B200CC7B2BBF5312B56E7C678FB93D68F72AA257A6F3DBC8EF9BF"
+    },
+    {
+      "bytes": 151,
+      "path": "results/test_seed_42.log",
+      "sha256": "2C826B9CE3278C2E7849284F815401426EDF03F7B1C97B3F7C397982C2248F1C"
+    },
+    {
+      "bytes": 151,
+      "path": "results/test_seed_7.log",
+      "sha256": "75A4B0D1ABA248F829935C6B59ABA5CE69D201F2F9A2E98EB0301B76ABD562A2"
+    },
+    {
+      "bytes": 115,
+      "path": "results/test_summary.json",
+      "sha256": "D81F69170CBBD36B8409EFF5A094EE7112C62ACEE9A05080AC2BAF05CB456A97"
+    }
+  ],
+  "prechange_snapshots_present": true,
+  "revision_id": "20260908T083917_P0",
+  "schema_version": 1,
+  "summary": "Removed hash-seed flakiness from the missing-score fail-closed regression and verified 46 tests under three hash seeds."
+}

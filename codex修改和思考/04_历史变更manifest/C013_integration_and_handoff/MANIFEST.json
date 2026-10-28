@@ -1,0 +1,43 @@
+{
+  "change": "C013_integration_and_handoff",
+  "files": [
+    {
+      "bytes": 15836,
+      "path": "build/main.log",
+      "sha256": "244ACFB1CCA3036D0944414FBF9C5B688489FFA135FD726AF5EA78C21AB72344"
+    },
+    {
+      "bytes": 7831,
+      "path": "patches/camera_ready__RESPONSE_TO_REVIEWERS_DRAFT.md.diff",
+      "sha256": "46C3C7B50C0BB7CD133902DC1E9045105A9057C53CF56F5B27CD6964257CFC97"
+    },
+    {
+      "bytes": 8529,
+      "path": "patches/camera_ready__REVISION_ANALYSIS_ZH.md.diff",
+      "sha256": "6553995F51E13DBE0F19D48D83DD2C3F5D81A2AC2FD97FF2E61BA389E6252E88"
+    },
+    {
+      "bytes": 19362,
+      "path": "patches/llncs_submit__main.tex.diff",
+      "sha256": "E341A4E99EE7C325A46280497C94148E930005BC71D62A08EFA4C741C3F3A99B"
+    },
+    {
+      "bytes": 22087,
+      "path": "postchange/.codex_backups/REVISION_LEDGER.md",
+      "sha256": "518658DBF78D26C486268DDCAF9E312A09A69B2411C808901D101E005B04FD07"
+    },
+    {
+      "bytes": 4336,
+      "path": "postchange/camera_ready/HANDOFF_TO_5_6_SOL.md",
+      "sha256": "81D2A89B1326B6B2E81EB34FE5D5CC3B16C2FA8B1A7684E0367987ADA78323A5"
+    },
+    {
+      "bytes": 47797,
+      "path": "postchange/llncs_submit/main.tex",
+      "sha256": "7FDEDCE7E9ECEA926A71D32E15FCEC440AA0273182437EE27E940E22F93507E8"
+    }
+  ],
+  "revision_id": "20260908T083917_P0",
+  "schema_version": 1,
+  "summary": "Integrated R13/R14 manuscript wording, 5.6-sol high-judgment handoff, and non-destructive LaTeX build log. The source reached XDV but PDF emission was blocked by missing cmmi5.pfb in the offline TeX cache."
+}

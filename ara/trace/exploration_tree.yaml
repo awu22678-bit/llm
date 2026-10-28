@@ -1,0 +1,43 @@
+tree:
+  - id: N01
+    type: question
+    title: "How should a delayed bibliography audit be applied to C026?"
+    provenance: ai-suggested
+    timestamp: "2026-09-10T09:47+08:00"
+    description: >
+      Determine whether the audit findings still apply to the current manuscript without
+      reintroducing stale reference values or altering unrelated scientific content.
+    children:
+      - id: N02
+        type: experiment
+        title: "Compare every high-risk finding with current main.tex"
+        provenance: ai-executed
+        timestamp: "2026-09-10T09:50+08:00"
+        result: >
+          Most reported problems were already corrected in C026. Seven residual errors
+          remained in refs. 1, 2, 4, 11, 24, 32, and 33; refs. 3 and 7 were retained.
+        evidence: ["C027 ledger", "llncs_submit/main.tex"]
+        children:
+          - id: N03
+            type: decision
+            title: "Apply only evidence-backed residual corrections"
+            provenance: ai-executed
+            timestamp: "2026-09-10T09:55+08:00"
+            choice: >
+              Correct only the seven residual metadata errors and leave all already-fixed,
+              defensible, scientific, and experimental content unchanged.
+            alternatives:
+              - "Apply the delayed report mechanically to all listed references"
+              - "Ignore the report because C026 had already passed"
+            evidence: "Current-source reconciliation in N02"
+            children:
+              - id: N04
+                type: experiment
+                title: "Run C027 delivery and regression gates"
+                provenance: ai-executed
+                timestamp: "2026-09-10T10:10+08:00"
+                result: >
+                  55 tests and 16 subtests passed; citations equal bibliography entries
+                  1--33; PDF has 18 pages, no empty pages, no boundary violations, and zero
+                  Overfull boxes; exact minimal ZIP compiled independently to 18 pages.
+                evidence: ["C02", "camera_ready/HANDOFF_CAMERA_READY.md"]

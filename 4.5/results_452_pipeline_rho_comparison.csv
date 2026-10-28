@@ -1,0 +1,4 @@
+rho,Battle,T_compile_ms,T_retrieval_ms,T_LLM_prune_ms,T_total_s,note
+3000,C_01,0.1,63.24,4.95,0.07,measured;single_shot;n=1;rho=3000;cache=fresh_campaign;clear_each_rep=True;dry_run=True;api_mock
+3000,C_05,0.11,62.63,3.72,0.07,measured;single_shot;n=1;rho=3000;cache=fresh_campaign;clear_each_rep=True;dry_run=True;api_mock
+3000,C_08,0.11,60.83,3.59,0.06,measured;single_shot;n=1;rho=3000;cache=fresh_campaign;clear_each_rep=True;dry_run=True;api_mock

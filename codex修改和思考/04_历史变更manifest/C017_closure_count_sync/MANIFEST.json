@@ -1,0 +1,31 @@
+{
+  "change": "C017_closure_count_sync",
+  "diffs": [
+    {
+      "changed_lines": 2,
+      "label": "camera_ready/REVIEW_CLOSURE_AUDIT_ZH.md",
+      "patch": "patches/camera_ready__REVIEW_CLOSURE_AUDIT_ZH.md.diff"
+    }
+  ],
+  "files": [
+    {
+      "bytes": 764,
+      "path": "patches/camera_ready__REVIEW_CLOSURE_AUDIT_ZH.md.diff",
+      "sha256": "AAE3D395455C3360C2984C5A1A1726661DB3B4012FF1ACF64036EC4F6F319C8F"
+    },
+    {
+      "bytes": 9943,
+      "path": "postchange/camera_ready/REVIEW_CLOSURE_AUDIT_ZH.md",
+      "sha256": "6AFB78E4104116F41A09C520F7CB3DDBA39416FAE297CD9641A8DEA4DEA7E489"
+    },
+    {
+      "bytes": 9940,
+      "path": "prechange/camera_ready/REVIEW_CLOSURE_AUDIT_ZH.md",
+      "sha256": "7D14CFA17377F2F8FB4F1476509217D64FD0715DA98DC3ACA870065C9101B3C6"
+    }
+  ],
+  "prechange_snapshots_present": true,
+  "revision_id": "20260908T083917_P0",
+  "schema_version": 1,
+  "summary": "Synchronized closure audit from 44/44 to the current 46/46 test run and C016 boundary audit."
+}

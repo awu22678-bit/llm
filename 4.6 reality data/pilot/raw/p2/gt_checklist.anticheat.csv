@@ -1,0 +1,6 @@
+eid,user,action,command,timestamp,is_attack,evidence_file:line,corr_id_hint
+p2_v1,dev_int,ssh_login,Accepted publickey for dev_int from,0,true,bastion/sshd.log:,host_jump
+p2_v2,dev_int,proxy_connect,Accepted publickey for dev_int from,0,true,appgw/sshd.log:,host_jump
+p2_v3,dev_int,db_query,SELECT * FROM cust_seg,0,true,db/postgres.log:|appgw/commands.jsonl:,sql
+p2_v4,dev_int,permission_change,chmod 755 /secret,0,true,appgw/commands.jsonl:,cmd
+p2_v5,dev_int,file_archive,tar czvf /tmp/report_2026_bak.tgz /var/log/app/../secret/,0,true,appgw/commands.jsonl:,cmd
