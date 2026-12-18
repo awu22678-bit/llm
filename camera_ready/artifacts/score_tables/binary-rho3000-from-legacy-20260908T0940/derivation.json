@@ -1,0 +1,1 @@
+{"api_calls":0,"derived_distribution":{"0.12":2420,"0.88":86},"interpretation":"binary cached LLM judgments, not calibrated probabilities","missing_fingerprints":0,"negative_score":0.12,"positive_score":0.88,"required_fingerprints":2506,"source_distribution":{"0.0":61,"0.12":2359,"0.88":52,"1.0":34},"threshold":0.5}
