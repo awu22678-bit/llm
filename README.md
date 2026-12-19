@@ -4,6 +4,17 @@
 
 [论文与 DOI](#论文) · [技术难点](#技术难点) · [离线复现](#离线复现) · [English](#english)
 
+## 项目描述
+
+LLM-Trace 是面向终端安全合规审计的研究原型，包含事件溯源与自然语言查询两项工作。
+
+| 流程 | 输入 | 输出 |
+| --- | --- | --- |
+| 事件路径排序 | 预构建的事件图、告警、已知起点和候选边分数 | 一条可回查原始事件的路径 |
+| 自然语言查询 | 审计问题、日志字段和检索到的合规规则 | SPL 查询与规则校验结果 |
+
+[论文作者定稿](ISPEC2026_LLM_Trace_Camera_Ready.pdf) · [开始复现](#离线复现) · [技术文档](docs/TECHNICAL.md)
+
 ## 论文
 
 **LLM-Trace: Single-Path Semantic Attribution on Application-Layer Provenance Graphs for Zero-Trust Tier-2/3 Compliance Auditing**
@@ -15,6 +26,23 @@
 ## 我的工作
 
 我负责合规规则检索和 Text-to-SPL 提示词设计，独立构建了 500 条自然语言审计查询的离线评测集，并用 vLLM 本地部署 Qwen2.5-7B 验证查询原型。我也参与了合成场景、候选路径和基线实验的设计与运行，负责论文主体写作及结果核对。路径主实验回放历史模型的冻结分数，和 Qwen 本地部署、查询评测分别统计。
+
+## 实验结果
+
+| 评测 | 结果 | 验证条件 |
+| --- | --- | --- |
+| 路径边识别 | Micro-F1 **0.92**，三个基线均为 **0.88** | 20 个合成场景，固定候选图、已知起点和单路径约束。2 胜、18 平，置换检验 p ≈ 0.054 |
+| Text-to-SPL | 完整提示 **455/500（91.0%）**，仅 schema **394/500（78.8%）** | 自建查询集上首轮输出通过规则校验的比例 |
+
+## 系统架构
+
+~~~mermaid
+flowchart LR
+    A["事件图、告警与已知起点"] --> B["候选边与冻结 LLM 分数"] --> C["确定性最短路"] --> D["一条事件路径"]
+    E["自然语言审计问题"] --> F["检索规则与组织字段上下文"] --> G["生成 SPL"] --> H["规则校验"]
+~~~
+
+路径主实验使用历史模型的冻结分数。Qwen2.5-7B 与 vLLM 用于验证查询原型。
 
 ## 技术难点
 
@@ -47,6 +75,17 @@ python -m camera_ready.run_canonical --run-id replay-001 --mode synthetic-offlin
 ```
 
 结果写入 `camera_ready/artifacts/runs/replay-001/results/`。`summary.json` 是各方法的汇总指标，`full_result.json` 可以检查每个场景的路径和置换结果。论文 LaTeX 源码在 [llncs_submit/main.tex](llncs_submit/main.tex)，审稿与修订细节见 [审稿记录](camera_ready/REVIEW_CLOSURE_AUDIT_ZH.md)。
+
+## 仓库导航与使用范围
+
+| 入口 | 用途 |
+| --- | --- |
+| [数据说明](docs/DATASET_CARD.md) | 查看合成场景的构成和适用范围 |
+| [路径预测](camera_ready/canonical_prediction.py) | 查看冻结分数如何用于路径选择 |
+| [对照实验](camera_ready/experiments.py) | 查看基线、结果聚合与置换检验 |
+| [LaTeX 源稿](llncs_submit/main.tex) | 阅读论文原稿 |
+
+路径结果适用于公开描述的合成基准条件。跨系统查询、真实业务表现和分析员使用收益需要单独验证。
 
 ## English
 
