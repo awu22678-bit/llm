@@ -1,229 +1,55 @@
-# LLM-Trace: ISPEC 2026 Camera-Ready
+# LLM-Trace
 
-> **English below / 英文在下方**
+同一个外传告警可能牵出几条并发会话。它们的操作顺序一样，归档的文件或所属会话却不同。LLM-Trace 从已有的事件依赖图出发，让模型判断哪些事件边更有可能相关，再用确定性最短路选出一条从已知起点到告警的路径。每条入选边都能回查原事件。
 
-## 论文 / Publication
+[论文与 DOI](#论文) · [技术难点](#技术难点) · [离线复现](#离线复现) · [English](#english)
+
+## 论文
 
 **LLM-Trace: Single-Path Semantic Attribution on Application-Layer Provenance Graphs for Zero-Trust Tier-2/3 Compliance Auditing**
 
-- **作者 / Authors**　**Anda Wu（武安达，第一作者 / first author）**、Yonggang Gong（龚永罡，通信作者 / corresponding author）
-- **出版信息 / Venue**　*Information Security Practice and Experience (ISPEC 2026)*, Springer, Lecture Notes in Computer Science **17296**, pp. **365–383**（论文集书目年份 2027）
-- **DOI**　[`10.1007/978-981-92-7531-1_19`](https://doi.org/10.1007/978-981-92-7531-1_19)
+**Anda Wu（武安达，第一作者）**，Yonggang Gong（龚永罡，通信作者）。ISPEC 2026，Springer LNCS 17296，365–383 页，论文集书目年份 2027。
 
-[论文书目 / DBLP](https://dblp.dagstuhl.de/db/conf/ispec/ispec2026.html#WuG26) · [会议论文集 / Springer proceedings](https://link.springer.com/book/10.1007/978-981-92-7531-1)
+**DOI** [10.1007/978-981-92-7531-1_19](https://doi.org/10.1007/978-981-92-7531-1_19) · [作者定稿 PDF](ISPEC2026_LLM_Trace_Camera_Ready.pdf) · [DBLP 书目](https://dblp.dagstuhl.de/db/conf/ispec/ispec2026.html#WuG26)
 
----
+## 我的工作
 
-## 项目概述
+我负责合规规则检索和 Text-to-SPL 提示词设计，独立构建了 500 条自然语言审计查询的离线评测集，并用 vLLM 本地部署 Qwen2.5-7B 验证查询原型。我也参与了合成场景、候选路径和基线实验的设计与运行，负责论文主体写作及结果核对。路径主实验回放历史模型的冻结分数，和 Qwen 本地部署、查询评测分别统计。
 
-LLM-Trace 是一个针对零信任 SOC 调查场景的语义归因协议。当安全分析师遇到大量候选攻击路径时，该系统使用冻结的大语言模型（LLM）判断来改善单路径排序效果。
+## 技术难点
 
-**核心问题**：给定一个预先构建的事件依赖图、一个固定告警和一个明确的链起点，冻结的 LLM 判断能否在确定性拓扑控制的基础上改善路径选择？
+### 两条路径的动作一样，模型凭什么选对归档事件？
 
-**核心结果**（已修正）：
-- 20 个合成攻击 Campaign，冻结二元 LLM 判断的 Micro-F1 = **0.92**
-- 三个确定性单路径控制方法的 Micro-F1 = **0.88**
-- 增益 = +0.04，包含 2 次 Campaign 胜利和 18 次持平
-- 1,000 次 Campaign 内分数置换：经验 p = 0.054（未达统计显著阈值 α=0.05）
-- 这是条件性、基准局部的估计，不代表统计显著、企业 SOC 泛化或分析员负担降低
+合成场景 C04 有两条动作序列一样的路径，规则基线选中了另一会话的归档事件。把两条路径放回同一张冻结分数表逐边比较，只有进入归档事件的那条边分数不同，正确路径对应 **0.88**，规则选中的路径对应 **0.12**。最终正确边数从 **3/5** 变为 **5/5**。可以在 [逐场景结果](camera_ready/artifacts/runs/synthetic-oracle-rho3000-binary-scores-shuffle1000-20260908T1000/results/full_result.json) 里对照路径节点和标注边。
 
----
+最短路取的是代价最小的路径，分数到代价的转换写反就会优先选低分边。定稿用 `-ln(clip(p))`，两种分数分别对应约 `0.128` 和 `2.120`。裁剪保证分数为 0 或 1 时仍得到有限代价。[路径预测](camera_ready/canonical_prediction.py) · [代价回归测试](camera_ready/tests/test_probability_cost.py)
 
-## 目录结构
+### 怎样知道增益来自边打分？
 
-```
-llm_trace_exp/
-├── llncs_submit/
-│   ├── main.tex              # ISPEC 2026 论文 LaTeX 源（C030 正式提交版）
-│   ├── figures/image1.pdf    # Figure 1 矢量正式图
-│   ├── figures/image1.png    # Figure 1 300-DPI 预览
-│   ├── FULL_paper_no_TODO.tex
-│   ├── paper_v35_lncs.tex    # 历史版本
-│   └── paper_v36_lncs.tex    # 历史版本
-├── camera_ready/             # 审稿修改与审计文档
-│   ├── RESPONSE_TO_REVIEWERS_DRAFT.md  # 英文逐条回复
-│   ├── REVIEW_CLOSURE_AUDIT_ZH.md      # 逐条闭环审计（中文）
-│   ├── R13_R14_EMPIRICAL_CLOSURE_REALITY_CHECK_ZH.md  # R1.3/R1.4 现实检查
-│   ├── REVISION_ANALYSIS_ZH.md         # 论文整体修订分析
-│   ├── tests/                           # 55 个回归测试
-│   └── artifacts/                        # 不可变实验产物
-├── codex修改和思考/               # 完整修订账本与审计
-│   ├── README.md                       # 本目录说明
-│   ├── 00_总览与决策/              # 核心判断文档
-│   ├── 01_审稿回复/                 # 回复草稿
-│   ├── 02_代码和文稿修改diff/      # 历史 diff
-│   ├── 03_实验与工程证据/           # 不可变产物
-│   ├── 04_历史变更manifest/         # SHA-256 manifest
-│   ├── 05_当前论文快照/             # main.tex 快照
-│   └── 06_完整修订账本/REVISION_LEDGER.md  # 完整时间线
-├── 4.3/                     # 主实验引擎与缓存（冻结）
-├── 4.4/                     # 主实验引擎（冻结）
-└── 4.6 reality data/        # Pilot 采集数据与脚本
+如果按人工标注的攻击时间窗预先筛图，预测阶段可能间接拿到答案。实现用告警时间做回看窗，预测入口检查图中的监督字段，标注边留到评估阶段使用。实验明确给定起点。等权、拓扑枢纽惩罚、事件类型与 IP 规则三种基线和 LLM 共用候选图、起点、单路径约束和搜索逻辑。[预测边界测试](camera_ready/tests/test_label_free_prediction.py) · [对照实验代码](camera_ready/experiments.py)
+
+在相同条件下，20 个合成场景的边级 Micro-F1 是 **0.92 对 0.88**，增益来自 2 个场景，其余 18 个持平。把各场景的分数重新分配给候选边，置换 1,000 次，53 次达到或超过 0.92，经验 **p ≈ 0.054**，高于 0.05。这个实验回答的是已知图和起点时的选路问题。[实验汇总](camera_ready/artifacts/runs/synthetic-oracle-rho3000-binary-scores-shuffle1000-20260908T1000/results/summary.json)
+
+### 查询能跑出来，如何判断它答对了？
+
+以“查询财务部已锁定账号”为例，模型需要同时拿到字段定义和规则，才能把部门与锁定状态都写进过滤条件。完整提示同时包含 schema、检索规则、约束和条件触发的 JOIN 提示。在自建 500 条查询上，schema-only 的首轮规则校验通过 **394 条（78.8%）**，完整提示通过 **455 条（91.0%）**。
+
+旧结果还算入了 45 条读取参考逻辑后才触发 JOIN 修复的样本。定稿按首次输出重新统计，并把完整提示的收益按整组配置报告。这个通过率衡量的是项目内规则校验下的表现，跨 schema 的执行正确率需要另测。[查询评测修订记录](camera_ready/R13_R14_EMPIRICAL_CLOSURE_REALITY_CHECK_ZH.md)
+
+## 离线复现
+
+在仓库根目录运行。主实验使用仓库中的冻结分数表，回放无需 GPU 或模型 API 密钥。每次运行使用新的 `--run-id`。
+
+```sh
+python -m pip install -r requirements.txt pytest
+python -m pytest camera_ready/tests/ -q
+python -m camera_ready.run_canonical --run-id replay-001 --mode synthetic-offline --noise-ratio 3000 --shuffle-trials 1000 --score-table camera_ready/artifacts/score_tables/binary-rho3000-from-legacy-20260908T0940/score_table.json
 ```
 
----
+结果写入 `camera_ready/artifacts/runs/replay-001/results/`。`summary.json` 是各方法的汇总指标，`full_result.json` 可以检查每个场景的路径和置换结果。论文 LaTeX 源码在 [llncs_submit/main.tex](llncs_submit/main.tex)，审稿与修订细节见 [审稿记录](camera_ready/REVIEW_CLOSURE_AUDIT_ZH.md)。
 
-## 审稿意见闭环状态
+## English
 
-| 审稿意见 | 内容 | 状态 |
-|---|---|---|
-| R1.1 | 缺少真实企业日志 | 部分回应（无独立企业数据） |
-| R1.2 | 真实试验完整崩溃 | 部分回应（保留崩溃案例） |
-| **R1.3** | **LLM 贡献未与上游过滤解耦** | **部分实证解决（时间窗已测，实体过滤交互待验证）** |
-| **R1.4** | **Text-to-SPL 100% 不可复现** | **错误已纠正，外部实证未闭环** |
-| R1.5 | 分析员负担未经验证 | 主张已撤回 |
-| **R2** | **路径代价方向错误** | **完全解决** |
+LLM-Trace ranks paths on a preconstructed application-layer provenance graph. Given an alert and an explicit start node, frozen LLM judgments score candidate edges. Deterministic shortest-path search then returns one traceable path. The offline replay reached edge-level micro-F1 of 0.92 versus 0.88 for three matched baselines on 20 synthetic scenarios (two wins, 18 ties; permutation p ≈ 0.054).
 
-**当前禁止声称的内容**：
-- 统计显著（p = 0.054 > 0.05 阈值，未达到显著性要求）
-- 企业 SOC 泛化
-- 端到端图构建有效性
-- 100% Text-to-SPL 或跨 schema 可复现
-- 减少分析员时间或认知负担
-
----
-
-## 如何复现主实验
-
-### 1. 环境准备
-
-```bash
-# Python 3.8+ 依赖
-pip install pandas numpy scipy
-
-# 不需要 GPU，不需要 API 调用（分数已冻结）
-```
-
-### 2. 运行测试套件
-
-```bash
-# 验证所有修改未破坏回归
-python -m pytest camera_ready/tests/ -v
-
-# 期望：55 passed, 16 subtests passed
-```
-
-### 3. 查看主实验结果
-
-```bash
-# 不可变运行目录
-# canonical run: synthetic-oracle-rho3000-binary-scores-shuffle1000-20260908T1000
-# R13 factorial: r13-factorial-full-20260909T1300
-# R14 strict audit: r14-strict-audit-20260909T1330
-
-# 冻结分数表（LLM 判断）
-cat 4.3/llm_trace_cache.json | head -c 2000
-```
-
-### 4. 构建 PDF
-
-需要安装 Tectonic 或 TeX Live：
-
-```bash
-# 使用 Tectonic（推荐）
-tectonic llncs_submit/main.tex --outdir llncs_submit/
-
-# 或使用 TeX Live
-pdflatex llncs_submit/main.tex
-```
-
----
-
-## 关键不可变产物
-
-| 产物 | SHA-256 | 说明 |
-|---|---|---|
-| `llncs_submit/main.tex` | `d39d11ab...` | C030 非匿名 Camera-ready 源；六项审稿问题采用读者自洽表述 |
-| `llncs_submit/figures/image1.pdf` | `8a73daa3...` | C029 Figure 1 矢量正式图；4.80 x 2.34 in；字体嵌入 |
-| `llncs_submit/figures/image1.png` | `f61fd00c...` | C029 Figure 1 的 300-DPI 预览 |
-| `ISPEC2026_LLM_Trace_Camera_Ready.pdf` | `26954026...` | C030 Tectonic 0.17.0 最终 PDF，18 页 |
-| `ISPEC2026_LLM_Trace_LaTeX_Submission.zip` | `1b392a8d...` | C030 最小提交包；仅含 `main.tex`、`llncs.cls`、`figures/image1.pdf`，隔离解包编译 PASS |
-| R13 factorial | `162E7EB7...` | 候选范围因子实验 |
-| R14 strict audit | `E37B4CEE...` | Text-to-SPL 严格审计 |
-| R14 no-GT replay | `CC26567A...` | 无 GT 重放边界 |
-| R21 sufficiency | `463794CB...` | 零 API 充分性审计 |
-| C009 旧 PDF | `B78BEC58...` | 16 页历史版本，不用于提交 |
-
----
-
-## 提交前检查清单
-
-- [x] 最终回归测试：55 passed, 16 subtests passed
-- [x] main.tex 无禁止过强声明（Gate V1 通过）
-- [x] R1.3/R1.4 状态在文档中一致（Gate V2 通过）
-- [x] 写入作者、单位、通信作者、邮箱和出版声明
-- [x] 写入 Anda Wu 的真实 ORCID；Yonggang Gong 暂不填写（Springer 允许）
-- [x] 33 条参考文献均被正文引用，已修正经权威来源确认的元数据错配
-- [x] Tectonic 0.17.0 构建最终 PDF；无 Overfull、无越界、字体全部嵌入
-- [x] 页数符合 ISPEC 2026：正文 12 页、附录第 13 页起、总计 18 页
-- [x] 高清逐页视觉复核通过，可用于提交
-
-## Camera-ready 作者与出版信息
-
-- 第一作者：Anda Wu（武安达），ORCID：`0009-0005-3338-3890`
-- 通信作者：Yonggang Gong（龚永罡），ORCID 暂不填写
-- 共同单位：School of Computer Science and Artificial Intelligence (School of Cyberspace Security), Beijing Technology and Business University
-- 地址：33 Fucheng Road, Haidian District, Beijing 100048, China
-- 资助：无外部资助
-- 利益冲突：无
-- 代码与合成数据：可向通信作者合理申请
-- Pilot：不涉及真实人员数据或企业生产日志
-- ORCID 规则：只填写已确认的真实编号，不使用示例或虚构编号
-
----
-
-## 当前状态与后续计划
-
-**当前状态**：诚实可交付版本候选
-- R1.3/R1.4 仍标注为 PARTIAL（部分实证解决/错误已纠正）
-- R2 已完全解决
-- 核心贡献为"条件性路径排序协议"而非"完整系统评估"
-
-**后续研究优先级**（非本次提交范围）：
-1. 独立企业捕获与鲁棒性评估（R1.1/R1.2）
-2. 完整过滤器 × 排名器全因子实验（R1.3）
-3. Schema-disjoint Text-to-SPL 评估（R1.4）
-4. 分析员交叉用户研究（R1.5）
-
----
-
-## English / 英文
-
-### Project Overview
-
-LLM-Trace is a semantic attribution protocol for zero-trust SOC investigations. Given a pre-constructed event-dependency graph, a fixed alert, and an explicit chain start, it uses frozen LLM judgments to improve single-path ranking over deterministic topology controls.
-
-### Key Results (Corrected)
-
-- **F1 = 0.92** (frozen binary LLM) vs **F1 = 0.88** (3 controls) on 20 synthetic campaigns
-- +0.04 = 2 wins + 18 ties; empirical p = 0.054 (not statistically significant)
-- **Conditional, benchmark-local** — not enterprise generalization or analyst burden reduction
-
-### Reproduction
-
-```bash
-# 1. Run regression tests
-python -m pytest camera_ready/tests/ -v
-# Expected: 55 passed
-
-# 2. View frozen scores
-cat 4.3/llm_trace_cache.json | python -m json.tool | head -50
-
-# 3. Build PDF (requires Tectonic or TeX Live)
-tectonic llncs_submit/main.tex --outdir llncs_submit/
-```
-
-### Submission Deadline
-
-ISPEC 2026 camera-ready: **2026-09-13**（以录用邮件明确日期为准）
-
----
-
-**Created**: 2026-09-09
-**Revision**: C030（六项审稿问题的全文读者自洽整合与重新发布验收）
-**Gate V1**: PASS（无禁止过强声明）
-**Gate V2**: PASS（R1.3/R1.4 状态一致）
-**Gate V3**: PASS（Tectonic 0.17.0 构建；18 页；无 Overfull；字体全部嵌入）
-**Tests**: 56/56 PASS
-**Figure gate**: PASS（矢量、字体嵌入、300 DPI、灰度、确定性、论文内版面均通过）
-**Release status**: PASS（C030 论文源、PDF 和 LaTeX ZIP 已验收；没有新增实验或修改冻结结果；仅剩版权表与上传等人工会务步骤）
+As first author, I worked on policy retrieval, Text-to-SPL prompting, and the path-ranking experiments. I built a 500-query evaluation set and deployed Qwen2.5-7B with vLLM to test the query prototype. The complete prompt passed the repository validator on 455 of 500 first attempts.
