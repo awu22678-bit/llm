@@ -2,6 +2,16 @@
 
 > **English below / 英文在下方**
 
+## 论文 / Publication
+
+**LLM-Trace: Single-Path Semantic Attribution on Application-Layer Provenance Graphs for Zero-Trust Tier-2/3 Compliance Auditing**
+
+- **作者 / Authors**　**Anda Wu（武安达，第一作者 / first author）**、Yonggang Gong（龚永罡，通信作者 / corresponding author）
+- **出版信息 / Venue**　*Information Security Practice and Experience (ISPEC 2026)*, Springer, Lecture Notes in Computer Science **17296**, pp. **365–383**（论文集书目年份 2027）
+- **DOI**　[`10.1007/978-981-92-7531-1_19`](https://doi.org/10.1007/978-981-92-7531-1_19)
+
+[论文书目 / DBLP](https://dblp.dagstuhl.de/db/conf/ispec/ispec2026.html#WuG26) · [会议论文集 / Springer proceedings](https://link.springer.com/book/10.1007/978-981-92-7531-1)
+
 ---
 
 ## 项目概述
